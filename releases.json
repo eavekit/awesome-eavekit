@@ -238,6 +238,67 @@
      "at": "2026-12-26T09:05:25Z"
     }
    }
+  },
+  "access": {
+   "repo": "eavekit/eavekit-plugin-access",
+   "versions": {
+    "0.1.0": {
+     "wheel": "aaa4ee92092d6930e708a00ce23d427a182fec290dd3d0e54f4ffa75cfaccf8e",
+     "web": "67a224477dcb425131a36be8febf70258bca0031cd187745a084195504904efa",
+     "at": "2027-01-01T14:18:39Z"
+    }
+   }
+  },
+  "sso": {
+   "repo": "eavekit/eavekit-plugin-sso",
+   "versions": {
+    "0.2.8": {
+     "wheel": "3447435385023cf91f2091b13fcced676f3cc5a3424a56fbe975cfc57bb78e1d",
+     "web": "78e6573fae459f09e54de08baaab8c1bdfa57a70b39a43347d9c51cd1aa31c66",
+     "at": "2027-01-01T14:09:51Z"
+    }
+   }
+  },
+  "visitor": {
+   "repo": "eavekit/eavekit-plugin-visitor",
+   "versions": {
+    "0.1.4": {
+     "wheel": "ec3da470b7747eb14bf4483f7a8624225b0b1c4abd8df6ee2d14c4923d6f9ba2",
+     "web": "b5fb432bb275fa372913ed48d2a5653bebf6806c1d53c083ec4dde58db11d8a5",
+     "at": "2027-01-01T14:04:17Z"
+    }
+   }
+  },
+  "security": {
+   "repo": "eavekit/eavekit-plugin-security",
+   "versions": {
+    "0.2.0": {
+     "wheel": "5f653e679879a91b4f3e6ffd8c68ed8ee9254854b0ba7e43419dbb45d4ea3a2c",
+     "web": "8087e4de0c16b8481b6a09b3c5f0ea7fd73d02f932fbbb25f0d10ec2c08c849b",
+     "at": "2027-01-01T14:14:15Z"
+    }
+   }
+  },
+  "collect": {
+   "repo": "eavekit/eavekit-plugin-collect",
+   "versions": {
+    "0.1.2": {
+     "wheel": "bf646879be11c1dceb9d0963fa0abc16bd5a5fc89feb0715dce021f719ce943a",
+     "web": "08f65b3fc774a9338b868ba106341f7b4f98c1601efd84d983d79d1c738d969a",
+     "at": "2027-01-01T13:48:22Z"
+    }
+   }
+  }
+ },
+ "libraries": {
+  "sunlatch": {
+   "repo": "eavekit/sunlatch",
+   "versions": {
+    "1.2.2": {
+     "wheel": "a608553d60795b1356789d0d9f4083d4368e6c3bb2305d65fa4b579d345bc30a",
+     "at": "2027-01-01T08:07:28Z"
+    }
+   }
   }
  }
 }
