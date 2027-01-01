@@ -15,6 +15,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 ROOT = Path(__file__).parent.parent
 DAY, DAYS = 86400, 90
 USER = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}")  # GitHub 用户名
+TONGUE = re.compile(r"[a-z]{2,3}(-[A-Z][a-z]{3})?(-[A-Z]{2})?")  # 语言代码，例如 zh-CN、en
 PLAIN = {"index.json", "index.sig", "releases.json", "index.html", ".nojekyll"}
 
 
@@ -22,14 +23,39 @@ class Stop(Exception):
     """有一处不对，这次什么都不发，网上的还是原来那份。"""
 
 
-def plugins(file: Path = ROOT / "plugins.toml") -> dict[str, dict[str, Any]]:
+def words(file: Path = ROOT / "words.toml") -> dict[str, dict[str, Any]]:
+    """每个插件的 {语言: {title, about, keywords}}，zh-CN 只有关键词。"""
+    got = tomllib.loads(file.read_text("utf-8"))
+    for name, x in got.items():
+        for tongue, told in x.items():
+            want = {"keywords"} if tongue == "zh-CN" else {"title", "about", "keywords"}
+            if not TONGUE.fullmatch(tongue) or set(told) != want or not _fine(told):
+                raise Stop(f"words.toml 里 {name} 的 {tongue} 写得不对，格式见文件开头")
+        if not {"zh-CN", "en"} <= set(x):
+            raise Stop(f"words.toml 里 {name} 缺少 zh-CN 或 en")
+    return got
+
+
+def _fine(told: Mapping[str, Any]) -> bool:
+    def text(x: Any, most: int) -> bool:
+        return isinstance(x, str) and 0 < len(x) <= most and x == " ".join(x.split()) and x.isprintable()
+
+    more = told["keywords"]
+    return (isinstance(more, list) and 0 < len(more) <= 30 and all(text(x, 40) for x in more) and len({x.casefold() for x in more}) == len(more)
+            and text(told.get("title", "x"), 40) and text(told.get("about", "x"), 200))
+
+
+def plugins(file: Path = ROOT / "plugins.toml", told: Path = ROOT / "words.toml") -> dict[str, dict[str, Any]]:
+    """收录的仓库，加上 words.toml 里的其他语言，键名是 i18n。"""
     got = tomllib.loads(file.read_text("utf-8"))
     for name, x in got.items():
         want = "eavekit/eavekit" if name == "eavekit" else f"eavekit/eavekit-plugin-{name.replace('_', '-')}"
         fine = re.fullmatch(r"[a-z][a-z0-9_]*", name) and x.get("repo") == want and isinstance(x.get("id"), int)
         if not fine or not people(x.get("authors")) or set(x) - {"repo", "id", "authors", "withdrawn", "waiting", "title"} or ("waiting" in x) != ("title" in x):
             raise Stop(f"plugins.toml 里 {name} 写得不对，仓库应为 {want}")
-    return got
+    if odd := set(more := words(told)) ^ set(got):
+        raise Stop(f"plugins.toml 和 words.toml 里的插件不一样：{'、'.join(sorted(odd))}")
+    return {name: x | {"i18n": more[name]} for name, x in got.items()}
 
 
 TEXTS, LINES = ("repo", "title", "about", "license", "version", "commit", "wheel"), ("permissions", "data", "network")
@@ -55,8 +81,8 @@ def people(authors: Any) -> bool:
 
 
 def credit(x: Mapping[str, Any]) -> dict[str, Any]:
-    """写进清单的作者和源码地址，只照 plugins.toml，不看插件包里写的。"""
-    return {"authors": x["authors"], "repository": f"https://github.com/{x['repo']}"}
+    """写进清单的作者、源码地址和其他语言，只照这个仓库里的文件，不看插件包里写的。"""
+    return {"authors": x["authors"], "repository": f"https://github.com/{x['repo']}", "i18n": x["i18n"]}
 
 
 def keys(file: Path = ROOT / "keys.txt") -> list[str]:
@@ -100,8 +126,8 @@ def check(new: Path, old: Path, listed: Mapping[str, Mapping[str, Any]], now: fl
     for which, r in rows.items():
         if r["name"] not in listed or r["project"] != listed[r["name"]]["repo"] or which in gone:
             raise Stop(f"{r['name']} {r['version']} 不该在清单里，它写的项目是 {r['project']}")
-        if {k: r.get(k) for k in ("authors", "repository")} != credit(listed[r["name"]]):
-            raise Stop(f"{r['name']} {r['version']} 的作者或源码地址和 plugins.toml 不一样")
+        if {k: r.get(k) for k in ("authors", "repository", "i18n")} != credit(listed[r["name"]]):
+            raise Stop(f"{r['name']} {r['version']} 的作者、源码地址或其他语言和 plugins.toml、words.toml 不一样")
         if r["file"] != f"{r['name']}-{r['version']}.eave" or hashlib.sha256((new / r["file"]).read_bytes()).hexdigest() != r["sha256"]:
             raise Stop(f"{r['file']} 和清单里的哈希不一致")
         fine |= {r["file"], *(f"shots/{x}" for x in r["shots"])}

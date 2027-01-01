@@ -1,0 +1,84 @@
+# 每个插件在其他语言里的名称、说明，以及搜索用的关键词。写进签过名的清单，键名是 i18n。
+# 语言代码用 BCP 47 的写法，例如 zh-CN、en。加一种语言，就在每个插件下面加一行。
+# zh-CN 只写关键词，中文的名称和说明取自插件包。其他语言三项都要写。
+# 关键词写名称和说明里没有、但别人会拿来搜的说法。
+
+[eavekit]
+zh-CN = { keywords = ["屋檐", "框架", "核心"] }
+en = { title = "EaveKit", about = "A thin framework that lets different site admin panels share the same plugins", keywords = ["framework", "core"] }
+
+[safety]
+zh-CN = { keywords = ["防护", "限频", "封禁", "拉黑", "加密", "审计", "操作记录", "防火墙"] }
+en = { title = "Site Protection", about = "Encryption, rate limiting, blocking, and a tamper-evident activity log", keywords = ["security", "safety", "ban", "firewall", "audit log", "admin"] }
+
+[login]
+zh-CN = { keywords = ["登陆", "账号", "用户", "通行密钥", "指纹", "验证码", "两步验证"] }
+en = { title = "Sign-in", about = "Passwordless sign-in for the admin panel, with passkeys, one-time codes, and multiple users", keywords = ["login", "log in", "auth", "authentication", "account", "2fa", "totp", "webauthn", "security"] }
+
+[backup]
+zh-CN = { keywords = ["备份", "恢复", "还原", "异地", "灾备"] }
+en = { title = "Backup", about = "Encrypted daily backups with regular restore drills and off-site copies", keywords = ["back up", "recovery", "snapshot", "data", "security"] }
+
+[manager]
+zh-CN = { keywords = ["插件市场", "应用商店", "扩展", "升级", "来源"] }
+en = { title = "Plugin Manager", about = "Install, update, disable, and uninstall plugins, with automatic rollback if something fails", keywords = ["marketplace", "store", "extensions", "add-ons", "upgrade", "admin"] }
+
+[mail]
+zh-CN = { keywords = ["邮箱", "电子邮件", "发信", "通知"] }
+en = { title = "Mail", about = "Sends email for other plugins and retries automatically on failure", keywords = ["e-mail", "smtp", "notifications"] }
+
+[alerts]
+zh-CN = { keywords = ["报警", "监控", "提醒", "宕机", "异常"] }
+en = { title = "Alerts", about = "Watches your site for problems, reminds you daily until they are fixed, and tells you when it recovers", keywords = ["monitoring", "uptime", "downtime", "notifications", "warning", "admin"] }
+
+[comments]
+zh-CN = { keywords = ["留言", "回复", "审核", "讨论"] }
+en = { title = "Comments", about = "Site comments with moderation, replies, blocking, and visitor sign-in", keywords = ["discussion", "feedback", "guestbook", "website"] }
+
+[publish]
+zh-CN = { keywords = ["提交", "推送", "同步"] }
+en = { title = "Publish", about = "Commits published content to GitHub and retries automatically on failure", keywords = ["git", "push", "sync", "content", "website"] }
+
+[writing]
+zh-CN = { keywords = ["文章", "博客", "编辑器", "草稿", "写文章"] }
+en = { title = "Writing", about = "Edit posts and site details, with drafts saved automatically until you publish", keywords = ["blog", "editor", "articles", "markdown", "content", "cms", "website"] }
+
+[deploy]
+zh-CN = { keywords = ["部署", "发布", "上线", "回滚"] }
+en = { title = "Deploy", about = "Put a new version of your site live from the admin panel, with rollback", keywords = ["deployment", "release", "go live", "website"] }
+
+[visits]
+zh-CN = { keywords = ["流量", "浏览量", "访客", "数据分析", "统计"] }
+en = { title = "Web Analytics", about = "Counts visitors, page views, and referrers without adding a script to your pages", keywords = ["visits", "statistics", "stats", "traffic", "pv", "uv", "website"] }
+
+[search]
+zh-CN = { keywords = ["搜索", "查找", "全文", "拼音", "语义"] }
+en = { title = "Search", about = "Site-wide search by keyword, pinyin, or meaning that respects access permissions", keywords = ["find", "full-text", "semantic", "vector", "content", "tools"] }
+
+[drive]
+zh-CN = { keywords = ["云盘", "文件", "存储", "上传", "共享"] }
+en = { title = "Drive", about = "File storage with folders, instant uploads, version history, trash, previews, and search", keywords = ["files", "cloud", "documents", "nas"] }
+
+[photos]
+zh-CN = { keywords = ["相册", "图片", "人脸识别", "文字识别", "地点"] }
+en = { title = "Photo Recognition", about = "Recognizes text, faces, and scenes, and groups photos by person, event, and place", keywords = ["images", "pictures", "gallery", "album", "ocr", "face recognition", "files", "tools"] }
+
+[sponsor]
+zh-CN = { keywords = ["打赏", "捐赠", "赞赏", "爱发电"] }
+en = { title = "Sponsors", about = "Syncs sponsorships from Afdian and adds them to your site's sponsor list once you approve them", keywords = ["donate", "donations", "support", "tips", "website"] }
+
+[downloads]
+zh-CN = { keywords = ["下载", "安装包", "分发", "软件", "镜像"] }
+en = { title = "Downloads", about = "Offer software downloads on your own site, with automatic new versions, manual uploads, and rollback", keywords = ["files", "installer", "releases", "mirror", "distribution", "website"] }
+
+[database]
+zh-CN = { keywords = ["容量", "表", "连接数", "存储"] }
+en = { title = "Database", about = "Shows database size, how much each plugin uses, and open connections", keywords = ["postgresql", "sqlite", "sql", "storage", "data", "admin"] }
+
+[notes]
+zh-CN = { keywords = ["笔记", "备忘", "记事"] }
+en = { title = "Notes", about = "Jot down short notes", keywords = ["memo", "sticky notes", "content", "tools"] }
+
+[transfer]
+zh-CN = { keywords = ["传文件", "互传", "隔空投送", "剪贴板", "分享"] }
+en = { title = "Quick Transfer", about = "Send files and text between devices using only a browser", keywords = ["share", "airdrop", "clipboard", "tools"] }

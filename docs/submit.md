@@ -73,6 +73,10 @@
   "about": "一句话说明用途",
   "authors": ["someone"],
   "repository": "https://github.com/someone/eavekit-plugin-example",
+  "i18n": {
+    "zh-CN": { "keywords": ["样例", "演示"] },
+    "en": { "title": "Example", "about": "What it does, in one sentence", "keywords": ["sample", "demo"] }
+  },
   "source": {
     "name": "someone",
     "url": "https://someone.github.io/eavekit-source",
@@ -88,6 +92,7 @@
 | `title`、`about` | 名称和一句话用途，纯文字 |
 | `authors` | 作者的 GitHub 用户名，可以有多个，不写 `@` |
 | `repository` | 源码地址，必须是文件所在的仓库 |
+| `i18n` | 可选。其他语言的名称和说明，以及搜索关键词。键名是语言代码，例如 `zh-CN`、`en`；`title`、`about`、`keywords` 都可以不写，没有写的用外层的 `title` 和 `about`。关键词只用于搜索，不显示 |
 | `source` | 可选。作者自己的来源：名称、地址和公钥。来源的做法见[插件管理的说明](https://github.com/eavekit/eavekit-plugin-manager#来源和链接) |
 
 格式可以用 [eavekit-plugin.schema.json](eavekit-plugin.schema.json) 校验，不能有其他字段。

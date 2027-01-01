@@ -90,7 +90,8 @@ class World:
         monkeypatch.setattr(common, "plugins", lambda: self.listed)
 
     def list(self, *names):
-        self.listed = {n: {"repo": f"eavekit/eavekit-plugin-{n}", "id": len(n), "authors": ["someone"]} for n in names}
+        self.listed = {n: {"repo": f"eavekit/eavekit-plugin-{n}", "id": len(n), "authors": ["someone"],
+                           "i18n": {"zh-CN": {"keywords": ["某"]}, "en": {"title": n.title(), "about": "About", "keywords": [n]}}} for n in names}
 
     def build(self):
         return build.build(self.live, self.out, self.listed, self.hub)
@@ -280,10 +281,45 @@ def test_authors_come_from_our_list_only(it):
     it.build()
     file = it.out / "site/index.json"
     good = json.loads(file.read_bytes())
-    for change in ({"authors": ["impostor"]}, {"repository": "https://github.com/x/y"}):
+    for change in ({"authors": ["impostor"]}, {"repository": "https://github.com/x/y"}, {"i18n": {}}, {"i18n": {"en": {"title": "Impostor"}}}):
         file.write_text(json.dumps({**good, "plugins": [*good["plugins"][:-1], good["plugins"][-1] | change]}), "utf-8")
-        with pytest.raises(Stop, match="作者或源码地址"):
+        with pytest.raises(Stop, match="作者、源码地址或其他语言"):
             it.sign()
+
+
+def test_other_languages_are_in_every_row(it):
+    """中文照旧取自插件包，只改了词也重新签，旧版插件管理照样认得。"""
+    it.go()
+    row = next(r for r in common.index(it.live)["plugins"] if r["name"] == "notes")
+    assert row["title"] == "notes" and row["i18n"] == it.listed["notes"]["i18n"]
+    it.listed["notes"]["i18n"]["ja"] = {"title": "メモ", "about": "短いメモ", "keywords": ["付箋"]}
+    assert it.go() == [] and common.index(it.live)["serial"] == 2
+    got = read_index(Source("main", "https://x.example", it.keys[0][1]), 0, lambda url: (it.live / url.rsplit("/", 1)[1]).read_bytes())
+    assert next(r for r in got["plugins"] if r["name"] == "notes")["i18n"]["ja"]["title"] == "メモ"
+
+
+EN = 'en = { title = "Notes", about = "Short notes", keywords = ["memo"] }'
+
+
+@pytest.mark.parametrize("lines, fine", [
+    (['zh-CN = { keywords = ["笔记"] }', EN], True), ([EN], False), (['zh-CN = { keywords = ["笔记"] }'], False),
+    (['zh-CN = { keywords = [] }', EN], False), (['zh-CN = { keywords = ["a", "A"] }', EN], False), (['zh-CN = { keywords = [" a"] }', EN], False),
+    (['zh-CN = { title = "便签", keywords = ["笔记"] }', EN], False), (['zh-CN = { keywords = ["笔记"] }', EN.replace("Short notes", "x" * 201)], False),
+    (['zh-CN = { keywords = ["笔记"] }', EN, EN.replace("en =", "EN =")], False), (['zh-CN = { keywords = ["笔记"] }', EN, EN.replace("en =", "ja =")], True),
+])
+def test_words_are_well_written(tmp_path, lines, fine):
+    (file := tmp_path / "words.toml").write_text("\n".join(["[notes]", *lines]), "utf-8")
+    if fine:
+        assert "en" in common.words(file)["notes"]
+    else:
+        with pytest.raises(Stop, match="words.toml"):
+            common.words(file)
+
+
+def test_every_plugin_has_words(tmp_path):
+    (file := tmp_path / "words.toml").write_text(f'[notes]\nzh-CN = {{ keywords = ["笔记"] }}\n{EN}\n', "utf-8")
+    with pytest.raises(Stop, match="不一样"):
+        REAL(told=file)
 
 
 @pytest.mark.parametrize("who, fine", [(["a"], True), (["a-b", "C1"], True), ([], False), (None, False), ("a", False), (["a", "A"], False), (["@a"], False),
@@ -341,11 +377,11 @@ def test_the_file_authors_put_in_their_repository():
     look = jsonschema.Draft202012Validator(rule)
     look.check_schema(rule)
     assert look.is_valid(good) and len(base64.b64decode(good["source"]["key"], validate=True)) == 32
-    assert look.is_valid({k: v for k, v in good.items() if k != "source"}) and look.is_valid(good | {"source": good["source"] | {"key": pair()[1]}})
+    assert look.is_valid({k: v for k, v in good.items() if k not in ("source", "i18n")}) and look.is_valid(good | {"source": good["source"] | {"key": pair()[1]}})
     assert all(common.people([x]) == look.is_valid(good | {"authors": [x]}) for x in ("a", "a-b", "-a", "a--b", "@a", "a" * 39, "a" * 40))
     for bad in ({"format": 2}, {"odd": 1}, {"authors": []}, {"authors": ["@a"]}, {"repository": "http://github.com/a/b"}, {"repository": "https://github.com/a/b/c"}, {"title": ""},
                 {"source": {}}, *({"source": good["source"] | x} for x in ({"url": "http://a.b"}, {"url": "https://a.b/"}, {"url": "https://u:p@a.b"}, {"key": "x"},
-                {"name": "a b"}))):
+                {"name": "a b"})), {"i18n": {}}, {"i18n": {"EN": {"title": "x"}}}, {"i18n": {"en": {}}}, {"i18n": {"en": {"odd": "x"}}}, {"i18n": {"en": {"keywords": "x"}}}):
         assert not look.is_valid(good | bad), bad
 
 
