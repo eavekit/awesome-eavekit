@@ -61,6 +61,8 @@ gh workflow run update.yml -R eavekit/awesome-eavekit
 
 ### 泄露后更换
 
+更换前，先通知内置了这些公钥的展示站点和镜像，请他们确认两把公钥都已内置。只内置第一把的站点会拒绝新清单。
+
 1. 检查 `main` 和 `site` 分支的提交和运行记录。`site` 分支被改过时，先恢复到最后一份正常的清单。
 2. 将 `signing` 环境中的 `SIGNING_KEY` 换成第二把私钥。
 3. 手动运行 `update`，勾选“没有变化也重新签名”。完成后，新清单由第二把密钥签名。
