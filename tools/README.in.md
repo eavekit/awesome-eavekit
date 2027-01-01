@@ -2,6 +2,8 @@
 
 [屋檐 EaveKit](https://github.com/eavekit/eavekit) 的公开插件，以及后台“插件管理”默认使用的官方更新源。
 
+也可以在[官网插件页](https://www.muyangplus.top/projects/eavekit/plugins/)搜索、按标签筛选和查看截图。
+
 [![更新](https://img.shields.io/github/actions/workflow/status/eavekit/awesome-eavekit/update.yml?branch=main&label=%E6%9B%B4%E6%96%B0)](https://github.com/eavekit/awesome-eavekit/actions/workflows/update.yml)
 ![插件](https://img.shields.io/badge/%E6%8F%92%E4%BB%B6-{{MANY}}%20%E4%B8%AA-blue)
 [![许可证](https://img.shields.io/github/license/eavekit/awesome-eavekit?label=%E8%AE%B8%E5%8F%AF%E8%AF%81)](LICENSE)

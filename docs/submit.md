@@ -60,7 +60,7 @@
 
 ## 不投稿也能被官网展示
 
-官网的插件展示页正在准备。上线后会展示带有 `eavekit-plugin` 标签的公开仓库，不需要提交 PR：
+[官网插件页](https://www.muyangplus.top/projects/eavekit/plugins/)已上线，目前只展示已收录的插件。之后会展示带有 `eavekit-plugin` 标签的公开仓库，不需要提交 PR，可以提前准备：
 
 1. 在 GitHub 仓库的“About”中添加主题 `eavekit-plugin`。
 2. 在默认分支的根目录放一个 `eavekit-plugin.json`：
