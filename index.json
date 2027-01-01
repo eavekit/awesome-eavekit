@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 5,
- "until": 1806585673,
+ "serial": 6,
+ "until": 1806586616,
  "plugins": [
   {
    "about": "监测站点异常并发送告警，未恢复时每日提醒，恢复后通知",
@@ -72,6 +72,44 @@
    ],
    "file": "backup-0.2.11.eave",
    "sha256": "7c9ea3e682520804a558a6906fe7572b4f306803da8ce850607554c9d86dee7c",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-backup"
+  },
+  {
+   "about": "每日加密备份，定期恢复演练，支持异地备份",
+   "depends": [],
+   "essential": false,
+   "name": "backup",
+   "needs": [
+    "storage"
+   ],
+   "notes": "更新内容\n\n- 备份 PostgreSQL 时，说明为 `不进备份` 的表也只备份结构，不包含内容，与 MySQL、MariaDB 一致。以前只跳过不记录日志的表（`UNLOGGED`），这种表在数据库异常终止后会清空，不适合存放需要保留的内容。\n- 备份和演练的结果列出只备份结构的表，命令输出和“备份”页都会显示。没有这种表时不显示。\n- 设置、命令和备份的格式不变，以前的备份仍可使用。MySQL 和 MariaDB 不受影响。\n\n升级\n\n- 无升级步骤。\n- 自己给 PostgreSQL 的表写过 `不进备份` 说明的，升级后这些表的内容不再进入备份，需要备份的先去掉说明。\n- 升级后运行一次 `backup`，查看结果中列出的表，确认没有需要保留的。\n\n回退\n\n- 可直接换回 0.2.11，换回后 PostgreSQL 中说明为 `不进备份` 的表会重新进入备份。",
+   "project": "eavekit/eavekit-plugin-backup",
+   "protocol": "0.1",
+   "provides": [],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.25",
+    "sunlatch<2,>=1.0",
+    "psycopg[binary]>=3.2"
+   ],
+   "suggests": [],
+   "title": "备份",
+   "uses": [],
+   "version": "0.2.12",
+   "tags": [
+    "数据",
+    "安全"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M4 4v5h5M4.300 9A8.500 8.500 0 1 1 3.500 13\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M10 10h5v5h-5Z\"></path></svg>",
+   "shots": [
+    "258a036cadc408aa109631371863d783aeba905730a3470b9c79fda1104428de.webp",
+    "d53bbf965dc8a833de2daf25e1733eff49db5eddece0bad3693b88d57ebf165e.webp"
+   ],
+   "file": "backup-0.2.12.eave",
+   "sha256": "e2304a99bda26b6882e0e61fc9c3af20b0027987aaf46da48eb4ae44e181b4a3",
    "authors": [
     "muyangplus"
    ],
