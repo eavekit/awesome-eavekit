@@ -45,6 +45,13 @@
         }
       }
     },
+    "tags": {
+      "description": "可选。功能标签，写 tags.toml 里的中文标签，不认识的会被忽略",
+      "type": "array",
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 12 }
+    },
     "source": {
       "description": "安装来源。不写时只展示，不能安装",
       "type": "object",

@@ -9,11 +9,11 @@ en = { title = "EaveKit", about = "A thin framework that lets different site adm
 
 [safety]
 zh-CN = { keywords = ["防护", "限频", "封禁", "拉黑", "加密", "审计", "操作记录", "防火墙"] }
-en = { title = "Site Protection", about = "Encryption, rate limiting, blocking, and a tamper-evident activity log", keywords = ["security", "safety", "ban", "firewall", "audit log", "admin"] }
+en = { title = "Safeguards", about = "Encryption, rate limiting, blocking, and a tamper-evident activity log", keywords = ["security", "safety", "protection", "ban", "firewall", "audit log", "admin"] }
 
 [login]
 zh-CN = { keywords = ["登陆", "账号", "用户", "通行密钥", "指纹", "验证码", "两步验证"] }
-en = { title = "Sign-in", about = "Passwordless sign-in for the admin panel, with passkeys, one-time codes, and multiple users", keywords = ["login", "log in", "auth", "authentication", "account", "2fa", "totp", "webauthn", "security"] }
+en = { title = "Login", about = "Passwordless login for the admin panel, with passkeys, one-time codes, and multiple users", keywords = ["log in", "sign in", "auth", "authentication", "account", "2fa", "totp", "webauthn", "security"] }
 
 [backup]
 zh-CN = { keywords = ["备份", "恢复", "还原", "异地", "灾备"] }
@@ -33,7 +33,7 @@ en = { title = "Alerts", about = "Watches your site for problems, reminds you da
 
 [comments]
 zh-CN = { keywords = ["留言", "回复", "审核", "讨论"] }
-en = { title = "Comments", about = "Site comments with moderation, replies, blocking, and visitor sign-in", keywords = ["discussion", "feedback", "guestbook", "website"] }
+en = { title = "Comments", about = "Site comments with moderation, replies, blocking, and visitor login", keywords = ["discussion", "feedback", "guestbook", "website"] }
 
 [publish]
 zh-CN = { keywords = ["提交", "推送", "同步"] }
@@ -45,11 +45,11 @@ en = { title = "Writing", about = "Edit posts and site details, with drafts save
 
 [deploy]
 zh-CN = { keywords = ["部署", "发布", "上线", "回滚"] }
-en = { title = "Deploy", about = "Put a new version of your site live from the admin panel, with rollback", keywords = ["deployment", "release", "go live", "website"] }
+en = { title = "Site Deploy", about = "Put a new version of your site live from the admin panel, with rollback", keywords = ["deployment", "release", "go live", "website"] }
 
 [visits]
 zh-CN = { keywords = ["流量", "浏览量", "访客", "数据分析", "统计"] }
-en = { title = "Web Analytics", about = "Counts visitors, page views, and referrers without adding a script to your pages", keywords = ["visits", "statistics", "stats", "traffic", "pv", "uv", "website"] }
+en = { title = "Site Analytics", about = "Counts visitors, page views, and referrers without adding a script to your pages", keywords = ["web analytics", "visits", "statistics", "stats", "traffic", "pv", "uv", "website"] }
 
 [search]
 zh-CN = { keywords = ["搜索", "查找", "全文", "拼音", "语义"] }

@@ -73,6 +73,7 @@
   "about": "一句话说明用途",
   "authors": ["someone"],
   "repository": "https://github.com/someone/eavekit-plugin-example",
+  "tags": ["内容", "工具"],
   "i18n": {
     "zh-CN": { "keywords": ["样例", "演示"] },
     "en": { "title": "Example", "about": "What it does, in one sentence", "keywords": ["sample", "demo"] }
@@ -92,6 +93,7 @@
 | `title`、`about` | 名称和一句话用途，纯文字 |
 | `authors` | 作者的 GitHub 用户名，可以有多个，不写 `@` |
 | `repository` | 源码地址，必须是文件所在的仓库 |
+| `tags` | 可选。功能标签，最多 8 个，只能从以下标签中选择，不认识的会被忽略：内容、网站、文件、工具、通知、安全、数据、运维。以 [tags.toml](../tags.toml) 为准 |
 | `i18n` | 可选。其他语言的名称和说明，以及搜索关键词。键名是语言代码，例如 `zh-CN`、`en`；`title`、`about`、`keywords` 都可以不写，没有写的用外层的 `title` 和 `about`。关键词只用于搜索，不显示 |
 | `source` | 可选。作者自己的来源：名称、地址和公钥。来源的做法见[插件管理的说明](https://github.com/eavekit/eavekit-plugin-manager#来源和链接) |
 

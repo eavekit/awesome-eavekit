@@ -45,17 +45,30 @@ def _fine(told: Mapping[str, Any]) -> bool:
             and text(told.get("title", "x"), 40) and text(told.get("about", "x"), 200))
 
 
+def tags(file: Path = ROOT / "tags.toml") -> dict[str, dict[str, str]]:
+    """功能标签，{中文: {语言: 名称}}。"""
+    got = tomllib.loads(file.read_text("utf-8"))
+    for tag, x in got.items():
+        names = all(TONGUE.fullmatch(k) and isinstance(v, str) and 0 < len(v) <= 20 for k, v in x.items())
+        if not 0 < len(tag) <= 12 or "en" not in x or not names:
+            raise Stop(f"tags.toml 里 {tag} 写得不对，格式见文件开头")
+    return got
+
+
 def plugins(file: Path = ROOT / "plugins.toml", told: Path = ROOT / "words.toml") -> dict[str, dict[str, Any]]:
     """收录的仓库，加上 words.toml 里的其他语言，键名是 i18n。"""
-    got = tomllib.loads(file.read_text("utf-8"))
+    got, known = tomllib.loads(file.read_text("utf-8")), tags()
     for name, x in got.items():
         want = "eavekit/eavekit" if name == "eavekit" else f"eavekit/eavekit-plugin-{name.replace('_', '-')}"
         fine = re.fullmatch(r"[a-z][a-z0-9_]*", name) and x.get("repo") == want and isinstance(x.get("id"), int)
-        if not fine or not people(x.get("authors")) or set(x) - {"repo", "id", "authors", "withdrawn", "waiting", "title"} or ("waiting" in x) != ("title" in x):
+        if not fine or not people(x.get("authors")) or set(x) - {"repo", "id", "authors", "tags", "withdrawn", "waiting", "title"} or ("waiting" in x) != ("title" in x):
             raise Stop(f"plugins.toml 里 {name} 写得不对，仓库应为 {want}")
+        mine = x.get("tags", [])
+        if not isinstance(mine, list) or not all(isinstance(k, str) and k in known for k in mine) or len(set(mine)) != len(mine) or len(mine) > 8:
+            raise Stop(f"plugins.toml 里 {name} 的 tags 只能写 tags.toml 里有的，不能重复，最多 8 个")
     if odd := set(more := words(told)) ^ set(got):
         raise Stop(f"plugins.toml 和 words.toml 里的插件不一样：{'、'.join(sorted(odd))}")
-    return {name: x | {"i18n": more[name]} for name, x in got.items()}
+    return {name: x | {"i18n": more[name], "tags": x.get("tags", [])} for name, x in got.items()}
 
 
 TEXTS, LINES = ("repo", "title", "about", "license", "version", "commit", "wheel"), ("permissions", "data", "network")
@@ -81,8 +94,8 @@ def people(authors: Any) -> bool:
 
 
 def credit(x: Mapping[str, Any]) -> dict[str, Any]:
-    """写进清单的作者、源码地址和其他语言，只照这个仓库里的文件，不看插件包里写的。"""
-    return {"authors": x["authors"], "repository": f"https://github.com/{x['repo']}", "i18n": x["i18n"]}
+    """写进清单的作者、源码地址、其他语言和功能标签，只照这个仓库里的文件，不看插件包里写的。"""
+    return {"authors": x["authors"], "repository": f"https://github.com/{x['repo']}", "i18n": x["i18n"], "tags": x["tags"]}
 
 
 def keys(file: Path = ROOT / "keys.txt") -> list[str]:
@@ -122,12 +135,14 @@ def check(new: Path, old: Path, listed: Mapping[str, Mapping[str, Any]], now: fl
         which = r["name"], r["version"]
         if which not in gone and r["name"] in listed and rows.get(which, {}).get("sha256") != r["sha256"]:
             raise Stop(f"{r['name']} {r['version']} 已经发布过，内容变了或不见了")
+    if got.get("tag_names") != tags():
+        raise Stop("清单里的标签表和 tags.toml 不一样")
     fine = set(PLAIN)
     for which, r in rows.items():
         if r["name"] not in listed or r["project"] != listed[r["name"]]["repo"] or which in gone:
             raise Stop(f"{r['name']} {r['version']} 不该在清单里，它写的项目是 {r['project']}")
-        if {k: r.get(k) for k in ("authors", "repository", "i18n")} != credit(listed[r["name"]]):
-            raise Stop(f"{r['name']} {r['version']} 的作者、源码地址或其他语言和 plugins.toml、words.toml 不一样")
+        if {k: r.get(k) for k in ("authors", "repository", "i18n", "tags")} != credit(listed[r["name"]]):
+            raise Stop(f"{r['name']} {r['version']} 的作者、源码地址、其他语言或标签和 plugins.toml、words.toml 不一样")
         if r["file"] != f"{r['name']}-{r['version']}.eave" or hashlib.sha256((new / r["file"]).read_bytes()).hexdigest() != r["sha256"]:
             raise Stop(f"{r['file']} 和清单里的哈希不一致")
         fine |= {r["file"], *(f"shots/{x}" for x in r["shots"])}
