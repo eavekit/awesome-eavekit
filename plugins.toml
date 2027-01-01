@@ -58,8 +58,6 @@ id = 1512223016
 [drive]  # 网盘
 repo = "eavekit/eavekit-plugin-drive"
 id = 1512227051
-title = "网盘"
-waiting = "0.2.2 的插件包无法在后台安装，等待下一个版本"
 
 [photos]  # 照片识别
 repo = "eavekit/eavekit-plugin-photos"
