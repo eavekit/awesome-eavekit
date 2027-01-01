@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 9,
- "until": 1806588386,
+ "serial": 10,
+ "until": 1806588979,
  "plugins": [
   {
    "about": "监测站点异常并发送告警，未恢复时每日提醒，恢复后通知",
@@ -805,6 +805,67 @@
    "shots": [],
    "file": "manager-0.9.3.eave",
    "sha256": "c60b45384373405c3fa535088518141e0333b0adc4ec0268771a3b27b3b1f6e7",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-manager",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "插件市场",
+      "应用商店",
+      "扩展",
+      "升级",
+      "来源"
+     ]
+    },
+    "en": {
+     "title": "Plugin Manager",
+     "about": "Install, update, disable, and uninstall plugins, with automatic rollback if something fails",
+     "keywords": [
+      "marketplace",
+      "store",
+      "extensions",
+      "add-ons",
+      "upgrade",
+      "admin"
+     ]
+    }
+   }
+  },
+  {
+   "about": "安装、更新、停用和卸载插件，失败时自动回退",
+   "depends": [],
+   "essential": true,
+   "name": "manager",
+   "needs": [
+    "step_up"
+   ],
+   "notes": "更新内容\n\n- 安装插件前需要先信任作者。首次安装某位作者的插件时，显示作者的 GitHub 用户名、来源和公钥指纹，并说明插件可以读取和修改网站的全部数据，确认并验证身份后才能安装；同一作者的其他插件和更新不再询问。官方来源和配置文件中的来源默认受信任。\n- 在后台添加来源不再同时信任它的作者，首次安装时再确认。\n- 可以随时取消信任作者，不用先移除来源。取消后不能再安装和更新该作者的插件，已安装的继续运行并显示提示。\n- 插件列表、市场和安装确认中显示作者和源码地址，点击可打开 GitHub。官方来源中的插件以签名清单为准，其他插件注明“由插件自己填写”，没有填写的显示“未注明”。\n- 官方来源中的插件标注“已审核”，表示收录时检查过，不担保没有问题。是否标注只由官方签名决定，插件和其他来源不能自行标注。\n- 添加来源时可以粘贴一段来源信息，自动填写名称、地址和公钥。\n- 官方来源增加官网镜像。GitHub 的线路较慢或无法连接时使用，核对同样的签名和 SHA-256；镜像无法使用时自动跳过。\n- “官方来源”只用于由官方公钥签名的来源。配置文件中名为 `main`、没有写 `title` 的自建来源，改为显示 `main`。\n- 增加两张截图，在插件展示页中显示。\n- 插件可以在插件类中写 `authors`，填写作者的 GitHub 用户名。\n\n升级\n\n- 已经添加的来源和已经信任的作者不变，不用重新信任。\n- 升级后需要重新构建站点的前端，才能看到作者、“已审核”和新的确认窗口。不重新构建时，首次安装其他作者的插件，信任后需要再点一次安装。\n- 希望自建的 `main` 来源显示其他名称时，在配置文件中写 `title`。\n- 最低要求不变。\n\n回退\n\n- 可以直接换回 0.9.3。已安装的插件和数据不受影响。\n- 在 0.9.4 中添加、但没有信任作者的来源，换回 0.9.3 后不显示，信任作者或重新添加后恢复。",
+   "project": "eavekit/eavekit-plugin-manager",
+   "protocol": "0.1",
+   "provides": [],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.23",
+    "cryptography>=42",
+    "packaging>=24",
+    "uvicorn>=0.30"
+   ],
+   "suggests": [],
+   "title": "插件管理",
+   "uses": [],
+   "version": "0.9.4",
+   "tags": [
+    "运维"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M3 3h7v7H3ZM3 14h7v7H3ZM14 14h7v7h-7Z\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M16 2h3v3h3v3h-3v3h-3V8h-3V5h3Z\"></path></svg>",
+   "shots": [
+    "98c16ae9ab770c643f60c1b5458080cd52fce7c91951624ef9678c1262100dcf.webp",
+    "a7342e06b44df658e08133c9772de0bb563fcd08cee3aadcdfd7cc0f180d2dc0.webp"
+   ],
+   "file": "manager-0.9.4.eave",
+   "sha256": "046e64e7b2189e345d9bdcbe73956690a3fb07135f97d17f4bbb6949cd31a5d1",
    "authors": [
     "muyangplus"
    ],

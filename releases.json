@@ -63,6 +63,11 @@
      "wheel": "bb7d1eb8df25787a804212d058d180516b5016e863e1ddb44a6d07e622154ce9",
      "web": "ede4553ff925656630222d55c3f72bfdf1caaeac6da553947bd3dbf41554998e",
      "at": "2027-01-01T11:54:07Z"
+    },
+    "0.9.4": {
+     "wheel": "4bd477b939feab394fdc2367b225da9e6c7c1fd00658342ccd6138036fb52ca7",
+     "web": "27f7609d4d7afff8eb1c4097e8003bcd4be59cdb6399950ba4fae5f192de479c",
+     "at": "2027-01-01T14:15:23Z"
     }
    }
   },
