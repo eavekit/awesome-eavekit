@@ -30,15 +30,13 @@
 | <img src="https://raw.githubusercontent.com/eavekit/eavekit/main/docs/icons/deploy-tile.svg" width="32" alt=""> | [网站上线](https://github.com/eavekit/eavekit-plugin-deploy) | 在后台发布网站新版本，支持回退 | [0.1.7](https://github.com/eavekit/eavekit-plugin-deploy/releases/tag/v0.1.7) | `>=0.1.23 <0.2` |
 | <img src="https://raw.githubusercontent.com/eavekit/eavekit/main/docs/icons/visits-tile.svg" width="32" alt=""> | [访问统计](https://github.com/eavekit/eavekit-plugin-visits) | 统计访客数、页面浏览量和访问来源，无需在网页中加入脚本 | [0.1.12](https://github.com/eavekit/eavekit-plugin-visits/releases/tag/v0.1.12) | `>=0.1.25 <0.2` |
 | <img src="https://raw.githubusercontent.com/eavekit/eavekit/main/docs/icons/search-tile.svg" width="32" alt=""> | [检索](https://github.com/eavekit/eavekit-plugin-search) | 全站搜索，支持关键词、拼音和语义搜索，结果遵循访问权限 | [0.3.2](https://github.com/eavekit/eavekit-plugin-search/releases/tag/v0.3.2) | `>=0.1.25 <0.2` |
-| <img src="https://raw.githubusercontent.com/eavekit/eavekit/main/docs/icons/drive-tile.svg" width="32" alt=""> | [网盘 \*](https://github.com/eavekit/eavekit-plugin-drive) | 网盘：文件夹、上传秒传、历史版本、回收站、预览和检索 | [0.2.2](https://github.com/eavekit/eavekit-plugin-drive/releases/tag/v0.2.2) | `>=0.1.25 <0.2` |
+| <img src="https://raw.githubusercontent.com/eavekit/eavekit/main/docs/icons/drive-tile.svg" width="32" alt=""> | [网盘](https://github.com/eavekit/eavekit-plugin-drive) | 网盘：文件夹、上传秒传、历史版本、回收站、预览和检索 | [0.2.3](https://github.com/eavekit/eavekit-plugin-drive/releases/tag/v0.2.3) | `>=0.1.25 <0.2` |
 | <img src="https://raw.githubusercontent.com/eavekit/eavekit/main/docs/icons/photos-tile.svg" width="32" alt=""> | [照片识别](https://github.com/eavekit/eavekit-plugin-photos) | 照片识别：认出文字、人脸和场景，按人、事件和地点归类 | [0.3.2](https://github.com/eavekit/eavekit-plugin-photos/releases/tag/v0.3.2) | `>=0.1.25 <0.2` |
 | <img src="https://raw.githubusercontent.com/eavekit/eavekit/main/docs/icons/sponsor-tile.svg" width="32" alt=""> | [赞助名单](https://github.com/eavekit/eavekit-plugin-sponsor) | 同步爱发电赞助，确认后加入网站赞助名单 | [0.3.0](https://github.com/eavekit/eavekit-plugin-sponsor/releases/tag/v0.3.0) | `>=0.1.13 <0.2` |
 | <img src="https://raw.githubusercontent.com/eavekit/eavekit/main/docs/icons/downloads-tile.svg" width="32" alt=""> | [软件下载](https://github.com/eavekit/eavekit-plugin-downloads) | 在自己的网站上分发软件安装包，支持自动获取新版本、手动上传和回退 | [0.4.1](https://github.com/eavekit/eavekit-plugin-downloads/releases/tag/v0.4.1) | `>=0.1.25 <0.2` |
 | <img src="https://raw.githubusercontent.com/eavekit/eavekit/main/docs/icons/database-tile.svg" width="32" alt=""> | [数据库](https://github.com/eavekit/eavekit-plugin-database) | 查看数据库容量、各插件占用和连接数 | [0.1.1](https://github.com/eavekit/eavekit-plugin-database/releases/tag/v0.1.1) | `>=0.1.25 <0.2` |
 | <img src="https://raw.githubusercontent.com/eavekit/eavekit/main/docs/icons/notes-tile.svg" width="32" alt=""> | [便签](https://github.com/eavekit/eavekit-plugin-notes) | 记录简短便签 | [0.2.7](https://github.com/eavekit/eavekit-plugin-notes/releases/tag/v0.2.7) | `>=0.1.13 <0.2` |
 | <img src="https://raw.githubusercontent.com/eavekit/eavekit/main/docs/icons/transfer-tile.svg" width="32" alt=""> | [快传](https://github.com/eavekit/eavekit-plugin-transfer) | 在设备之间传输文件和文字，只需浏览器 | [0.2.1](https://github.com/eavekit/eavekit-plugin-transfer/releases/tag/v0.2.1) | `>=0.1.23 <0.2` |
-
-\* 网盘暂未加入官方更新源：0.2.2 的插件包无法在后台安装，等待下一个版本。
 
 “最新版本”是各插件最新的正式发布。装在一起测试过的版本组合见框架的[官方名单](https://github.com/eavekit/eavekit/blob/main/eavekit/official.toml)。
 
@@ -54,7 +52,7 @@
 
 - 地址：`https://eavekit.github.io/awesome-eavekit`
 - 备用地址：本仓库的 `site` 分支，内容相同
-- 当前清单：第 1 份，有效期至 2027-04-01，到期前自动重新签名
+- 当前清单：第 2 份，有效期至 2027-04-01，到期前自动重新签名
 - 停用或更换为自己的来源，见[插件管理的说明](https://github.com/eavekit/eavekit-plugin-manager#来源和链接)
 
 收录规则、签名方式，以及密钥泄露时的处理，见[签名和安全](docs/signing.md)。
