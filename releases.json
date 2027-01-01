@@ -8,6 +8,11 @@
      "wheel": "525f318c58b93532d528e523336ddbbd1df2be58ce24232f9fa51b08eab13dfa",
      "web": "032e635de9729133402996e007ad5469ffd0ef7717a7a54ee234b200648b7272",
      "at": "2027-01-01T08:04:04Z"
+    },
+    "0.1.31": {
+     "wheel": "736d23284a2ca2010ed5817f9853e279d0aad5df0bde3f985aa33f39df47cdc2",
+     "web": "13aba9db20518b26eeab57d87b173c816002d3695b39ee089c905ee15bb191bc",
+     "at": "2027-01-01T12:43:54Z"
     }
    }
   },
