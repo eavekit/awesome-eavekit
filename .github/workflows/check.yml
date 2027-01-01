@@ -17,6 +17,6 @@ jobs:
       - run: |
           pip install -q --require-hashes -r requirements.txt
           pip install -q --no-deps --no-index vendor/*.whl
-          pip install -q pytest ruff pyyaml
+          pip install -q pytest ruff pyyaml jsonschema
       - run: ruff check .
       - run: pytest -q

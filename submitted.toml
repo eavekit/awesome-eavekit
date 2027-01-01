@@ -1,0 +1,16 @@
+# 登记的其他开发者的插件，要求见 docs/submit.md。只登记，自动流程不读取，也不放进更新源。
+#
+# [example]
+# repo = "someone/eavekit-plugin-example"
+# id = 123456789
+# authors = ["someone"]
+# title = "示例"
+# about = "一句话说明用途"
+# license = "MIT"
+# permissions = ["example:edit，编辑内容"]
+# data = ["内容和修改时间，保存在站点的数据库"]
+# network = ["api.example.com，查询天气"]
+# version = "1.0.0"
+# commit = "40 位提交号"
+# wheel = "后端安装包的 SHA-256"
+# web = "前端安装包的 SHA-256，没有前端时不写"

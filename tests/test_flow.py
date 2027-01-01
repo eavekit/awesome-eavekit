@@ -12,6 +12,7 @@ import zipfile
 
 import build
 import common
+import jsonschema
 import pytest
 import sign
 import yaml
@@ -29,6 +30,8 @@ class One(Plugin):
     protocol = "0.1"
     project = "{project}"
 '''
+
+REAL = common.plugins
 
 
 class Hub:
@@ -87,7 +90,7 @@ class World:
         monkeypatch.setattr(common, "plugins", lambda: self.listed)
 
     def list(self, *names):
-        self.listed = {n: {"repo": f"eavekit/eavekit-plugin-{n}", "id": len(n)} for n in names}
+        self.listed = {n: {"repo": f"eavekit/eavekit-plugin-{n}", "id": len(n), "authors": ["someone"]} for n in names}
 
     def build(self):
         return build.build(self.live, self.out, self.listed, self.hub)
@@ -265,8 +268,90 @@ def test_waiting_ones_are_only_in_the_directory(it):
     assert it.go() == ["notes 0.1.0"] and "notes 0.1.0" in it.rows()
 
 
+def test_authors_come_from_our_list_only(it):
+    it.go()
+    assert all((r["authors"], r["repository"]) == (["someone"], f"https://github.com/{r['project']}") for r in common.index(it.live)["plugins"])
+    it.listed["notes"]["authors"] = ["someone", "other-one"]
+    assert it.go() == [] and common.index(it.live)["serial"] == 2  # 只改作者也重新签
+    assert next(r for r in common.index(it.live)["plugins"] if r["name"] == "notes")["authors"] == ["someone", "other-one"]
+    assert "[other-one](https://github.com/other-one) · [eavekit/eavekit-plugin-notes](" in (it.out / "README.md").read_text("utf-8")
+    assert it.build() == [] and not (it.out / "site").exists()
+    it.hub.add("notes", "0.2.0")
+    it.build()
+    file = it.out / "site/index.json"
+    good = json.loads(file.read_bytes())
+    for change in ({"authors": ["impostor"]}, {"repository": "https://github.com/x/y"}):
+        file.write_text(json.dumps({**good, "plugins": [*good["plugins"][:-1], good["plugins"][-1] | change]}), "utf-8")
+        with pytest.raises(Stop, match="作者或源码地址"):
+            it.sign()
+
+
+@pytest.mark.parametrize("who, fine", [(["a"], True), (["a-b", "C1"], True), ([], False), (None, False), ("a", False), (["a", "A"], False), (["@a"], False),
+                                       (["a b"], False), (["-a"], False), (["a--b"], False), (["a" * 40], False), ([1], False), (["a/../b"], False)])
+def test_authors_are_github_names(who, fine):
+    assert bool(common.people(who)) is fine
+
+
+GUEST = """[{name}]
+repo = "{repo}"
+id = 1
+authors = ["someone"]
+title = "示例"
+about = "示例"
+license = "MIT"
+permissions = []
+data = []
+network = []
+version = "1.0.0"
+commit = "{commit}"
+wheel = "{wheel}"
+"""
+
+
+def test_submitted_ones_never_get_into_the_signed_list(it, tmp_path):
+    """别人的插件只登记：打包不读登记的文件，混进清单也签不了。"""
+    file = tmp_path / "submitted.toml"
+
+    def put(name="guest", repo="someone/eavekit-plugin-guest", commit="a" * 40, wheel="b" * 64, more=""):
+        file.write_text(GUEST.format(name=name, repo=repo, commit=commit, wheel=wheel) + more, "utf-8")
+        return common.submitted(it.listed, file)
+
+    assert list(put()) == ["guest"]
+    for bad in ({"name": "notes"}, {"repo": "eavekit/eavekit-plugin-guest"}, {"commit": "main"}, {"wheel": "x"}, {"more": "odd = 1\n"}):
+        with pytest.raises(Stop, match="submitted.toml"):
+            put(**bad)
+    for tool in ("build", "sign", "mirror"):
+        assert "submitted" not in (common.ROOT / f"tools/{tool}.py").read_text("utf-8")
+    plugins = tmp_path / "plugins.toml"
+    plugins.write_text('[guest]\nrepo = "someone/eavekit-plugin-guest"\nid = 1\nauthors = ["someone"]\n', "utf-8")
+    with pytest.raises(Stop, match="写得不对"):
+        REAL(plugins)
+    it.build()
+    got = common.index(it.out / "site")
+    got["plugins"].append({**got["plugins"][-1], "name": "guest", "project": "someone/eavekit-plugin-guest"})
+    (it.out / "site/index.json").write_text(json.dumps(got), "utf-8")
+    with pytest.raises(Stop, match="不该在清单里"):
+        it.sign()
+
+
+def test_the_file_authors_put_in_their_repository():
+    """投稿说明里的例子合格式，写错的认得出来。"""
+    rule = json.loads((common.ROOT / "docs/eavekit-plugin.schema.json").read_text("utf-8"))
+    good = json.loads(re.search(r"```json\n(.*?)```", (common.ROOT / "docs/submit.md").read_text("utf-8"), re.S)[1])
+    look = jsonschema.Draft202012Validator(rule)
+    look.check_schema(rule)
+    assert look.is_valid(good) and len(base64.b64decode(good["source"]["key"], validate=True)) == 32
+    assert look.is_valid({k: v for k, v in good.items() if k != "source"}) and look.is_valid(good | {"source": good["source"] | {"key": pair()[1]}})
+    assert all(common.people([x]) == look.is_valid(good | {"authors": [x]}) for x in ("a", "a-b", "-a", "a--b", "@a", "a" * 39, "a" * 40))
+    for bad in ({"format": 2}, {"odd": 1}, {"authors": []}, {"authors": ["@a"]}, {"repository": "http://github.com/a/b"}, {"repository": "https://github.com/a/b/c"}, {"title": ""},
+                {"source": {}}, *({"source": good["source"] | x} for x in ({"url": "http://a.b"}, {"url": "https://a.b/"}, {"url": "https://u:p@a.b"}, {"key": "x"},
+                {"name": "a b"}))):
+        assert not look.is_valid(good | bad), bad
+
+
 def test_our_own_files_are_well_written():
     got = common.plugins()
+    common.submitted(got)
     assert list(got)[0] == "eavekit" and len({x["id"] for x in got.values()}) == len(got)
     assert len(set(common.keys())) == len(common.keys())
 

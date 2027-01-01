@@ -14,7 +14,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
 ROOT = Path(__file__).parent.parent
 DAY, DAYS = 86400, 90
-OWNER = "eavekit/"
+USER = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}")  # GitHub 用户名
 PLAIN = {"index.json", "index.sig", "releases.json", "index.html", ".nojekyll"}
 
 
@@ -27,9 +27,36 @@ def plugins(file: Path = ROOT / "plugins.toml") -> dict[str, dict[str, Any]]:
     for name, x in got.items():
         want = "eavekit/eavekit" if name == "eavekit" else f"eavekit/eavekit-plugin-{name.replace('_', '-')}"
         fine = re.fullmatch(r"[a-z][a-z0-9_]*", name) and x.get("repo") == want and isinstance(x.get("id"), int)
-        if not fine or set(x) - {"repo", "id", "withdrawn", "waiting", "title"} or ("waiting" in x) != ("title" in x):
+        if not fine or not people(x.get("authors")) or set(x) - {"repo", "id", "authors", "withdrawn", "waiting", "title"} or ("waiting" in x) != ("title" in x):
             raise Stop(f"plugins.toml 里 {name} 写得不对，仓库应为 {want}")
     return got
+
+
+TEXTS, LINES = ("repo", "title", "about", "license", "version", "commit", "wheel"), ("permissions", "data", "network")
+
+
+def submitted(listed: Mapping[str, Any], file: Path = ROOT / "submitted.toml") -> dict[str, dict[str, Any]]:
+    """登记的其他人的插件，见 docs/submit.md。只查写法，打包和签名都不读它。"""
+    got = tomllib.loads(file.read_text("utf-8"))
+    for name, x in got.items():
+        fine = re.fullmatch(r"[a-z][a-z0-9_]*", name) and set(x) - {"web"} == {*TEXTS, *LINES, "id", "authors"} and isinstance(x["id"], int) and people(x["authors"])
+        fine = fine and all(isinstance(x[k], str) and x[k].strip() for k in TEXTS) and all(isinstance(x[k], list) and all(isinstance(v, str) for v in x[k]) for k in LINES)
+        fine = fine and re.fullmatch(r"[\w.-]+/[\w.-]+", x["repo"], re.A) and re.fullmatch(r"\d+\.\d+\.\d+", x["version"], re.A) and re.fullmatch(r"[0-9a-f]{40}", x["commit"])
+        if not fine or not all(re.fullmatch(r"[0-9a-f]{64}", x[k]) for k in ("wheel", "web") if k in x):
+            raise Stop(f"submitted.toml 里 {name} 写得不对，格式见文件开头")
+        if name in listed or x["repo"].lower().startswith("eavekit/"):
+            raise Stop(f"submitted.toml 里 {name} 的名字或仓库和已有的重复")
+    return got
+
+
+def people(authors: Any) -> bool:
+    """至少一个，都是 GitHub 用户名，不重复。"""
+    return isinstance(authors, list) and all(isinstance(x, str) and USER.fullmatch(x) for x in authors) and 0 < len(set(map(str.lower, authors))) == len(authors)
+
+
+def credit(x: Mapping[str, Any]) -> dict[str, Any]:
+    """写进清单的作者和源码地址，只照 plugins.toml，不看插件包里写的。"""
+    return {"authors": x["authors"], "repository": f"https://github.com/{x['repo']}"}
 
 
 def keys(file: Path = ROOT / "keys.txt") -> list[str]:
@@ -73,6 +100,8 @@ def check(new: Path, old: Path, listed: Mapping[str, Mapping[str, Any]], now: fl
     for which, r in rows.items():
         if r["name"] not in listed or r["project"] != listed[r["name"]]["repo"] or which in gone:
             raise Stop(f"{r['name']} {r['version']} 不该在清单里，它写的项目是 {r['project']}")
+        if {k: r.get(k) for k in ("authors", "repository")} != credit(listed[r["name"]]):
+            raise Stop(f"{r['name']} {r['version']} 的作者或源码地址和 plugins.toml 不一样")
         if r["file"] != f"{r['name']}-{r['version']}.eave" or hashlib.sha256((new / r["file"]).read_bytes()).hexdigest() != r["sha256"]:
             raise Stop(f"{r['file']} 和清单里的哈希不一致")
         fine |= {r["file"], *(f"shots/{x}" for x in r["shots"])}

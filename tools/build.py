@@ -141,7 +141,8 @@ def build(old: Path, out: Path, listed: Mapping[str, Mapping[str, Any]], ask: Ca
         fresh = dict(zip(listed, pool.map(one, listed), strict=True))
     gone = {f"{n}-{v}.eave" for n, x in listed.items() for v in x.get("withdrawn", ())}
     stale = [r["file"] for r in was["plugins"] if r["file"] in gone or r["name"] not in listed]
-    if again or any(fresh.values()) or stale or was["until"] < time.time() + AGAIN:
+    told = any({k: r.get(k) for k in common.credit(x)} != common.credit(x) for r in was["plugins"] if (x := listed.get(r["name"])))  # 作者改过
+    if again or any(fresh.values()) or stale or told or was["until"] < time.time() + AGAIN:
         site.mkdir()
         for r in was["plugins"]:
             if r["file"] not in stale:
@@ -153,6 +154,9 @@ def build(old: Path, out: Path, listed: Mapping[str, Mapping[str, Any]], ask: Ca
             shutil.copy(old / "index.json", site)
         publish(site, Ed25519PrivateKey.generate(), DAYS)  # 只借它列清单，签名扔掉，真的在 sign.py 里签
         (site / "index.sig").unlink()
+        got = common.index(site)
+        rows = [r | common.credit(listed[r["name"]]) for r in got["plugins"]]
+        (site / "index.json").write_bytes(json.dumps({**got, "plugins": rows}, ensure_ascii=False, indent=1).encode())
         known = {n: {"repo": x["repo"], "versions": {**known.get(n, {}).get("versions", {}), **fresh[n]}} for n, x in listed.items()}
         body = json.dumps({"format": 1, "plugins": known}, ensure_ascii=False, indent=1) + "\n"
         (site / "releases.json").write_text(body, "utf-8", newline="\n")
@@ -177,7 +181,9 @@ def readme(got: Mapping[str, Any], listed: Mapping[str, Mapping[str, Any]], know
         pic = "manager" if name == "eavekit" else name
         image = f'<img src="https://raw.githubusercontent.com/eavekit/eavekit/main/docs/icons/{pic}-tile.svg" width="32" alt="">' if name != "eavekit" else ""
         need = "" if name == "eavekit" else f" `{need}` |"
-        return f"| {image} | [{r['title']}](https://github.com/{repo}) | {text} | [{r['version']}](https://github.com/{repo}/releases/tag/v{r['version']}) |{need}"
+        who = "、".join(f"[{a}](https://github.com/{a})" for a in x["authors"])
+        home = f"{who} · [{repo}](https://github.com/{repo})"
+        return f"| {image} | [{r['title']}](https://github.com/{repo}) | {text} | {home} | [{r['version']}](https://github.com/{repo}/releases/tag/v{r['version']}) |{need}"
 
     day = time.strftime("%Y-%m-%d", time.gmtime(got["until"] + 8 * 3600))
     wait = "".join(f"\n\\* {x['title']}暂未加入官方更新源：{x['waiting']}。\n" for x in listed.values() if "waiting" in x)

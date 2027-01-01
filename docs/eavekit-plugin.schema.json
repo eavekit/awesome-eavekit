@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/eavekit/awesome-eavekit/main/docs/eavekit-plugin.schema.json",
+  "title": "eavekit-plugin.json",
+  "description": "放在插件仓库根目录，说明插件的名称、作者和安装来源",
+  "type": "object",
+  "required": ["format", "name", "title", "about", "authors", "repository"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "format": { "const": 1 },
+    "name": { "description": "插件名，和插件类的 name 相同", "type": "string", "pattern": "^[a-z][a-z0-9_]{0,39}$" },
+    "title": { "description": "显示的名称", "type": "string", "minLength": 1, "maxLength": 40 },
+    "about": { "description": "一句话说明用途", "type": "string", "minLength": 1, "maxLength": 200 },
+    "authors": {
+      "description": "作者的 GitHub 用户名",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$" }
+    },
+    "repository": { "description": "源码地址，必须是文件所在的仓库", "type": "string", "pattern": "^https://github\\.com/[A-Za-z0-9-]+/[A-Za-z0-9_.-]+$" },
+    "source": {
+      "description": "安装来源。不写时只展示，不能安装",
+      "type": "object",
+      "required": ["name", "url", "key"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "description": "来源的名称，可以用中文、字母、数字、点、下划线和连字符", "type": "string", "pattern": "^[\\w.\\-\\u4e00-\\u9fff]{1,40}$" },
+        "url": { "description": "来源的地址，末尾不带斜杠", "type": "string", "maxLength": 500, "pattern": "^https://[A-Za-z0-9.-]+(/[A-Za-z0-9_.~%+-]+)*$" },
+        "key": { "description": "来源的 Ed25519 公钥，32 字节，base64", "type": "string", "pattern": "^[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]=$" }
+      }
+    }
+  }
+}
