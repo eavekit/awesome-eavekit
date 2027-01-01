@@ -1,0 +1,284 @@
+"""从取发布到签名走一遍，GitHub 换成一张表。钥匙都是测试时现做的。"""
+
+import base64
+import hashlib
+import io
+import json
+import re
+import shutil
+import tarfile
+import time
+import zipfile
+
+import build
+import common
+import pytest
+import sign
+import yaml
+from common import DAY, Stop
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from eavekit_manager.bundle import Source, read_index
+
+CODE = '''from eavekit import Plugin
+
+
+class One(Plugin):
+    name = "{name}"
+    title = "{name}"
+    version = "{version}"
+    protocol = "0.1"
+    project = "{project}"
+'''
+
+
+class Hub:
+    """假的 GitHub。"""
+
+    def __init__(self):
+        self.files, self.home, self.releases = {}, {}, {}
+
+    def add(self, name, version, project="", called="", **more):
+        repo = f"eavekit/eavekit-plugin-{name}"
+        self.home.setdefault(repo, {"id": len(name), "full_name": repo, "private": False})
+        put, web = io.BytesIO(), io.BytesIO()
+        with zipfile.ZipFile(put, "w") as z:
+            info = f"eavekit_{name}-{version}+eave.dist-info"
+            z.writestr(f"eavekit_{name}/__init__.py", CODE.format(name=called or name, version=version, project=project or repo))
+            z.writestr(f"{info}/entry_points.txt", f"[eavekit.plugins]\n{called or name} = eavekit_{name}:One\n")
+            z.writestr(f"{info}/METADATA", f"Metadata-Version: 2.1\nName: x\nVersion: {version}+eave\nSummary: a|b <i>\nRequires-Dist: eavekit>=0.1.9,<0.2\n\n说明\n")
+        with tarfile.open(fileobj=web, mode="w:gz") as t:
+            t.addfile(tarfile.TarInfo("package/package.json"))
+        names = build.names(name, version)
+        two = {names["wheel"]: put.getvalue(), names["web"]: web.getvalue()}
+        two["SHA256SUMS"] = "".join(f"{hashlib.sha256(d).hexdigest()} *{n}\n" for n, d in two.items()).encode()
+        told = {"tag_name": f"v{version}", "draft": False, "prerelease": False, "published_at": "2027"}
+        self.releases.setdefault(repo, []).insert(0, {**told, "assets": [self.asset(n, d) for n, d in two.items()], **more})
+        self.files[f"repos/{repo}/contents/CHANGELOG.md?ref=v{version}"] = f"## {version} - 2027-01-01\n\n- 更新 {version}\n".encode()
+
+    def asset(self, name, data):
+        number = len(self.files) + 1
+        self.files[number] = data
+        return {"name": name, "id": number, "size": len(data), "digest": f"sha256:{hashlib.sha256(data).hexdigest()}"}
+
+    def __call__(self, path, accept=""):
+        if path in self.files:
+            return self.files[path]
+        repo, _, rest = path.removeprefix("repos/").partition("/releases")
+        if "/assets/" in rest:
+            return self.files[int(rest.rsplit("/", 1)[1])]
+        if repo not in self.home:
+            raise build.Missing(path)
+        return json.dumps(self.releases[repo] if rest else self.home[repo]).encode()
+
+
+def pair():
+    key = Ed25519PrivateKey.generate()
+    return base64.b64encode(key.private_bytes_raw()).decode(), base64.b64encode(key.public_key().public_bytes_raw()).decode()
+
+
+class World:
+    def __init__(self, folder, monkeypatch):
+        self.hub, self.live, self.out = Hub(), folder / "live", folder / "out"
+        self.live.mkdir()
+        self.keys = [pair(), pair()]
+        self.hub.add("eavekit", "0.1.0")  # 框架的包另一种打法，这里只要目录里有它
+        self.listed = {}
+        self.list("eavekit", "mail", "notes")
+        monkeypatch.setattr(common, "plugins", lambda: self.listed)
+
+    def list(self, *names):
+        self.listed = {n: {"repo": f"eavekit/eavekit-plugin-{n}", "id": len(n)} for n in names}
+
+    def build(self):
+        return build.build(self.live, self.out, self.listed, self.hub)
+
+    def sign(self, which=0):
+        return sign.sign(self.live, self.out / "site", self.keys[which][0], [k[1] for k in self.keys])
+
+    def publish(self):
+        shutil.rmtree(self.live)
+        shutil.copytree(self.out / "site", self.live)
+
+    def go(self, which=0):
+        new = self.build()
+        if (self.out / "site").is_dir():
+            self.sign(which)
+            self.publish()
+        return new
+
+    def rows(self):
+        return [f"{r['name']} {r['version']}" for r in common.index(self.live)["plugins"]]
+
+    def age(self, days):
+        """网上那份过了几天。"""
+        got = common.index(self.live)
+        body = json.dumps({**got, "until": got["until"] - days * DAY}).encode()
+        (self.live / "index.json").write_bytes(body)
+        (self.live / "index.sig").write_bytes(base64.b64encode(Ed25519PrivateKey.from_private_bytes(base64.b64decode(self.keys[0][0])).sign(body)))
+
+
+@pytest.fixture
+def it(tmp_path, monkeypatch):
+    out = World(tmp_path, monkeypatch)
+    out.hub.add("mail", "0.1.0")
+    out.hub.add("notes", "0.1.0")
+    return out
+
+
+def test_the_whole_way(it):
+    assert it.go() == ["eavekit 0.1.0", "mail 0.1.0", "notes 0.1.0"]
+    source = Source("main", "https://x.example", it.keys[0][1])
+    got = read_index(source, 0, lambda url: (it.live / url.rsplit("/", 1)[1]).read_bytes())  # 插件管理认得
+    assert got["serial"] == 1 and {r["notes"] for r in got["plugins"]} == {"- 更新 0.1.0"}
+    assert it.go() == [] and not (it.out / "site").exists()  # 没有变化就不动
+    it.hub.add("notes", "0.2.0")
+    it.hub.add("mail", "0.9.0", prerelease=True)
+    it.hub.add("mail", "0.8.0", draft=True)
+    assert it.go() == ["notes 0.2.0"] and common.index(it.live)["serial"] == 2
+    assert it.rows() == ["eavekit 0.1.0", "mail 0.1.0", "notes 0.1.0", "notes 0.2.0"]
+    text = (it.out / "README.md").read_text("utf-8")
+    assert "[0.2.0](" in text and "a\\|b \\<i\\>" in text and "`>=0.1.9 <0.2`" in text and "{{" not in text
+
+
+def test_signed_again_once_a_month(it):
+    it.go()
+    it.age(29)
+    it.build()
+    assert not (it.out / "site").exists()
+    it.age(2)
+    assert it.go() == [] and common.index(it.live)["serial"] == 2 and common.index(it.live)["until"] > time.time() + 89 * DAY
+
+
+def test_sign_again_when_asked(it):
+    it.go()
+    build.build(it.live, it.out, it.listed, it.hub, again=True)
+    assert it.sign(1) == it.keys[1][1] and common.index(it.out / "site")["serial"] == 2
+
+
+def stops(it, why):
+    was = {f.name: f.read_bytes() for f in it.live.rglob("*") if f.is_file()}
+    with pytest.raises((Stop, build.Refused), match=why):
+        it.go()
+    assert {f.name: f.read_bytes() for f in it.live.rglob("*") if f.is_file()} == was
+
+
+def test_a_released_file_was_replaced(it):
+    it.go()
+    repo = "eavekit/eavekit-plugin-notes"
+    it.hub.releases[repo][0]["assets"][0]["digest"] = "sha256:" + "0" * 64
+    it.hub.add("notes", "0.2.0")  # 旧版本被换的，出了新版也看得出来
+    stops(it, "发布后文件被换过")
+
+
+def test_sums_that_do_not_match(it):
+    release = it.hub.releases["eavekit/eavekit-plugin-notes"][0]
+    it.hub.files[release["assets"][2]["id"]] = it.hub.files[release["assets"][2]["id"]].replace(b"a", b"b")
+    stops(it, "不一致")
+    it.hub.files[release["assets"][0]["id"]] = b"other"
+    stops(it, "不一致")
+
+
+@pytest.mark.parametrize("change", [{"id": 99}, {"private": True}, {"full_name": "eavekit/other"}])
+def test_another_repository_under_the_same_name(it, change):
+    it.hub.home["eavekit/eavekit-plugin-notes"].update(change)
+    stops(it, "不是登记的那个公开仓库")
+
+
+def test_a_plugin_posing_as_another(it):
+    it.hub.add("notes", "0.2.0", called="mail")
+    stops(it, "其实是 mail-0.2.0.eave")
+    it.hub.add("notes", "0.3.0", project="eavekit/eavekit-plugin-mail")
+    it.build()
+    with pytest.raises(Stop, match="不该在清单里"):  # 打包的一步没拦，签名的一步也会拦
+        it.sign()
+
+
+def test_extra_files_in_a_release(it):
+    it.hub.releases["eavekit/eavekit-plugin-notes"][0]["assets"].append(it.hub.asset("more.whl", b"x"))
+    stops(it, "应有两个安装包")
+
+
+def test_the_signing_step_does_not_trust_the_building_step(it):
+    it.go()
+    it.hub.add("notes", "0.2.0")
+    it.build()
+    site = it.out / "site"
+    good = (site / "index.json").read_bytes()
+
+    def bad(why, change):
+        got = json.loads(good)
+        change(got)
+        (site / "index.json").write_text(json.dumps(got), "utf-8")
+        with pytest.raises(Stop, match=why):
+            it.sign()
+        assert not (site / "index.sig").exists()
+
+    bad("序号", lambda x: x.update(serial=9))
+    bad("有效期", lambda x: x.update(until=x["until"] + 999 * DAY))
+    bad("内容变了或不见了", lambda x: x["plugins"].pop(0))
+    bad("内容变了或不见了", lambda x: x["plugins"][0].update(sha256="0" * 64))
+    bad("哈希不一致", lambda x: x["plugins"][-1].update(sha256="0" * 64))
+    bad("列了两次", lambda x: x["plugins"].append(x["plugins"][0]))
+    (site / "index.json").write_bytes(good)
+    (site / "evil.js").write_text("x")
+    with pytest.raises(Stop, match="多出了文件"):
+        it.sign()
+    (site / "evil.js").unlink()
+    assert it.sign() == it.keys[0][1]
+
+
+def test_only_our_keys_and_only_forward(it):
+    it.go()
+    it.age(40)
+    it.build()
+    with pytest.raises(Stop, match="不在 keys.txt"):
+        sign.sign(it.live, it.out / "site", pair()[0], [k[1] for k in it.keys])
+    it.sign(1)
+    it.publish()
+    it.hub.add("notes", "0.2.0")
+    it.build()
+    with pytest.raises(Stop, match="不能换回前一把"):
+        it.sign(0)
+    it.sign(1)
+    (it.live / "index.sig").write_bytes(base64.b64encode(b"0" * 64))  # 网上那份不是我们签的
+    with pytest.raises(Stop, match="任何一把"):
+        it.sign(1)
+
+
+def test_withdraw_a_version(it):
+    it.hub.add("notes", "0.2.0")
+    it.go()
+    it.listed["notes"]["withdrawn"] = ["0.2.0"]
+    it.go()
+    assert it.rows() == ["eavekit 0.1.0", "mail 0.1.0", "notes 0.1.0"]
+    assert it.build() == [] and not (it.out / "site").exists()
+
+
+def test_waiting_ones_are_only_in_the_directory(it):
+    it.listed["notes"] |= {"waiting": "还不能打包", "title": "便签"}
+    it.go()
+    assert it.rows() == ["eavekit 0.1.0", "mail 0.1.0"]
+    text = (it.out / "README.md").read_text("utf-8")
+    assert "[便签 \\*](" in text and "还不能打包" in text
+    assert it.build() == [] and not (it.out / "site").exists()
+    it.listed["notes"] = {k: v for k, v in it.listed["notes"].items() if k not in ("waiting", "title")}
+    assert it.go() == ["notes 0.1.0"] and "notes 0.1.0" in it.rows()
+
+
+def test_our_own_files_are_well_written():
+    got = common.plugins()
+    assert list(got)[0] == "eavekit" and len({x["id"] for x in got.values()}) == len(got)
+    assert len(set(common.keys())) == len(common.keys())
+
+
+def test_actions_are_pinned():
+    for file in (common.ROOT / ".github/workflows").glob("*.yml"):
+        for job in yaml.safe_load(file.read_text("utf-8"))["jobs"].values():
+            for used in (s["uses"] for s in job["steps"] if "uses" in s):
+                assert re.fullmatch(r"[\w./-]+@[0-9a-f]{40}", used), used
+
+
+def test_only_one_job_sees_the_key():
+    jobs = yaml.safe_load((common.ROOT / ".github/workflows/update.yml").read_text("utf-8"))["jobs"]
+    assert [n for n, j in jobs.items() if "secrets." in str(j)] == ["sign"] and jobs["sign"]["environment"] == "signing"
+    assert [n for n, j in jobs.items() if "write" in str(j["permissions"])] == ["publish", "pages"]

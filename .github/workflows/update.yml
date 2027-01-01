@@ -1,0 +1,138 @@
+# 每小时看一遍收录的仓库。有新的正式发布，或清单快到期，就打包、签名、发布。
+name: update
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      again:
+        description: 没有变化也重新签名，更换密钥时使用
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: [plugins.toml, keys.txt, 'tools/**', 'vendor/**', requirements.txt]
+permissions: {}
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  build: # 下载和打包别人的文件，所以拿不到私钥，也没有写权限
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      site: ${{ steps.build.outputs.site }}
+      readme: ${{ steps.build.outputs.readme }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: 取出现在网上的那份
+        env: { REPO: '${{ github.server_url }}/${{ github.repository }}' }
+        run: |
+          mkdir old
+          # 第一次还没有 site 分支。取不到和没有要分清，不能当成第一次
+          have=$(git ls-remote --heads "$REPO" refs/heads/site)
+          if [ -n "$have" ]; then git clone -q --depth 1 --branch site "$REPO" old && rm -rf old/.git; fi
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: '3.12' }
+      - run: |
+          pip install -q --require-hashes -r requirements.txt
+          pip install -q --no-deps --no-index vendor/*.whl
+      - id: build
+        env: { GH_TOKEN: '${{ github.token }}', AGAIN: "${{ inputs.again && '--again' || '' }}" }
+        run: |
+          python tools/build.py old out $AGAIN
+          [ ! -d out/site ] || echo "site=yes" >> "$GITHUB_OUTPUT"
+          cmp -s out/README.md README.md || echo "readme=yes" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: built, path: 'out/', include-hidden-files: true, retention-days: 7 }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.build.outputs.site == 'yes'
+        with: { name: old, path: 'old/', include-hidden-files: true, if-no-files-found: ignore, retention-days: 7 }
+
+  sign: # 只有这一步能读私钥，只装 cryptography，不联系别的仓库
+    needs: build
+    if: needs.build.outputs.site == 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: signing
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: '3.12' }
+      - run: |
+          pip install -q --require-hashes --only-binary :all: -r requirements-sign.txt
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { path: got }
+      - run: mkdir -p got/old && python tools/sign.py got/old got/built/site
+        env: { SIGNING_KEY: '${{ secrets.SIGNING_KEY }}' }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: signature, path: got/built/site/index.sig, retention-days: 7 }
+
+  publish: # 核对签名后写进 site 分支，目录写进 main
+    needs: [build, sign]
+    if: ${{ !cancelled() && needs.build.result == 'success' && (needs.sign.result == 'success' || needs.sign.result == 'skipped' && needs.build.outputs.readme == 'yes') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      SITE: ${{ needs.build.outputs.site }}
+      GIT_AUTHOR_NAME: github-actions[bot]
+      GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+      GIT_COMMITTER_NAME: github-actions[bot]
+      GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { path: got }
+      - name: 写进 site 分支，不强推
+        if: env.SITE == 'yes'
+        run: |
+          pip install -q --require-hashes --only-binary :all: -r requirements-sign.txt
+          mkdir -p got/old && cp got/signature/index.sig got/built/site/
+          have=$(git ls-remote --heads origin refs/heads/site)
+          if [ -n "$have" ]; then
+            git fetch -q --depth 1 origin site && git worktree add -q --detach live FETCH_HEAD
+            # 签名时比对的，要还是现在网上的那份
+            cmp live/index.json got/old/index.json
+          else
+            git worktree add -q --orphan -b site live
+          fi
+          python tools/sign.py got/old got/built/site --check
+          find live -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a got/built/site/. live/
+          git -C live add -A
+          git -C live commit -q -m "chore: 更新官方来源，第 $(python -c "import json; print(json.load(open('live/index.json', encoding='utf-8'))['serial'])") 份"
+          git -C live push -q origin HEAD:refs/heads/site
+      - name: 更新插件目录
+        run: |
+          cp got/built/README.md README.md
+          git add README.md
+          git diff --cached --quiet || { git commit -q -m "docs: 更新插件目录"; git push -q origin HEAD:main; }
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: env.SITE == 'yes'
+        with: { path: got/built/site }
+
+  pages:
+    needs: [sign, publish]
+    if: ${{ !cancelled() && needs.sign.result == 'success' && needs.publish.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

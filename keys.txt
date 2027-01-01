@@ -1,0 +1,2 @@
+# 官方来源的公钥，一行一把，先后和插件管理 eavekit_manager/official.py 里的 KEYS 一样。
+# 平时用第一把签。第一把泄露了，换成用第二把签，见 docs/signing.md。还没有生成。
