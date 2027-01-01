@@ -12,7 +12,7 @@
 
 | | 名称 | 用途 | 最新版本 |
 |---|---|---|---|
-| | [屋檐框架](https://github.com/eavekit/eavekit) | 屋檐：让不同的网站后台共用同一批功能插件的薄框架 | [0.1.30](https://github.com/eavekit/eavekit/releases/tag/v0.1.30) |
+| | [屋檐框架](https://github.com/eavekit/eavekit) | 屋檐：让不同的网站后台共用同一批功能插件的薄框架 | [0.1.31](https://github.com/eavekit/eavekit/releases/tag/v0.1.31) |
 
 ## 插件
 
@@ -52,7 +52,7 @@
 
 - 地址：`https://eavekit.github.io/awesome-eavekit`
 - 备用地址：本仓库的 `site` 分支，内容相同
-- 当前清单：第 3 份，有效期至 2027-04-01，到期前自动重新签名
+- 当前清单：第 4 份，有效期至 2027-04-01，到期前自动重新签名
 - 停用或更换为自己的来源，见[插件管理的说明](https://github.com/eavekit/eavekit-plugin-manager#来源和链接)
 
 收录规则、签名方式，以及密钥泄露时的处理，见[签名和安全](docs/signing.md)。
