@@ -56,7 +56,7 @@
 
 - 地址：`https://eavekit.github.io/awesome-eavekit`
 - 备用地址：本仓库的 `site` 分支，内容相同
-- 当前清单：第 8 份，有效期至 2027-04-01，到期前自动重新签名
+- 当前清单：第 9 份，有效期至 2027-04-01，到期前自动重新签名
 - 停用或更换为自己的来源，见[插件管理的说明](https://github.com/eavekit/eavekit-plugin-manager#来源和链接)
 
 收录规则、签名方式，以及密钥泄露时的处理，见[签名和安全](docs/signing.md)。需要自建镜像时，见[镜像](docs/mirror.md)。
