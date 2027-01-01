@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 4,
- "until": 1806583507,
+ "serial": 5,
+ "until": 1806585673,
  "plugins": [
   {
    "about": "监测站点异常并发送告警，未恢复时每日提醒，恢复后通知",
@@ -33,7 +33,11 @@
     "078ea7a5da714fd6b0f871a37dd48b3321e0e16ecf5e5c53de1f353bd40260a6.webp"
    ],
    "file": "alerts-0.2.7.eave",
-   "sha256": "5848db100f9e9f787fdd0074dcde1f8292eb4fdc529305560530ff20b6f29c33"
+   "sha256": "5848db100f9e9f787fdd0074dcde1f8292eb4fdc529305560530ff20b6f29c33",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-alerts"
   },
   {
    "about": "每日加密备份，定期恢复演练，支持异地备份",
@@ -67,7 +71,11 @@
     "d53bbf965dc8a833de2daf25e1733eff49db5eddece0bad3693b88d57ebf165e.webp"
    ],
    "file": "backup-0.2.11.eave",
-   "sha256": "7c9ea3e682520804a558a6906fe7572b4f306803da8ce850607554c9d86dee7c"
+   "sha256": "7c9ea3e682520804a558a6906fe7572b4f306803da8ce850607554c9d86dee7c",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-backup"
   },
   {
    "about": "网站评论，支持审核、回复、封禁和访客登录",
@@ -109,7 +117,11 @@
     "4300bf466b4549e2b2603580fa9fb5d3d3459d2cb3112a38a55a5e62328a910a.webp"
    ],
    "file": "comments-0.3.6.eave",
-   "sha256": "5e28ed4864da2e6d6b85b0bac791a71eb45266e3d09e2f9dd42a79a76436366e"
+   "sha256": "5e28ed4864da2e6d6b85b0bac791a71eb45266e3d09e2f9dd42a79a76436366e",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-comments"
   },
   {
    "about": "查看数据库容量、各插件占用和连接数",
@@ -141,7 +153,11 @@
     "739b6971a3d750d0a3d18037bb945df5c6cf9423aafacc648d2a02df4e29d806.webp"
    ],
    "file": "database-0.1.1.eave",
-   "sha256": "d7b95991bdfc995087217c5500a72a9bda4257a085b3d8d884f785b6cc4e7571"
+   "sha256": "d7b95991bdfc995087217c5500a72a9bda4257a085b3d8d884f785b6cc4e7571",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-database"
   },
   {
    "about": "在后台发布网站新版本，支持回退",
@@ -176,7 +192,11 @@
     "c57c3030556ea7f45705420ae23cd08bc6919566e312eeb6cdf550d3f9ae4545.webp"
    ],
    "file": "deploy-0.1.7.eave",
-   "sha256": "e32c3c01070351072191caf8b3f8b8487a02344959928e8584f97b68b93847a3"
+   "sha256": "e32c3c01070351072191caf8b3f8b8487a02344959928e8584f97b68b93847a3",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-deploy"
   },
   {
    "about": "在自己的网站上分发软件安装包，支持自动获取新版本、手动上传和回退",
@@ -214,7 +234,11 @@
     "2e98d07046f67a0b40a833e6f5c032c57455e9f694700d80e9865ec7cb551ba5.webp"
    ],
    "file": "downloads-0.4.1.eave",
-   "sha256": "49f79050aafa8e1e863f2792c43f02382f2d7c44a6ac18a6e25c2c34bd5303c3"
+   "sha256": "49f79050aafa8e1e863f2792c43f02382f2d7c44a6ac18a6e25c2c34bd5303c3",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-downloads"
   },
   {
    "about": "网盘：文件夹、上传秒传、历史版本、回收站、预览和检索",
@@ -251,7 +275,11 @@
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M7 14a4 4 0 0 1-.6-7.95A6 6 0 0 1 17.8 7.1A3.5 3.5 0 0 1 17.5 14Z\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M3 17h18v4H3Z\"></path></svg>",
    "shots": [],
    "file": "drive-0.2.3.eave",
-   "sha256": "faae7f6b258c91daf19be61ef18f9dc00826d0803d1b13fcdd670703eb8cd98d"
+   "sha256": "faae7f6b258c91daf19be61ef18f9dc00826d0803d1b13fcdd670703eb8cd98d",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-drive"
   },
   {
    "about": "屋檐：让不同的网站后台共用同一批功能插件的薄框架",
@@ -276,7 +304,11 @@
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><g transform=\"scale(.375)\"><path fill=\"currentColor\" d=\"M32 8C36 20 47 27 62 23C58 32 51 36 42 36H22C13 36 6 32 2 23C17 27 28 20 32 8Z\"></path><path fill=\"currentColor\" d=\"M14 41h9v15h-9ZM41 41h9v15h-9Z\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M27.500 41h9v15h-9Z\"></path></g></svg>",
    "shots": [],
    "file": "eavekit-0.1.30.eave",
-   "sha256": "8e39684d6bd6fe1c2b2edfba84a037109887ce958d4528626174b08fd901e3a6"
+   "sha256": "8e39684d6bd6fe1c2b2edfba84a037109887ce958d4528626174b08fd901e3a6",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit"
   },
   {
    "about": "屋檐：让不同的网站后台共用同一批功能插件的薄框架",
@@ -301,7 +333,11 @@
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><g transform=\"scale(.375)\"><path fill=\"currentColor\" d=\"M32 8C36 20 47 27 62 23C58 32 51 36 42 36H22C13 36 6 32 2 23C17 27 28 20 32 8Z\"></path><path fill=\"currentColor\" d=\"M14 41h9v15h-9ZM41 41h9v15h-9Z\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M27.500 41h9v15h-9Z\"></path></g></svg>",
    "shots": [],
    "file": "eavekit-0.1.31.eave",
-   "sha256": "ce1fd265bd4f59e127ecf5ba1ed17d2881921f7b039e8dfbf15451173018afd7"
+   "sha256": "ce1fd265bd4f59e127ecf5ba1ed17d2881921f7b039e8dfbf15451173018afd7",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit"
   },
   {
    "about": "无密码登录后台，支持通行密钥、动态验证码和多个用户",
@@ -344,7 +380,11 @@
     "4ec78c85e47c1dcd1bf2977d3c12c4b784084ec1117e98a39f54c9490a8224fd.webp"
    ],
    "file": "login-0.3.0.eave",
-   "sha256": "24d228b56007afc2e9249d75400b6959521352a6dd7c14c69bff40557dc88c22"
+   "sha256": "24d228b56007afc2e9249d75400b6959521352a6dd7c14c69bff40557dc88c22",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-login"
   },
   {
    "about": "为其他插件提供邮件发送，失败时自动重试",
@@ -379,7 +419,11 @@
     "cf6e40c2dca846f9cb8b6ec5ffb2c61f13964d38629ea333c9afc19428a336de.webp"
    ],
    "file": "mail-0.2.8.eave",
-   "sha256": "118b1ac8606dc1070bbd5819b829d4c24b3d97e28235aa4a7433299f7e52b121"
+   "sha256": "118b1ac8606dc1070bbd5819b829d4c24b3d97e28235aa4a7433299f7e52b121",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-mail"
   },
   {
    "about": "安装、更新、停用和卸载插件，失败时自动回退",
@@ -410,7 +454,11 @@
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M3 3h7v7H3ZM3 14h7v7H3ZM14 14h7v7h-7Z\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M16 2h3v3h3v3h-3v3h-3V8h-3V5h3Z\"></path></svg>",
    "shots": [],
    "file": "manager-0.9.2.eave",
-   "sha256": "6ed9ae8652f294c56b4f1967f7a5a0e9317e4a1c34a1da3f94aed49e31bac448"
+   "sha256": "6ed9ae8652f294c56b4f1967f7a5a0e9317e4a1c34a1da3f94aed49e31bac448",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-manager"
   },
   {
    "about": "安装、更新、停用和卸载插件，失败时自动回退",
@@ -441,7 +489,11 @@
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M3 3h7v7H3ZM3 14h7v7H3ZM14 14h7v7h-7Z\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M16 2h3v3h3v3h-3v3h-3V8h-3V5h3Z\"></path></svg>",
    "shots": [],
    "file": "manager-0.9.3.eave",
-   "sha256": "c60b45384373405c3fa535088518141e0333b0adc4ec0268771a3b27b3b1f6e7"
+   "sha256": "c60b45384373405c3fa535088518141e0333b0adc4ec0268771a3b27b3b1f6e7",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-manager"
   },
   {
    "about": "记录简短便签",
@@ -471,7 +523,11 @@
     "d5fb2f7a84ea40140e784bc3c7f856765b163f5ed65879f104fa9f7c5d8e31c6.webp"
    ],
    "file": "notes-0.2.7.eave",
-   "sha256": "e857cd20ce29cd34612d9b24de4220d20e044541d64ddda30e52da0bac853500"
+   "sha256": "e857cd20ce29cd34612d9b24de4220d20e044541d64ddda30e52da0bac853500",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-notes"
   },
   {
    "about": "照片识别：认出文字、人脸和场景，按人、事件和地点归类",
@@ -504,7 +560,11 @@
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M6 17l4.500-9 3 5.500 1.500-2.500L18 17Z\"></path></svg>",
    "shots": [],
    "file": "photos-0.3.2.eave",
-   "sha256": "816e0a50a8ca79d759b87e7ec703d2825a25f36321ddf7be10c832014c968373"
+   "sha256": "816e0a50a8ca79d759b87e7ec703d2825a25f36321ddf7be10c832014c968373",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-photos"
   },
   {
    "about": "将发布的内容提交到 GitHub，失败时自动重试",
@@ -542,7 +602,11 @@
     "40e57f67bc2e92b94f51dabd93f6169e58fec570dd91e53e8d18572c89e3b583.webp"
    ],
    "file": "publish-0.2.9.eave",
-   "sha256": "d96601790d6bc1cedde08d07d263a55cd60ddef821fe733e42938bfcba7d2481"
+   "sha256": "d96601790d6bc1cedde08d07d263a55cd60ddef821fe733e42938bfcba7d2481",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-publish"
   },
   {
    "about": "提供加密、限流、封禁和防篡改的操作日志",
@@ -577,7 +641,11 @@
     "c9e1809bd8e15580d4a9ac99726044bd5d2a7f0675ef96e0040cab835bbd5d40.webp"
    ],
    "file": "safety-0.1.11.eave",
-   "sha256": "c7754ae58102e49ceb8ebe4b116ae74b71b6a573526229b73063bb22fc9629f7"
+   "sha256": "c7754ae58102e49ceb8ebe4b116ae74b71b6a573526229b73063bb22fc9629f7",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-safety"
   },
   {
    "about": "全站搜索，支持关键词、拼音和语义搜索，结果遵循访问权限",
@@ -607,7 +675,11 @@
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M10 3a7 7 0 1 0 0 14a7 7 0 1 0 0-14ZM15 15l6 6\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M8 8h4v4H8Z\"></path></svg>",
    "shots": [],
    "file": "search-0.3.2.eave",
-   "sha256": "76e0f8f0a3bfac7c24e42ac8982ee9fa6b022551eefecb17993b8351ac9cf66b"
+   "sha256": "76e0f8f0a3bfac7c24e42ac8982ee9fa6b022551eefecb17993b8351ac9cf66b",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-search"
   },
   {
    "about": "同步爱发电赞助，确认后加入网站赞助名单",
@@ -646,7 +718,11 @@
     "cea3c8556ad495bebd741f6b59285c5e6a6a24e405bcca93ed6df0d9bfeb0b55.webp"
    ],
    "file": "sponsor-0.3.0.eave",
-   "sha256": "9761cd137ff37b44bd8dc8c33249b6edbd249e934466bbebffd2f9e7603a6d16"
+   "sha256": "9761cd137ff37b44bd8dc8c33249b6edbd249e934466bbebffd2f9e7603a6d16",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-sponsor"
   },
   {
    "about": "在设备之间传输文件和文字，只需浏览器",
@@ -676,7 +752,11 @@
     "de841746c678384d994662a3184640e64c6eac3a6a7f41447ce124dc8844d8e7.webp"
    ],
    "file": "transfer-0.2.1.eave",
-   "sha256": "7b306ed1c4b8af68e5e4e5f1bb121c5201e2096b6832ce957fa9356fd95c557a"
+   "sha256": "7b306ed1c4b8af68e5e4e5f1bb121c5201e2096b6832ce957fa9356fd95c557a",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-transfer"
   },
   {
    "about": "统计访客数、页面浏览量和访问来源，无需在网页中加入脚本",
@@ -706,7 +786,11 @@
     "32cc96cc0963d4c616ba38869944b762563a8ea5ddb36907e0e7b6d4831e82a2.webp"
    ],
    "file": "visits-0.1.12.eave",
-   "sha256": "9905c8c511faa2d8b51da7968f3e6abca7cb378a88f1e7294d6085693d94723a"
+   "sha256": "9905c8c511faa2d8b51da7968f3e6abca7cb378a88f1e7294d6085693d94723a",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-visits"
   },
   {
    "about": "编辑文章和网站资料，自动保存草稿，确认后发布",
@@ -745,7 +829,11 @@
     "172de546cbfaa4b6bbf4712222514f603225f25c3160eebb7844374aa8946205.webp"
    ],
    "file": "writing-0.2.19.eave",
-   "sha256": "19c5c1b41eebcec4d4499b64e5d575de06e300f089c77674a85fca51b8822217"
+   "sha256": "19c5c1b41eebcec4d4499b64e5d575de06e300f089c77674a85fca51b8822217",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-writing"
   }
  ]
 }
