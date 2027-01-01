@@ -151,6 +151,11 @@
       "pymysql[rsa]>=1.1; extra == \"dev\"",
       "pypinyin>=0.51; extra == \"dev\""
      ]
+    },
+    "0.2.3": {
+     "wheel": "14c2627ce44feafb8db2f39a2a5b0ca64b5fa799e97981f57983b3582c4aee63",
+     "web": "d3211799b14d513a0b07cfd8e5119319d6eb5bef368e316617cd339b3140a706",
+     "at": "2027-01-01T11:18:01Z"
     }
    }
   },

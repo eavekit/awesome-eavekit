@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 1,
- "until": 1806578249,
+ "serial": 2,
+ "until": 1806578364,
  "plugins": [
   {
    "about": "监测站点异常并发送告警，未恢复时每日提醒，恢复后通知",
@@ -215,6 +215,43 @@
    ],
    "file": "downloads-0.4.1.eave",
    "sha256": "49f79050aafa8e1e863f2792c43f02382f2d7c44a6ac18a6e25c2c34bd5303c3"
+  },
+  {
+   "about": "网盘：文件夹、上传秒传、历史版本、回收站、预览和检索",
+   "depends": [],
+   "essential": false,
+   "name": "drive",
+   "needs": [
+    "storage",
+    "step_up"
+   ],
+   "notes": "更新内容\n\n- 提示、报错、权限名称和设置说明改为统一写法，多数报错补充了处理办法。\n- 设置“永久删除后原文件再留几天”改名为“永久删除后的原文件保留天数”，“PDF 预先生成多少页”改名为“PDF 预先生成页数”，键不变。\n- 修复插件包无法生成的问题，网盘可以在后台安装，限制见下方“升级”。\n- `pymupdf` 改为首次处理 PDF 时加载。不处理 PDF 的进程启动后少占约 30 MB 内存。\n- 权限和设置的键、已保存的值、接口地址、状态码和返回格式不变。已经保存的处理失败原因和已经发出的通知仍显示原来的文字。\n\n升级\n\n- 无升级步骤，不改动数据。\n- 在后台安装的，有两个限制：\n  - 先在站点的环境中安装 `pymupdf`、`pillow` 和 `python-multipart`，后台不会自动安装这三个包。\n  - 后台只安装后端，网盘页面仍由站点的前端接入，方法见 README。\n- 框架最低版本不变，仍为 0.1.25。\n- 按报错或提示的文字做判断的站点，需要改为按状态码判断。\n\n回退\n\n- 可直接换回 0.2.2，无需改动数据库。",
+   "project": "eavekit/eavekit-plugin-drive",
+   "protocol": "0.1",
+   "provides": [
+    "files.photos"
+   ],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.25",
+    "python-multipart>=0.0.9",
+    "pymupdf>=1.24",
+    "pillow>=10"
+   ],
+   "suggests": [],
+   "title": "网盘",
+   "uses": [
+    "vault",
+    "search"
+   ],
+   "version": "0.2.3",
+   "tags": [
+    "文件"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M7 14a4 4 0 0 1-.6-7.95A6 6 0 0 1 17.8 7.1A3.5 3.5 0 0 1 17.5 14Z\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M3 17h18v4H3Z\"></path></svg>",
+   "shots": [],
+   "file": "drive-0.2.3.eave",
+   "sha256": "faae7f6b258c91daf19be61ef18f9dc00826d0803d1b13fcdd670703eb8cd98d"
   },
   {
    "about": "屋檐：让不同的网站后台共用同一批功能插件的薄框架",
