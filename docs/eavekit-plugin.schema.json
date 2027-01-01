@@ -21,6 +21,30 @@
       "items": { "type": "string", "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$" }
     },
     "repository": { "description": "源码地址，必须是文件所在的仓库", "type": "string", "pattern": "^https://github\\.com/[A-Za-z0-9-]+/[A-Za-z0-9_.-]+$" },
+    "i18n": {
+      "description": "可选。其他语言的名称和说明，以及搜索关键词。键名是语言代码，例如 zh-CN、en",
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 20,
+      "propertyNames": { "pattern": "^[a-z]{2,3}(-[A-Z][a-z]{3})?(-[A-Z]{2})?$" },
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": false,
+        "properties": {
+          "title": { "description": "名称，不写时用外层的 title", "type": "string", "minLength": 1, "maxLength": 40 },
+          "about": { "description": "一句话说明用途，不写时用外层的 about", "type": "string", "minLength": 1, "maxLength": 200 },
+          "keywords": {
+            "description": "搜索关键词，只用于搜索，不显示",
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 30,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1, "maxLength": 40 }
+          }
+        }
+      }
+    },
     "source": {
       "description": "安装来源。不写时只展示，不能安装",
       "type": "object",

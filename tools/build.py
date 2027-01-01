@@ -141,7 +141,7 @@ def build(old: Path, out: Path, listed: Mapping[str, Mapping[str, Any]], ask: Ca
         fresh = dict(zip(listed, pool.map(one, listed), strict=True))
     gone = {f"{n}-{v}.eave" for n, x in listed.items() for v in x.get("withdrawn", ())}
     stale = [r["file"] for r in was["plugins"] if r["file"] in gone or r["name"] not in listed]
-    told = any({k: r.get(k) for k in common.credit(x)} != common.credit(x) for r in was["plugins"] if (x := listed.get(r["name"])))  # 作者改过
+    told = any({k: r.get(k) for k in common.credit(x)} != common.credit(x) for r in was["plugins"] if (x := listed.get(r["name"])))  # 作者或其他语言改过
     if again or any(fresh.values()) or stale or told or was["until"] < time.time() + AGAIN:
         site.mkdir()
         for r in was["plugins"]:
