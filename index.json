@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 2,
- "until": 1806578364,
+ "serial": 3,
+ "until": 1806580526,
  "plugins": [
   {
    "about": "监测站点异常并发送告警，未恢复时每日提醒，恢复后通知",
@@ -386,6 +386,37 @@
    "shots": [],
    "file": "manager-0.9.2.eave",
    "sha256": "6ed9ae8652f294c56b4f1967f7a5a0e9317e4a1c34a1da3f94aed49e31bac448"
+  },
+  {
+   "about": "安装、更新、停用和卸载插件，失败时自动回退",
+   "depends": [],
+   "essential": true,
+   "name": "manager",
+   "needs": [
+    "step_up"
+   ],
+   "notes": "更新内容\n\n- 内置官方来源，默认启用并受信任，不用填写地址和公钥。公开的官方插件、框架和插件管理发布新版本后，会自动出现在“市场”和“检查更新”中。后台每 6 小时读取一次，点击“检查更新”可立即读取。安装和更新仍需管理员验证身份，不会自动安装。\n- 官方来源的主地址无法连接时，自动改用 GitHub 上的同一份文件，可以走已有的下载线路。\n- 官方来源的签名密钥可以更换：收到用备用密钥签名的清单后，不再接受原来的密钥，重启后仍然有效。\n- 官方来源可以在“来源”页停用，不能移除。在配置文件中写 `official = false` 完全不使用，写名为 `main` 的来源则用自己的地址代替。\n- 配置文件可以不写 `[[source]]`，`--config` 改为可选。\n\n升级\n\n- 无升级步骤。配置文件中已有名为 `main` 的来源的站点，继续使用原来的地址和公钥，不受影响。\n- 配置文件中的来源使用其他名称的站点，会多出官方来源。两处都有的插件，以配置文件中的来源为准。不需要时写 `official = false`。\n- 希望改用官方来源的站点，从配置文件中删除名为 `main` 的来源后重启。已安装的插件会继续从官方来源更新。\n- 最低要求不变，无需重新构建前端。\n\n回退\n\n- 换回 0.9.2 前，先在配置文件中写回 `[[source]]`，0.9.2 没有它无法启动。已安装的插件和数据不受影响。",
+   "project": "eavekit/eavekit-plugin-manager",
+   "protocol": "0.1",
+   "provides": [],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.23",
+    "cryptography>=42",
+    "packaging>=24",
+    "uvicorn>=0.30"
+   ],
+   "suggests": [],
+   "title": "插件管理",
+   "uses": [],
+   "version": "0.9.3",
+   "tags": [
+    "后台"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M3 3h7v7H3ZM3 14h7v7H3ZM14 14h7v7h-7Z\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M16 2h3v3h3v3h-3v3h-3V8h-3V5h3Z\"></path></svg>",
+   "shots": [],
+   "file": "manager-0.9.3.eave",
+   "sha256": "c60b45384373405c3fa535088518141e0333b0adc4ec0268771a3b27b3b1f6e7"
   },
   {
    "about": "记录简短便签",

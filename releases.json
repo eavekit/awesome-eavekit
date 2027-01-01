@@ -48,6 +48,11 @@
      "wheel": "7d4f42b7d1af1a748b4a2cba87a39a91f7c3a9ece51fc0eb431acce83d5c6c9c",
      "web": "8b02ee2a2b7bacdc240c7216dd14d25d8349bf94aebaa496173671e6e1949afb",
      "at": "2027-01-01T09:03:52Z"
+    },
+    "0.9.3": {
+     "wheel": "bb7d1eb8df25787a804212d058d180516b5016e863e1ddb44a6d07e622154ce9",
+     "web": "ede4553ff925656630222d55c3f72bfdf1caaeac6da553947bd3dbf41554998e",
+     "at": "2027-01-01T11:54:07Z"
     }
    }
   },
