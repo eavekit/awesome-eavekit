@@ -90,7 +90,7 @@ class World:
         monkeypatch.setattr(common, "plugins", lambda: self.listed)
 
     def list(self, *names):
-        self.listed = {n: {"repo": f"eavekit/eavekit-plugin-{n}", "id": len(n), "authors": ["someone"],
+        self.listed = {n: {"repo": f"eavekit/eavekit-plugin-{n}", "id": len(n), "authors": ["someone"], "tags": ["工具"],
                            "i18n": {"zh-CN": {"keywords": ["某"]}, "en": {"title": n.title(), "about": "About", "keywords": [n]}}} for n in names}
 
     def build(self):
@@ -281,9 +281,9 @@ def test_authors_come_from_our_list_only(it):
     it.build()
     file = it.out / "site/index.json"
     good = json.loads(file.read_bytes())
-    for change in ({"authors": ["impostor"]}, {"repository": "https://github.com/x/y"}, {"i18n": {}}, {"i18n": {"en": {"title": "Impostor"}}}):
+    for change in ({"authors": ["impostor"]}, {"repository": "https://github.com/x/y"}, {"i18n": {}}, {"i18n": {"en": {"title": "Impostor"}}}, {"tags": ["安全"]}):
         file.write_text(json.dumps({**good, "plugins": [*good["plugins"][:-1], good["plugins"][-1] | change]}), "utf-8")
-        with pytest.raises(Stop, match="作者、源码地址或其他语言"):
+        with pytest.raises(Stop, match="作者、源码地址、其他语言或标签"):
             it.sign()
 
 
@@ -296,6 +296,32 @@ def test_other_languages_are_in_every_row(it):
     assert it.go() == [] and common.index(it.live)["serial"] == 2
     got = read_index(Source("main", "https://x.example", it.keys[0][1]), 0, lambda url: (it.live / url.rsplit("/", 1)[1]).read_bytes())
     assert next(r for r in got["plugins"] if r["name"] == "notes")["i18n"]["ja"]["title"] == "メモ"
+
+
+def test_tags_are_from_one_table(it, monkeypatch):
+    it.go()
+    got = common.index(it.live)
+    assert got["tag_names"] == common.tags() and {tuple(r["tags"]) for r in got["plugins"]} == {("工具",)}
+    assert it.build() == [] and not (it.out / "site").exists()
+    more = common.tags() | {"娱乐": {"en": "Fun"}}
+    monkeypatch.setattr(common, "tags", lambda: more)
+    assert it.go() == [] and common.index(it.live)["tag_names"]["娱乐"]["en"] == "Fun"  # 只改标签表也重新签
+    it.hub.add("notes", "0.2.0")
+    it.build()
+    (it.out / "site/index.json").write_text(json.dumps(common.index(it.out / "site") | {"tag_names": {}}), "utf-8")
+    with pytest.raises(Stop, match="tags.toml"):
+        it.sign()
+
+
+def test_tags_are_well_written(tmp_path):
+    (file := tmp_path / "tags.toml").write_text('"娱乐" = { ja = "娯楽" }', "utf-8")
+    with pytest.raises(Stop, match="tags.toml"):
+        common.tags(file)
+    text = (common.ROOT / "plugins.toml").read_text("utf-8")
+    for bad in ('["没有"]', '["文件", "文件"]', '"文件"'):
+        (told := tmp_path / "plugins.toml").write_text(text.replace('tags = ["文件"]', f"tags = {bad}"), "utf-8")
+        with pytest.raises(Stop, match="tags"):
+            REAL(told)
 
 
 EN = 'en = { title = "Notes", about = "Short notes", keywords = ["memo"] }'
@@ -377,11 +403,12 @@ def test_the_file_authors_put_in_their_repository():
     look = jsonschema.Draft202012Validator(rule)
     look.check_schema(rule)
     assert look.is_valid(good) and len(base64.b64decode(good["source"]["key"], validate=True)) == 32
-    assert look.is_valid({k: v for k, v in good.items() if k not in ("source", "i18n")}) and look.is_valid(good | {"source": good["source"] | {"key": pair()[1]}})
+    assert look.is_valid({k: v for k, v in good.items() if k not in ("source", "i18n", "tags")}) and look.is_valid(good | {"source": good["source"] | {"key": pair()[1]}})
     assert all(common.people([x]) == look.is_valid(good | {"authors": [x]}) for x in ("a", "a-b", "-a", "a--b", "@a", "a" * 39, "a" * 40))
     for bad in ({"format": 2}, {"odd": 1}, {"authors": []}, {"authors": ["@a"]}, {"repository": "http://github.com/a/b"}, {"repository": "https://github.com/a/b/c"}, {"title": ""},
                 {"source": {}}, *({"source": good["source"] | x} for x in ({"url": "http://a.b"}, {"url": "https://a.b/"}, {"url": "https://u:p@a.b"}, {"key": "x"},
-                {"name": "a b"})), {"i18n": {}}, {"i18n": {"EN": {"title": "x"}}}, {"i18n": {"en": {}}}, {"i18n": {"en": {"odd": "x"}}}, {"i18n": {"en": {"keywords": "x"}}}):
+                {"name": "a b"})), {"i18n": {}}, {"i18n": {"EN": {"title": "x"}}}, {"i18n": {"en": {}}}, {"i18n": {"en": {"odd": "x"}}}, {"i18n": {"en": {"keywords": "x"}}},
+                {"tags": "文件"}, {"tags": ["文件", "文件"]}, {"tags": [""]}):
         assert not look.is_valid(good | bad), bad
 
 

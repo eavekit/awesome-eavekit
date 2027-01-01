@@ -1,6 +1,7 @@
 # 收录哪些仓库。自动流程只从这里写着的仓库取正式发布。
 # id 是 GitHub 给仓库的编号，改名、转让、删掉重建以后都对不上，对不上就停下。
 # authors 是作者的 GitHub 用户名，可以有几个。作者和源码地址以这里为准，写进签过名的清单，插件包自己写的不算。
+# tags 是功能标签，只写 tags.toml 里有的，可以有几个。清单以这里为准，插件包自己写的不算。
 # withdrawn 写要撤下的版本，例如 withdrawn = ["0.1.2"]。撤下以后不再列出，已经安装的站点不受影响。
 # waiting 写原因，只列在目录里，不放进更新源，这时要另写 title。能打包以后删掉这两行。
 
@@ -13,93 +14,112 @@ authors = ["muyangplus"]
 repo = "eavekit/eavekit-plugin-safety"
 id = 1520312939
 authors = ["muyangplus"]
+tags = ["安全", "运维"]
 
 [login]  # 登录
 repo = "eavekit/eavekit-plugin-login"
 id = 1520359545
 authors = ["muyangplus"]
+tags = ["安全"]
 
 [backup]  # 备份
 repo = "eavekit/eavekit-plugin-backup"
 id = 1520312879
 authors = ["muyangplus"]
+tags = ["数据", "安全"]
 
 [manager]  # 插件管理
 repo = "eavekit/eavekit-plugin-manager"
 id = 1512232876
 authors = ["muyangplus"]
+tags = ["运维"]
 
 [mail]  # 邮件
 repo = "eavekit/eavekit-plugin-mail"
 id = 1512207722
 authors = ["muyangplus"]
+tags = ["通知"]
 
 [alerts]  # 告警
 repo = "eavekit/eavekit-plugin-alerts"
 id = 1512221355
 authors = ["muyangplus"]
+tags = ["通知", "运维"]
 
 [comments]  # 评论
 repo = "eavekit/eavekit-plugin-comments"
 id = 1512216182
 authors = ["muyangplus"]
+tags = ["网站", "内容"]
 
 [publish]  # 发布
 repo = "eavekit/eavekit-plugin-publish"
 id = 1512205984
 authors = ["muyangplus"]
+tags = ["内容", "网站"]
 
 [writing]  # 写作
 repo = "eavekit/eavekit-plugin-writing"
 id = 1512211601
 authors = ["muyangplus"]
+tags = ["内容", "网站"]
 
 [deploy]  # 网站上线
 repo = "eavekit/eavekit-plugin-deploy"
 id = 1512217919
 authors = ["muyangplus"]
+tags = ["网站", "运维"]
 
 [visits]  # 访问统计
 repo = "eavekit/eavekit-plugin-visits"
 id = 1512219449
 authors = ["muyangplus"]
+tags = ["网站", "数据"]
 
 [search]  # 检索
 repo = "eavekit/eavekit-plugin-search"
 id = 1512223016
 authors = ["muyangplus"]
+tags = ["内容", "工具"]
 
 [drive]  # 网盘
 repo = "eavekit/eavekit-plugin-drive"
 id = 1512227051
 authors = ["muyangplus"]
+tags = ["文件"]
 
 [photos]  # 照片识别
 repo = "eavekit/eavekit-plugin-photos"
 id = 1512228398
 authors = ["muyangplus"]
+tags = ["文件", "工具"]
 
 [sponsor]  # 赞助名单
 repo = "eavekit/eavekit-plugin-sponsor"
 id = 1512309187
 authors = ["muyangplus"]
+tags = ["网站", "内容", "通知"]
 
 [downloads]  # 软件下载
 repo = "eavekit/eavekit-plugin-downloads"
 id = 1512224428
 authors = ["muyangplus"]
+tags = ["网站", "文件"]
 
 [database]  # 数据库
 repo = "eavekit/eavekit-plugin-database"
 id = 1512226236
 authors = ["muyangplus"]
+tags = ["数据", "运维"]
 
 [notes]  # 便签
 repo = "eavekit/eavekit-plugin-notes"
 id = 1512200654
 authors = ["muyangplus"]
+tags = ["内容", "工具"]
 
 [transfer]  # 快传
 repo = "eavekit/eavekit-plugin-transfer"
 id = 1512232078
 authors = ["muyangplus"]
+tags = ["文件", "工具"]

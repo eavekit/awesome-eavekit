@@ -141,7 +141,8 @@ def build(old: Path, out: Path, listed: Mapping[str, Mapping[str, Any]], ask: Ca
         fresh = dict(zip(listed, pool.map(one, listed), strict=True))
     gone = {f"{n}-{v}.eave" for n, x in listed.items() for v in x.get("withdrawn", ())}
     stale = [r["file"] for r in was["plugins"] if r["file"] in gone or r["name"] not in listed]
-    told = any({k: r.get(k) for k in common.credit(x)} != common.credit(x) for r in was["plugins"] if (x := listed.get(r["name"])))  # 作者或其他语言改过
+    told = any({k: r.get(k) for k in common.credit(x)} != common.credit(x) for r in was["plugins"] if (x := listed.get(r["name"])))  # 作者、其他语言或标签改过
+    told = told or bool(was["serial"]) and was.get("tag_names") != common.tags()
     if again or any(fresh.values()) or stale or told or was["until"] < time.time() + AGAIN:
         site.mkdir()
         for r in was["plugins"]:
@@ -156,7 +157,7 @@ def build(old: Path, out: Path, listed: Mapping[str, Mapping[str, Any]], ask: Ca
         (site / "index.sig").unlink()
         got = common.index(site)
         rows = [r | common.credit(listed[r["name"]]) for r in got["plugins"]]
-        (site / "index.json").write_bytes(json.dumps({**got, "plugins": rows}, ensure_ascii=False, indent=1).encode())
+        (site / "index.json").write_bytes(json.dumps({**got, "tag_names": common.tags(), "plugins": rows}, ensure_ascii=False, indent=1).encode())
         known = {n: {"repo": x["repo"], "versions": {**known.get(n, {}).get("versions", {}), **fresh[n]}} for n, x in listed.items()}
         body = json.dumps({"format": 1, "plugins": known}, ensure_ascii=False, indent=1) + "\n"
         (site / "releases.json").write_text(body, "utf-8", newline="\n")
