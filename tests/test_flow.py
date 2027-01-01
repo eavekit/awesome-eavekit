@@ -32,6 +32,7 @@ class One(Plugin):
 '''
 
 REAL = common.plugins
+SHARED = common.libraries()["sunlatch"]
 
 
 class Hub:
@@ -39,6 +40,12 @@ class Hub:
 
     def __init__(self):
         self.files, self.home, self.releases = {}, {}, {}
+        self.home[SHARED["repo"]] = {"id": SHARED["id"], "full_name": SHARED["repo"], "private": False}
+        self.library("1.0.0")
+
+    def library(self, version, data=b"x"):
+        files = [self.asset(SHARED["file"].format(version=version), data)]
+        self.releases.setdefault(SHARED["repo"], []).insert(0, {"tag_name": f"v{version}", "draft": False, "prerelease": False, "published_at": "2027", "assets": files})
 
     def add(self, name, version, project="", called="", **more):
         repo = f"eavekit/eavekit-plugin-{name}"
@@ -296,6 +303,77 @@ def test_other_languages_are_in_every_row(it):
     assert it.go() == [] and common.index(it.live)["serial"] == 2
     got = read_index(Source("main", "https://x.example", it.keys[0][1]), 0, lambda url: (it.live / url.rsplit("/", 1)[1]).read_bytes())
     assert next(r for r in got["plugins"] if r["name"] == "notes")["i18n"]["ja"]["title"] == "メモ"
+
+
+def test_where_to_download_and_how_to_install(it):
+    it.go()
+    got = common.index(it.live)
+    rows, known = {r["name"]: r for r in got["plugins"]}, common.ledger(it.live)["plugins"]
+    told = rows["notes"]["packages"]["wheel"]
+    assert told == {"file": "eavekit_notes-0.1.0+eave-py3-none-any.whl", "sha256": known["notes"]["versions"]["0.1.0"]["wheel"],
+                    "url": "https://github.com/eavekit/eavekit-plugin-notes/releases/download/v0.1.0/eavekit_notes-0.1.0%2Beave-py3-none-any.whl"}
+    pip, npm = rows["notes"]["install"]["pip"], rows["notes"]["install"]["npm"]
+    assert pip.startswith('pip install "eavekit @ https://') and f'"eavekit-notes @ {told["url"]}#sha256={told["sha256"]}"' in pip and "sunlatch" not in pip
+    assert rows["notes"]["packages"]["web"]["sha256"] in npm and "sha256sum -c && npm install ./eavekit-web-0.1.0.tgz ./eavekit-notes-web-0.1.0.tgz" in npm
+    assert got["libraries"]["sunlatch"]["version"] == "1.0.0" and told["url"] in (it.out / "README.md").read_text("utf-8")
+    it.hub.library("1.1.0")
+    assert it.go() == [] and common.index(it.live)["libraries"]["sunlatch"]["version"] == "1.1.0"  # 共用包有新的也重新签
+    assert it.build() == [] and not (it.out / "site").exists()
+    it.hub.add("notes", "0.2.0")
+    it.go()
+    assert {r["version"]: "install" in r for r in common.index(it.live)["plugins"] if r["name"] == "notes"} == {"0.1.0": False, "0.2.0": True}
+
+
+def test_everything_needed_is_in_one_command():
+    """少带一个，pip 就会去公开软件源装同名的别的包。"""
+    def row(name, depends=(), requires=()):
+        project = "eavekit/eavekit" if name == "eavekit" else f"eavekit/eavekit-plugin-{name}"
+        sha = {"wheel": name, "web": name}
+        return {"name": name, "version": "1.0.0", "project": project, "depends": [f"{x} >=0.1" for x in depends], "requires": ["eavekit<2,>=1", *requires],
+                "packages": common.packages(project, "1.0.0", common.names(name, "1.0.0"), sha)}
+
+    libs = {"sunlatch": {"packages": common.packages("eavekit/sunlatch", "1.0.0", {"wheel": "sunlatch-1.0.0+m-py3-none-any.whl"}, {"wheel": "s"})}}
+    last = {r["name"]: r for r in (row("eavekit"), row("safety", requires=["sunlatch<2,>=1.0"]), row("mail", ["eavekit/eavekit-plugin-safety"]),
+                                   row("news", ["eavekit/eavekit-plugin-mail"]), row("odd", ["eavekit/eavekit-plugin-none"]))}
+    got = common.install("news", last, libs)["pip"]
+    assert re.findall(r'"([\w-]+) @', got) == ["eavekit", "sunlatch", "eavekit-safety", "eavekit-mail", "eavekit-news"]
+    assert common.install("odd", last, libs) is None and re.findall(r'"([\w-]+) @', common.install("eavekit", last, libs)["pip"]) == ["eavekit"]
+
+
+def test_downloads_are_checked_before_signing(it):
+    it.go()
+    it.hub.add("notes", "0.2.0")
+    it.build()
+    site = it.out / "site"
+    good, book = json.loads((site / "index.json").read_bytes()), json.loads((site / "releases.json").read_bytes())
+    last = good["plugins"][-1]
+    for change in ({"install": {"pip": "evil", "npm": ""}}, {"packages": {**last["packages"], "web": {**last["packages"]["web"], "url": "https://x.example/a.tgz"}}}):
+        (site / "index.json").write_text(json.dumps({**good, "plugins": [*good["plugins"][:-1], last | change]}), "utf-8")
+        with pytest.raises(Stop, match="对不上"):
+            it.sign()
+    (site / "index.json").write_text(json.dumps({**good, "libraries": {}}), "utf-8")
+    with pytest.raises(Stop, match="对不上"):
+        it.sign()
+    (site / "index.json").write_text(json.dumps(good), "utf-8")
+    book["plugins"]["notes"]["versions"]["0.1.0"]["wheel"] = "0" * 64
+    (site / "releases.json").write_text(json.dumps(book), "utf-8")
+    with pytest.raises(Stop, match="以前记下的"):
+        it.sign()
+
+
+@pytest.mark.parametrize("change", [{"id": 1}, {"private": True}, {"full_name": "eavekit/other"}])
+def test_a_shared_package_from_another_repository(it, change):
+    it.hub.home[SHARED["repo"]] |= change
+    with pytest.raises(Stop, match="不是登记的"):
+        it.build()
+
+
+def test_a_shared_package_was_replaced(it):
+    it.go()
+    it.hub.releases[SHARED["repo"]].clear()
+    it.hub.library("1.0.0", b"evil")
+    with pytest.raises(Stop, match="被换过"):
+        it.build()
 
 
 def test_tags_are_from_one_table(it, monkeypatch):

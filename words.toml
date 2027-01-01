@@ -82,3 +82,23 @@ en = { title = "Notes", about = "Jot down short notes", keywords = ["memo", "sti
 [transfer]
 zh-CN = { keywords = ["传文件", "互传", "隔空投送", "剪贴板", "分享"] }
 en = { title = "Quick Transfer", about = "Send files and text between devices using only a browser", keywords = ["share", "airdrop", "clipboard", "tools"] }
+
+[access]
+zh-CN = { keywords = ["角色", "授权", "用户", "多人", "分级"] }
+en = { title = "Access Control", about = "Role-based permissions for admin panels with several users, with delegated administration and an activity log", keywords = ["permissions", "roles", "rbac", "users", "authorization", "security", "admin"] }
+
+[sso]
+zh-CN = { keywords = ["统一登录", "账号", "授权", "应用登录"] }
+en = { title = "Single Sign-On", about = "Let other apps sign in with your site's accounts using standard OpenID Connect", keywords = ["sso", "oidc", "oauth", "login", "identity", "accounts", "security"] }
+
+[visitor]
+zh-CN = { keywords = ["访客", "读者", "验证码", "邮箱登录", "留言", "昵称"] }
+en = { title = "Visitor Login", about = "Lets visitors sign in with an email code or GitHub to comment, separate from the admin login", keywords = ["guest", "readers", "email code", "sign in", "comments", "website"] }
+
+[security]
+zh-CN = { keywords = ["访问日志", "可疑访问", "攻击", "扫描", "封禁", "风险", "告警"] }
+en = { title = "Security Center", about = "Finds suspicious visits in your site's access logs, then scores, records, and alerts on them", keywords = ["access log", "threats", "attacks", "risk", "block", "monitoring", "admin"] }
+
+[collect]
+zh-CN = { keywords = ["提交", "反馈", "表单", "用户数据", "回执"] }
+en = { title = "Submissions", about = "Accepts content your app's users choose to send, with field checks, source verification, withdrawal, and automatic expiry", keywords = ["collect", "feedback", "forms", "survey", "website", "tools"] }

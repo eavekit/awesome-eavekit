@@ -8,6 +8,7 @@ import tomllib
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
@@ -98,6 +99,80 @@ def credit(x: Mapping[str, Any]) -> dict[str, Any]:
     return {"authors": x["authors"], "repository": f"https://github.com/{x['repo']}", "i18n": x["i18n"], "tags": x["tags"]}
 
 
+def libraries(file: Path = ROOT / "libraries.toml") -> dict[str, dict[str, Any]]:
+    """不在公开软件源上的共用包。"""
+    got = tomllib.loads(file.read_text("utf-8"))
+    for name, x in got.items():
+        fine = re.fullmatch(r"[a-z][a-z0-9]*", name) and set(x) == {"repo", "id", "file"} and isinstance(x["id"], int) and re.fullmatch(r"eavekit/[\w.-]+", x["repo"], re.A)
+        if not fine or not re.fullmatch(rf"{name}-\{{version\}}\+[a-z]+-py3-none-any\.whl", x["file"]):
+            raise Stop(f"libraries.toml 里 {name} 写得不对，格式见文件开头")
+    return got
+
+
+def order(version: str) -> tuple[int, ...]:
+    return tuple(map(int, version.split(".")))
+
+
+def names(name: str, version: str) -> dict[str, str]:
+    """这一版应有的两个安装包。"""
+    wheel, web = ("eavekit", "eavekit-web") if name == "eavekit" else (f"eavekit_{name}", f"eavekit-{name.replace('_', '-')}-web")
+    return {"wheel": f"{wheel}-{version}+eave-py3-none-any.whl", "web": f"{web}-{version}.tgz"}
+
+
+def packages(repo: str, version: str, files: Mapping[str, str], sha: Mapping[str, str]) -> dict[str, dict[str, str]]:
+    """GitHub 发布里的安装包从哪里下、哈希是多少。文件名里的 + 在网址里写成 %2B。"""
+    return {k: {"file": f, "url": f"https://github.com/{repo}/releases/download/v{version}/{quote(f)}", "sha256": sha[k]} for k, f in files.items()}
+
+
+def install(name: str, last: Mapping[str, Mapping[str, Any]], libs: Mapping[str, Mapping[str, Any]]) -> dict[str, str] | None:
+    """装最新版的命令，必须一起装的都带上。last 是每个插件最新的那行。要用的插件不在清单里，就没有命令。
+
+    框架和共用包不在公开软件源上，少写一个，pip 就会去装同名的别的包。"""
+    by = {r["project"]: n for n, r in last.items()}
+    need: list[str] = []
+
+    def add(one: str) -> bool:
+        if one not in need:
+            for x in last[one]["depends"]:
+                if (other := by.get(x.partition(" ")[0])) is None or not add(other):
+                    return False
+            need.append(one)
+        return True
+
+    if not all(map(add, dict.fromkeys(("eavekit", name)))):
+        return None
+    used = {re.match(r"[\w.-]+", x)[0] for n in need for x in last[n]["requires"]}  # type: ignore[index]
+    both = [last["eavekit"], *(x for n, x in libs.items() if n in used), *(last[n] for n in need if n != "eavekit")]
+    wheels = [x["packages"]["wheel"] for x in both]
+    pip = " ".join(f'"{w["file"].partition("-")[0].replace("_", "-")} @ {w["url"]}#sha256={w["sha256"]}"' for w in wheels)
+    webs = [last[n]["packages"]["web"] for n in dict.fromkeys(("eavekit", name))]
+    sums = " ".join(f"'{w['sha256']}  {w['file']}'" for w in webs)
+    get, put = " ".join(w["url"] for w in webs), " ".join(f"./{w['file']}" for w in webs)
+    return {"pip": f"pip install {pip}", "npm": f"curl -fL --remote-name-all {get} && printf '%s\\n' {sums} | sha256sum -c && npm install {put}"}
+
+
+def downloads(rows: Sequence[dict[str, Any]], known: Mapping[str, Any], listed: Mapping[str, Mapping[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """每一行加上 packages，最新的一行加上 install；还有共用包那一段。known 是 releases.json。"""
+    libs = {}
+    for name, x in libraries().items():
+        have = known["libraries"][name]["versions"]
+        files = {"wheel": x["file"].format(version=(version := max(have, key=order)))}
+        libs[name] = {"version": version, "repository": f"https://github.com/{x['repo']}", "packages": packages(x["repo"], version, files, have[version])}
+    out = []
+    for r in rows:
+        sha = known["plugins"][r["name"]]["versions"].get(r["version"])
+        if not sha:
+            raise Stop(f"{r['name']} {r['version']} 没有记下安装包的哈希")
+        out.append(r | {"packages": packages(listed[r["name"]]["repo"], r["version"], names(r["name"], r["version"]), sha)})
+    last: dict[str, dict[str, Any]] = {}
+    for r in sorted(out, key=lambda r: order(r["version"])):
+        last[r["name"]] = r
+    for name, r in last.items():
+        if "eavekit" in last and (how := install(name, last, libs)):
+            r["install"] = how
+    return out, libs
+
+
 def keys(file: Path = ROOT / "keys.txt") -> list[str]:
     return [x for line in file.read_text("utf-8").splitlines() if (x := line.partition("#")[0].strip())]
 
@@ -118,6 +193,12 @@ def index(folder: Path) -> dict[str, Any]:
     """还没有清单的，当成第 0 份。"""
     file = folder / "index.json"
     return json.loads(file.read_text("utf-8")) if file.is_file() else {"serial": 0, "until": 0, "plugins": []}
+
+
+def ledger(folder: Path) -> dict[str, Any]:
+    """发过的安装包的哈希，releases.json。"""
+    file = folder / "releases.json"
+    return json.loads(file.read_text("utf-8")) if file.is_file() else {"plugins": {}}
 
 
 def check(new: Path, old: Path, listed: Mapping[str, Mapping[str, Any]], now: float) -> None:
@@ -146,5 +227,14 @@ def check(new: Path, old: Path, listed: Mapping[str, Mapping[str, Any]], now: fl
         if r["file"] != f"{r['name']}-{r['version']}.eave" or hashlib.sha256((new / r["file"]).read_bytes()).hexdigest() != r["sha256"]:
             raise Stop(f"{r['file']} 和清单里的哈希不一致")
         fine |= {r["file"], *(f"shots/{x}" for x in r["shots"])}
+    had, known = ledger(old), ledger(new)
+    for part in ("plugins", "libraries"):
+        now = known.get(part, {})
+        for name, x in had.get(part, {}).items():
+            if name in now and any(now[name]["versions"].get(v, {}).get(k) != sha.get(k) for v, sha in x["versions"].items() for k in ("wheel", "web")):
+                raise Stop(f"{name} 以前记下的安装包哈希变了")
+    bare = [{k: v for k, v in r.items() if k not in ("packages", "install")} for r in got["plugins"]]
+    if (got["plugins"], got.get("libraries")) != downloads(bare, known, listed):
+        raise Stop("下载地址或安装命令和记下的安装包对不上")
     if odd := sorted({f.relative_to(new).as_posix() for f in new.rglob("*") if f.is_file()} - fine):
         raise Stop(f"多出了文件：{'、'.join(odd)}")

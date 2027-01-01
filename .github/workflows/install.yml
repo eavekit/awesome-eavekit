@@ -1,0 +1,28 @@
+name: install
+on:
+  pull_request:
+    paths: [plugins.toml, libraries.toml, 'tools/**', .github/workflows/install.yml]
+  schedule:
+    - cron: '37 19 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install: # 会运行刚下载的包，所以没有私钥，也没有写权限
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: '3.12' }
+      - run: |
+          pip install -q --require-hashes -r requirements.txt
+          pip install -q --no-deps --no-index vendor/*.whl
+      - name: 照现在的文件生成一份清单，不签名
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git clone -q --depth 1 --branch site "${{ github.server_url }}/${{ github.repository }}" old
+          rm -rf old/.git
+          python tools/build.py old out --again
+      - run: python tools/try_install.py out/site

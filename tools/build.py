@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any
 
 import common
-from common import DAY, DAYS, ROOT, Stop
+from common import DAY, DAYS, ROOT, Stop, names, order
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from eavekit_manager.bundle import Refused, framework_want, pack, publish
 
@@ -43,16 +43,6 @@ def gh(path: str, accept: str = "application/vnd.github+json") -> bytes:
             raise Missing(f"没有 {path}")
         time.sleep(wait)
     raise Stop(f"没有取到 {path}：{got.stderr.decode('utf-8', 'replace').strip()}")
-
-
-def order(version: str) -> tuple[int, ...]:
-    return tuple(map(int, version.split(".")))
-
-
-def names(name: str, version: str) -> dict[str, str]:
-    """这一版应有的两个安装包。"""
-    wheel, web = ("eavekit", "eavekit-web") if name == "eavekit" else (f"eavekit_{name}", f"eavekit-{name.replace('_', '-')}-web")
-    return {"wheel": f"{wheel}-{version}+eave-py3-none-any.whl", "web": f"{web}-{version}.tgz"}
 
 
 def prints(name: str, release: Mapping[str, Any]) -> tuple[str, dict[str, str], dict[str, Mapping[str, Any]]]:
@@ -116,13 +106,32 @@ def look(name: str, x: Mapping[str, Any], known: Mapping[str, Mapping[str, str]]
     return {version: mine}
 
 
+def library(name: str, x: Mapping[str, Any], known: Mapping[str, Mapping[str, str]], ask: Callable[..., bytes] = gh) -> dict[str, Any]:
+    """一个共用包：发过的有没有被换掉，有没有新的。只记哈希，不下载。返回要新记下的 {版本: 哈希}。"""
+    home = json.loads(ask(f"repos/{x['repo']}"))
+    if (home["id"], home["full_name"]) != (x["id"], x["repo"]) or home["private"]:
+        raise Stop(f"{x['repo']} 不是登记的那个公开仓库")
+    have = {}
+    for r in json.loads(ask(f"repos/{x['repo']}/releases?per_page=100")):
+        if not r["draft"] and not r["prerelease"] and (v := VERSION.fullmatch(r["tag_name"])):
+            files = {a["name"]: a.get("digest") or "" for a in r["assets"]}
+            if sha := re.fullmatch(r"sha256:([0-9a-f]{64})", files.get(x["file"].format(version=v[1]), "")):
+                have[v[1]] = {"wheel": sha[1], "at": r["published_at"]}
+    if not have:
+        raise Stop(f"{x['repo']} 没有正式发布")
+    if any(v in have and have[v]["wheel"] != sha["wheel"] for v, sha in known.items()):
+        raise Stop(f"{name} 发布后文件被换过")
+    last = max(have, key=order)
+    return {} if any(order(v) >= order(last) for v in known) else {last: have[last]}
+
+
 def _take(repo: str, asset: Mapping[str, Any], ask: Callable[..., bytes]) -> bytes:
     return ask(f"repos/{repo}/releases/assets/{asset['id']}", "application/octet-stream")
 
 
 def build(old: Path, out: Path, listed: Mapping[str, Mapping[str, Any]], ask: Callable[..., bytes] = gh, again: bool = False) -> list[str]:
     """返回新收的。again 是没有变化也写一份。"""
-    known = json.loads((old / "releases.json").read_text("utf-8"))["plugins"] if (old / "releases.json").is_file() else {}
+    known, kept = common.ledger(old)["plugins"], common.ledger(old).get("libraries", {})
     was, site = common.index(old), out / "site"
     packed: dict[str, set[str]] = {}
     for r in was["plugins"]:
@@ -139,9 +148,11 @@ def build(old: Path, out: Path, listed: Mapping[str, Mapping[str, Any]], ask: Ca
 
     with ThreadPoolExecutor(6) as pool:
         fresh = dict(zip(listed, pool.map(one, listed), strict=True))
+    shared = {n: {"repo": x["repo"], "versions": {**(had := kept.get(n, {}).get("versions", {})), **library(n, x, had, ask)}} for n, x in common.libraries().items()}
+    told = shared != kept or any("packages" not in r for r in was["plugins"])  # 共用包有新的，或者以前的清单还没有下载地址
     gone = {f"{n}-{v}.eave" for n, x in listed.items() for v in x.get("withdrawn", ())}
     stale = [r["file"] for r in was["plugins"] if r["file"] in gone or r["name"] not in listed]
-    told = any({k: r.get(k) for k in common.credit(x)} != common.credit(x) for r in was["plugins"] if (x := listed.get(r["name"])))  # 作者、其他语言或标签改过
+    told = told or any({k: r.get(k) for k in common.credit(x)} != common.credit(x) for r in was["plugins"] if (x := listed.get(r["name"])))  # 作者、其他语言或标签改过
     told = told or bool(was["serial"]) and was.get("tag_names") != common.tags()
     if again or any(fresh.values()) or stale or told or was["until"] < time.time() + AGAIN:
         site.mkdir()
@@ -156,10 +167,10 @@ def build(old: Path, out: Path, listed: Mapping[str, Mapping[str, Any]], ask: Ca
         publish(site, Ed25519PrivateKey.generate(), DAYS)  # 只借它列清单，签名扔掉，真的在 sign.py 里签
         (site / "index.sig").unlink()
         got = common.index(site)
-        rows = [r | common.credit(listed[r["name"]]) for r in got["plugins"]]
-        (site / "index.json").write_bytes(json.dumps({**got, "tag_names": common.tags(), "plugins": rows}, ensure_ascii=False, indent=1).encode())
         known = {n: {"repo": x["repo"], "versions": {**known.get(n, {}).get("versions", {}), **fresh[n]}} for n, x in listed.items()}
-        body = json.dumps({"format": 1, "plugins": known}, ensure_ascii=False, indent=1) + "\n"
+        rows, libs = common.downloads([r | common.credit(listed[r["name"]]) for r in got["plugins"]], book := {"format": 1, "plugins": known, "libraries": shared}, listed)
+        (site / "index.json").write_bytes(json.dumps({**got, "tag_names": common.tags(), "libraries": libs, "plugins": rows}, ensure_ascii=False, indent=1).encode())
+        body = json.dumps(book, ensure_ascii=False, indent=1) + "\n"
         (site / "releases.json").write_text(body, "utf-8", newline="\n")
         (site / ".nojekyll").touch()
         (site / "index.html").write_text((ROOT / "tools/index.html").read_text("utf-8"), "utf-8", newline="\n")
@@ -184,6 +195,8 @@ def readme(got: Mapping[str, Any], listed: Mapping[str, Mapping[str, Any]], know
         need = "" if name == "eavekit" else f" `{need}` |"
         who = "、".join(f"[{a}](https://github.com/{a})" for a in x["authors"])
         home = f"{who} · [{repo}](https://github.com/{repo})"
+        files = r.get("packages") or common.packages(repo, r["version"], names(name, r["version"]), known[name]["versions"][r["version"]])
+        home += f" | [后端]({files['wheel']['url']}) · [前端]({files['web']['url']})"
         return f"| {image} | [{r['title']}](https://github.com/{repo}) | {text} | {home} | [{r['version']}](https://github.com/{repo}/releases/tag/v{r['version']}) |{need}"
 
     day = time.strftime("%Y-%m-%d", time.gmtime(got["until"] + 8 * 3600))

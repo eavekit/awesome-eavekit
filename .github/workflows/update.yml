@@ -11,7 +11,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: [plugins.toml, words.toml, tags.toml, keys.txt, 'tools/**', 'vendor/**', requirements.txt]
+    paths: [plugins.toml, words.toml, tags.toml, libraries.toml, keys.txt, 'tools/**', 'vendor/**', requirements.txt]
 permissions: {}
 concurrency:
   group: update
