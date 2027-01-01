@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 7,
- "until": 1806587553,
+ "serial": 8,
+ "until": 1806587959,
  "plugins": [
   {
    "about": "监测站点异常并发送告警，未恢复时每日提醒，恢复后通知",
@@ -37,7 +37,30 @@
    "authors": [
     "muyangplus"
    ],
-   "repository": "https://github.com/eavekit/eavekit-plugin-alerts"
+   "repository": "https://github.com/eavekit/eavekit-plugin-alerts",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "报警",
+      "监控",
+      "提醒",
+      "宕机",
+      "异常"
+     ]
+    },
+    "en": {
+     "title": "Alerts",
+     "about": "Watches your site for problems, reminds you daily until they are fixed, and tells you when it recovers",
+     "keywords": [
+      "monitoring",
+      "uptime",
+      "downtime",
+      "notifications",
+      "warning",
+      "admin"
+     ]
+    }
+   }
   },
   {
    "about": "每日加密备份，定期恢复演练，支持异地备份",
@@ -75,7 +98,29 @@
    "authors": [
     "muyangplus"
    ],
-   "repository": "https://github.com/eavekit/eavekit-plugin-backup"
+   "repository": "https://github.com/eavekit/eavekit-plugin-backup",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "备份",
+      "恢复",
+      "还原",
+      "异地",
+      "灾备"
+     ]
+    },
+    "en": {
+     "title": "Backup",
+     "about": "Encrypted daily backups with regular restore drills and off-site copies",
+     "keywords": [
+      "back up",
+      "recovery",
+      "snapshot",
+      "data",
+      "security"
+     ]
+    }
+   }
   },
   {
    "about": "每日加密备份，定期恢复演练，支持异地备份",
@@ -113,7 +158,29 @@
    "authors": [
     "muyangplus"
    ],
-   "repository": "https://github.com/eavekit/eavekit-plugin-backup"
+   "repository": "https://github.com/eavekit/eavekit-plugin-backup",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "备份",
+      "恢复",
+      "还原",
+      "异地",
+      "灾备"
+     ]
+    },
+    "en": {
+     "title": "Backup",
+     "about": "Encrypted daily backups with regular restore drills and off-site copies",
+     "keywords": [
+      "back up",
+      "recovery",
+      "snapshot",
+      "data",
+      "security"
+     ]
+    }
+   }
   },
   {
    "about": "网站评论，支持审核、回复、封禁和访客登录",
@@ -159,7 +226,27 @@
    "authors": [
     "muyangplus"
    ],
-   "repository": "https://github.com/eavekit/eavekit-plugin-comments"
+   "repository": "https://github.com/eavekit/eavekit-plugin-comments",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "留言",
+      "回复",
+      "审核",
+      "讨论"
+     ]
+    },
+    "en": {
+     "title": "Comments",
+     "about": "Site comments with moderation, replies, blocking, and visitor sign-in",
+     "keywords": [
+      "discussion",
+      "feedback",
+      "guestbook",
+      "website"
+     ]
+    }
+   }
   },
   {
    "about": "查看数据库容量、各插件占用和连接数",
@@ -195,7 +282,29 @@
    "authors": [
     "muyangplus"
    ],
-   "repository": "https://github.com/eavekit/eavekit-plugin-database"
+   "repository": "https://github.com/eavekit/eavekit-plugin-database",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "容量",
+      "表",
+      "连接数",
+      "存储"
+     ]
+    },
+    "en": {
+     "title": "Database",
+     "about": "Shows database size, how much each plugin uses, and open connections",
+     "keywords": [
+      "postgresql",
+      "sqlite",
+      "sql",
+      "storage",
+      "data",
+      "admin"
+     ]
+    }
+   }
   },
   {
    "about": "在后台发布网站新版本，支持回退",
@@ -234,7 +343,27 @@
    "authors": [
     "muyangplus"
    ],
-   "repository": "https://github.com/eavekit/eavekit-plugin-deploy"
+   "repository": "https://github.com/eavekit/eavekit-plugin-deploy",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "部署",
+      "发布",
+      "上线",
+      "回滚"
+     ]
+    },
+    "en": {
+     "title": "Deploy",
+     "about": "Put a new version of your site live from the admin panel, with rollback",
+     "keywords": [
+      "deployment",
+      "release",
+      "go live",
+      "website"
+     ]
+    }
+   }
   },
   {
    "about": "在自己的网站上分发软件安装包，支持自动获取新版本、手动上传和回退",
@@ -276,7 +405,30 @@
    "authors": [
     "muyangplus"
    ],
-   "repository": "https://github.com/eavekit/eavekit-plugin-downloads"
+   "repository": "https://github.com/eavekit/eavekit-plugin-downloads",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "下载",
+      "安装包",
+      "分发",
+      "软件",
+      "镜像"
+     ]
+    },
+    "en": {
+     "title": "Downloads",
+     "about": "Offer software downloads on your own site, with automatic new versions, manual uploads, and rollback",
+     "keywords": [
+      "files",
+      "installer",
+      "releases",
+      "mirror",
+      "distribution",
+      "website"
+     ]
+    }
+   }
   },
   {
    "about": "网盘：文件夹、上传秒传、历史版本、回收站、预览和检索",
@@ -317,7 +469,28 @@
    "authors": [
     "muyangplus"
    ],
-   "repository": "https://github.com/eavekit/eavekit-plugin-drive"
+   "repository": "https://github.com/eavekit/eavekit-plugin-drive",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "云盘",
+      "文件",
+      "存储",
+      "上传",
+      "共享"
+     ]
+    },
+    "en": {
+     "title": "Drive",
+     "about": "File storage with folders, instant uploads, version history, trash, previews, and search",
+     "keywords": [
+      "files",
+      "cloud",
+      "documents",
+      "nas"
+     ]
+    }
+   }
   },
   {
    "about": "屋檐：让不同的网站后台共用同一批功能插件的薄框架",
@@ -346,7 +519,24 @@
    "authors": [
     "muyangplus"
    ],
-   "repository": "https://github.com/eavekit/eavekit"
+   "repository": "https://github.com/eavekit/eavekit",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "屋檐",
+      "框架",
+      "核心"
+     ]
+    },
+    "en": {
+     "title": "EaveKit",
+     "about": "A thin framework that lets different site admin panels share the same plugins",
+     "keywords": [
+      "framework",
+      "core"
+     ]
+    }
+   }
   },
   {
    "about": "屋檐：让不同的网站后台共用同一批功能插件的薄框架",
@@ -375,7 +565,24 @@
    "authors": [
     "muyangplus"
    ],
-   "repository": "https://github.com/eavekit/eavekit"
+   "repository": "https://github.com/eavekit/eavekit",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "屋檐",
+      "框架",
+      "核心"
+     ]
+    },
+    "en": {
+     "title": "EaveKit",
+     "about": "A thin framework that lets different site admin panels share the same plugins",
+     "keywords": [
+      "framework",
+      "core"
+     ]
+    }
+   }
   },
   {
    "about": "无密码登录后台，支持通行密钥、动态验证码和多个用户",
@@ -422,7 +629,35 @@
    "authors": [
     "muyangplus"
    ],
-   "repository": "https://github.com/eavekit/eavekit-plugin-login"
+   "repository": "https://github.com/eavekit/eavekit-plugin-login",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "登陆",
+      "账号",
+      "用户",
+      "通行密钥",
+      "指纹",
+      "验证码",
+      "两步验证"
+     ]
+    },
+    "en": {
+     "title": "Sign-in",
+     "about": "Passwordless sign-in for the admin panel, with passkeys, one-time codes, and multiple users",
+     "keywords": [
+      "login",
+      "log in",
+      "auth",
+      "authentication",
+      "account",
+      "2fa",
+      "totp",
+      "webauthn",
+      "security"
+     ]
+    }
+   }
   },
   {
    "about": "为其他插件提供邮件发送，失败时自动重试",
@@ -461,7 +696,26 @@
    "authors": [
     "muyangplus"
    ],
-   "repository": "https://github.com/eavekit/eavekit-plugin-mail"
+   "repository": "https://github.com/eavekit/eavekit-plugin-mail",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "邮箱",
+      "电子邮件",
+      "发信",
+      "通知"
+     ]
+    },
+    "en": {
+     "title": "Mail",
+     "about": "Sends email for other plugins and retries automatically on failure",
+     "keywords": [
+      "e-mail",
+      "smtp",
+      "notifications"
+     ]
+    }
+   }
   },
   {
    "about": "安装、更新、停用和卸载插件，失败时自动回退",
@@ -496,7 +750,30 @@
    "authors": [
     "muyangplus"
    ],
-   "repository": "https://github.com/eavekit/eavekit-plugin-manager"
+   "repository": "https://github.com/eavekit/eavekit-plugin-manager",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "插件市场",
+      "应用商店",
+      "扩展",
+      "升级",
+      "来源"
+     ]
+    },
+    "en": {
+     "title": "Plugin Manager",
+     "about": "Install, update, disable, and uninstall plugins, with automatic rollback if something fails",
+     "keywords": [
+      "marketplace",
+      "store",
+      "extensions",
+      "add-ons",
+      "upgrade",
+      "admin"
+     ]
+    }
+   }
   },
   {
    "about": "安装、更新、停用和卸载插件，失败时自动回退",
@@ -531,7 +808,30 @@
    "authors": [
     "muyangplus"
    ],
-   "repository": "https://github.com/eavekit/eavekit-plugin-manager"
+   "repository": "https://github.com/eavekit/eavekit-plugin-manager",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "插件市场",
+      "应用商店",
+      "扩展",
+      "升级",
+      "来源"
+     ]
+    },
+    "en": {
+     "title": "Plugin Manager",
+     "about": "Install, update, disable, and uninstall plugins, with automatic rollback if something fails",
+     "keywords": [
+      "marketplace",
+      "store",
+      "extensions",
+      "add-ons",
+      "upgrade",
+      "admin"
+     ]
+    }
+   }
   },
   {
    "about": "记录简短便签",
@@ -565,7 +865,26 @@
    "authors": [
     "muyangplus"
    ],
-   "repository": "https://github.com/eavekit/eavekit-plugin-notes"
+   "repository": "https://github.com/eavekit/eavekit-plugin-notes",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "笔记",
+      "备忘",
+      "记事"
+     ]
+    },
+    "en": {
+     "title": "Notes",
+     "about": "Jot down short notes",
+     "keywords": [
+      "memo",
+      "sticky notes",
+      "content",
+      "tools"
+     ]
+    }
+   }
   },
   {
    "about": "照片识别：认出文字、人脸和场景，按人、事件和地点归类",
@@ -602,7 +921,32 @@
    "authors": [
     "muyangplus"
    ],
-   "repository": "https://github.com/eavekit/eavekit-plugin-photos"
+   "repository": "https://github.com/eavekit/eavekit-plugin-photos",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "相册",
+      "图片",
+      "人脸识别",
+      "文字识别",
+      "地点"
+     ]
+    },
+    "en": {
+     "title": "Photo Recognition",
+     "about": "Recognizes text, faces, and scenes, and groups photos by person, event, and place",
+     "keywords": [
+      "images",
+      "pictures",
+      "gallery",
+      "album",
+      "ocr",
+      "face recognition",
+      "files",
+      "tools"
+     ]
+    }
+   }
   },
   {
    "about": "将发布的内容提交到 GitHub，失败时自动重试",
@@ -644,7 +988,27 @@
    "authors": [
     "muyangplus"
    ],
-   "repository": "https://github.com/eavekit/eavekit-plugin-publish"
+   "repository": "https://github.com/eavekit/eavekit-plugin-publish",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "提交",
+      "推送",
+      "同步"
+     ]
+    },
+    "en": {
+     "title": "Publish",
+     "about": "Commits published content to GitHub and retries automatically on failure",
+     "keywords": [
+      "git",
+      "push",
+      "sync",
+      "content",
+      "website"
+     ]
+    }
+   }
   },
   {
    "about": "提供加密、限流、封禁和防篡改的操作日志",
@@ -683,7 +1047,33 @@
    "authors": [
     "muyangplus"
    ],
-   "repository": "https://github.com/eavekit/eavekit-plugin-safety"
+   "repository": "https://github.com/eavekit/eavekit-plugin-safety",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "防护",
+      "限频",
+      "封禁",
+      "拉黑",
+      "加密",
+      "审计",
+      "操作记录",
+      "防火墙"
+     ]
+    },
+    "en": {
+     "title": "Site Protection",
+     "about": "Encryption, rate limiting, blocking, and a tamper-evident activity log",
+     "keywords": [
+      "security",
+      "safety",
+      "ban",
+      "firewall",
+      "audit log",
+      "admin"
+     ]
+    }
+   }
   },
   {
    "about": "全站搜索，支持关键词、拼音和语义搜索，结果遵循访问权限",
@@ -717,7 +1107,30 @@
    "authors": [
     "muyangplus"
    ],
-   "repository": "https://github.com/eavekit/eavekit-plugin-search"
+   "repository": "https://github.com/eavekit/eavekit-plugin-search",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "搜索",
+      "查找",
+      "全文",
+      "拼音",
+      "语义"
+     ]
+    },
+    "en": {
+     "title": "Search",
+     "about": "Site-wide search by keyword, pinyin, or meaning that respects access permissions",
+     "keywords": [
+      "find",
+      "full-text",
+      "semantic",
+      "vector",
+      "content",
+      "tools"
+     ]
+    }
+   }
   },
   {
    "about": "同步爱发电赞助，确认后加入网站赞助名单",
@@ -760,7 +1173,28 @@
    "authors": [
     "muyangplus"
    ],
-   "repository": "https://github.com/eavekit/eavekit-plugin-sponsor"
+   "repository": "https://github.com/eavekit/eavekit-plugin-sponsor",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "打赏",
+      "捐赠",
+      "赞赏",
+      "爱发电"
+     ]
+    },
+    "en": {
+     "title": "Sponsors",
+     "about": "Syncs sponsorships from Afdian and adds them to your site's sponsor list once you approve them",
+     "keywords": [
+      "donate",
+      "donations",
+      "support",
+      "tips",
+      "website"
+     ]
+    }
+   }
   },
   {
    "about": "在设备之间传输文件和文字，只需浏览器",
@@ -794,7 +1228,28 @@
    "authors": [
     "muyangplus"
    ],
-   "repository": "https://github.com/eavekit/eavekit-plugin-transfer"
+   "repository": "https://github.com/eavekit/eavekit-plugin-transfer",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "传文件",
+      "互传",
+      "隔空投送",
+      "剪贴板",
+      "分享"
+     ]
+    },
+    "en": {
+     "title": "Quick Transfer",
+     "about": "Send files and text between devices using only a browser",
+     "keywords": [
+      "share",
+      "airdrop",
+      "clipboard",
+      "tools"
+     ]
+    }
+   }
   },
   {
    "about": "统计访客数、页面浏览量和访问来源，无需在网页中加入脚本",
@@ -828,7 +1283,31 @@
    "authors": [
     "muyangplus"
    ],
-   "repository": "https://github.com/eavekit/eavekit-plugin-visits"
+   "repository": "https://github.com/eavekit/eavekit-plugin-visits",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "流量",
+      "浏览量",
+      "访客",
+      "数据分析",
+      "统计"
+     ]
+    },
+    "en": {
+     "title": "Web Analytics",
+     "about": "Counts visitors, page views, and referrers without adding a script to your pages",
+     "keywords": [
+      "visits",
+      "statistics",
+      "stats",
+      "traffic",
+      "pv",
+      "uv",
+      "website"
+     ]
+    }
+   }
   },
   {
    "about": "编辑文章和网站资料，自动保存草稿，确认后发布",
@@ -871,7 +1350,31 @@
    "authors": [
     "muyangplus"
    ],
-   "repository": "https://github.com/eavekit/eavekit-plugin-writing"
+   "repository": "https://github.com/eavekit/eavekit-plugin-writing",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "文章",
+      "博客",
+      "编辑器",
+      "草稿",
+      "写文章"
+     ]
+    },
+    "en": {
+     "title": "Writing",
+     "about": "Edit posts and site details, with drafts saved automatically until you publish",
+     "keywords": [
+      "blog",
+      "editor",
+      "articles",
+      "markdown",
+      "content",
+      "cms",
+      "website"
+     ]
+    }
+   }
   }
  ]
 }
