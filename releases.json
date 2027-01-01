@@ -1,0 +1,218 @@
+{
+ "format": 1,
+ "plugins": {
+  "eavekit": {
+   "repo": "eavekit/eavekit",
+   "versions": {
+    "0.1.30": {
+     "wheel": "525f318c58b93532d528e523336ddbbd1df2be58ce24232f9fa51b08eab13dfa",
+     "web": "032e635de9729133402996e007ad5469ffd0ef7717a7a54ee234b200648b7272",
+     "at": "2027-01-01T08:04:04Z"
+    }
+   }
+  },
+  "safety": {
+   "repo": "eavekit/eavekit-plugin-safety",
+   "versions": {
+    "0.1.11": {
+     "wheel": "71052c7b6701fb6bda59e6c4b2054e3e39fae8cbc7538b9b663f287569ef947d",
+     "web": "587c8e2f039596922423adb2566c0d492a67a57055799cef93c47f560aa36d9a",
+     "at": "2027-01-01T10:12:13Z"
+    }
+   }
+  },
+  "login": {
+   "repo": "eavekit/eavekit-plugin-login",
+   "versions": {
+    "0.3.0": {
+     "wheel": "c40ae0874bb8c68fd980b079ef9dd6675986888037351030bb32c48fc4df235d",
+     "web": "783e37540845d949f0c3cc7c13d178603d2786710f4801625d25a4d0ccac376c",
+     "at": "2027-01-01T09:19:48Z"
+    }
+   }
+  },
+  "backup": {
+   "repo": "eavekit/eavekit-plugin-backup",
+   "versions": {
+    "0.2.11": {
+     "wheel": "ec7350a2fee40d1e0df7d119194e471e0b2ea86d0f9fcee59077e4ab1b4964e2",
+     "web": "f28452860ac0fc0ccc62073fe678e6f9bdbf5afca13197a8d6a5277fa25822ec",
+     "at": "2027-01-01T08:15:32Z"
+    }
+   }
+  },
+  "manager": {
+   "repo": "eavekit/eavekit-plugin-manager",
+   "versions": {
+    "0.9.2": {
+     "wheel": "7d4f42b7d1af1a748b4a2cba87a39a91f7c3a9ece51fc0eb431acce83d5c6c9c",
+     "web": "8b02ee2a2b7bacdc240c7216dd14d25d8349bf94aebaa496173671e6e1949afb",
+     "at": "2027-01-01T09:03:52Z"
+    }
+   }
+  },
+  "mail": {
+   "repo": "eavekit/eavekit-plugin-mail",
+   "versions": {
+    "0.2.8": {
+     "wheel": "ca836fe456083b252945ae11f2d41ac55ee91d4d6400bb17dd13cdb6a6fdf329",
+     "web": "3b8fb66083bc8c91670784ce41243824bf0e0ab5a8ea518bc38fb3ec01be84cc",
+     "at": "2026-12-26T08:17:22Z"
+    }
+   }
+  },
+  "alerts": {
+   "repo": "eavekit/eavekit-plugin-alerts",
+   "versions": {
+    "0.2.7": {
+     "wheel": "005b829f61a3a7dea9b829e92f9557f7846c3e26004fbf621c6d633211d9461e",
+     "web": "5ba07d1a61797122a3fa8d0842560f43f685431145c81ee7ebaf8dd9f300233e",
+     "at": "2026-12-26T08:30:42Z"
+    }
+   }
+  },
+  "comments": {
+   "repo": "eavekit/eavekit-plugin-comments",
+   "versions": {
+    "0.3.6": {
+     "wheel": "58c42af25f37d90333637fd1f36b5501e2d510bd0b57b977c9cb7fa4f6f9061f",
+     "web": "143a3d07c1ad61b54cfbbd297cf2b743f31cc422d02ce4452ed315b75ea45572",
+     "at": "2026-12-26T08:19:48Z"
+    }
+   }
+  },
+  "publish": {
+   "repo": "eavekit/eavekit-plugin-publish",
+   "versions": {
+    "0.2.9": {
+     "wheel": "224ad4c12e95a94a4fe6cb3a3e4ff015273247cb98f1c724c7635e3c98e519bd",
+     "web": "2d11e4764b9c84d156cb1e3be92ec07d683f3c9ca3e91284163433c86c23f624",
+     "at": "2026-12-26T08:18:11Z"
+    }
+   }
+  },
+  "writing": {
+   "repo": "eavekit/eavekit-plugin-writing",
+   "versions": {
+    "0.2.19": {
+     "wheel": "fa6d29eabbeb34908ea7d608c1c6b927ba89cebc6e13f390ad877ff0a434d87f",
+     "web": "1b38459245c21d6ebd21eb8b4bd087126b51f50e41a744abc7d6df62273ce0d1",
+     "at": "2026-12-26T08:22:14Z"
+    }
+   }
+  },
+  "deploy": {
+   "repo": "eavekit/eavekit-plugin-deploy",
+   "versions": {
+    "0.1.7": {
+     "wheel": "f9067d5d8369af15d8848b8b1e23d1e83039910337a459dbb30b08e3bacb6b1d",
+     "web": "d4502c61463680de8c7156900e389fbcfa8cf30cf01b75eabf28a456c28ecb28",
+     "at": "2026-12-26T08:33:38Z"
+    }
+   }
+  },
+  "visits": {
+   "repo": "eavekit/eavekit-plugin-visits",
+   "versions": {
+    "0.1.12": {
+     "wheel": "475d8cd4dce8f1aca0ba1c9d1fb70db1170af92cbc9531a36dd7c19feb7bd70d",
+     "web": "c198dcde1bd16d5a78268904ddbca6fe80041314eb9cd98331c80fc6277c2c52",
+     "at": "2026-12-31T13:52:08Z"
+    }
+   }
+  },
+  "search": {
+   "repo": "eavekit/eavekit-plugin-search",
+   "versions": {
+    "0.3.2": {
+     "wheel": "32aa698d6b04db59fee20f56f0b824d2f067cbf2a0680afcd5f8eee9784294ad",
+     "web": "b9b57b1af84139fcb5689620bd1a18f0a3b973b67d26fd24e5539940c675d2a3",
+     "at": "2026-12-26T08:39:18Z"
+    }
+   }
+  },
+  "drive": {
+   "repo": "eavekit/eavekit-plugin-drive",
+   "versions": {
+    "0.2.2": {
+     "wheel": "ed55763230910ed626dff74f55629eefad9a8cdcde0ae85f2486222b57d6ad2d",
+     "web": "82da200addde9b7080c7068481b1278bab0c7808b384f213b12d2cc3507f10bb",
+     "at": "2027-01-01T07:39:20Z",
+     "about": "网盘：文件夹、上传秒传、历史版本、回收站、预览和检索",
+     "requires": [
+      "eavekit<0.2,>=0.1.25",
+      "python-multipart>=0.0.9",
+      "pymupdf>=1.24",
+      "pillow>=10",
+      "pypinyin>=0.51; extra == \"pinyin\"",
+      "pytest>=8; extra == \"dev\"",
+      "httpx>=0.27; extra == \"dev\"",
+      "psycopg[binary]>=3.2; extra == \"dev\"",
+      "pymysql[rsa]>=1.1; extra == \"dev\"",
+      "pypinyin>=0.51; extra == \"dev\""
+     ]
+    }
+   }
+  },
+  "photos": {
+   "repo": "eavekit/eavekit-plugin-photos",
+   "versions": {
+    "0.3.2": {
+     "wheel": "2dc339b1922a4c9dd62da0540eb899423ca11cd7f4c0da647deee9e88626f7cf",
+     "web": "e6d6b957e9d473eac0ee3c0a4adf1fc3d5586227c840b8a54b6ac4436aa2156a",
+     "at": "2027-01-01T07:41:09Z"
+    }
+   }
+  },
+  "sponsor": {
+   "repo": "eavekit/eavekit-plugin-sponsor",
+   "versions": {
+    "0.3.0": {
+     "wheel": "9fb9819aa64e6a249c06df77c5f43b2f74a5ba8f34f7349f92f08acb63f78ffe",
+     "web": "689445b9ea0e537b4214d8ff2a065e274aa73d4ca4ee722ce48a97cb6eb29918",
+     "at": "2026-12-26T13:36:57Z"
+    }
+   }
+  },
+  "downloads": {
+   "repo": "eavekit/eavekit-plugin-downloads",
+   "versions": {
+    "0.4.1": {
+     "wheel": "8ad3d230b2c9d7886027bc39bb5e5d4f3bc7b3e36b81a200309ccb80d8bc5a31",
+     "web": "43a28d7884fac5aea3f257991fe6b81499cd83935b74527fe75079d102059228",
+     "at": "2026-12-26T08:47:53Z"
+    }
+   }
+  },
+  "database": {
+   "repo": "eavekit/eavekit-plugin-database",
+   "versions": {
+    "0.1.1": {
+     "wheel": "1b0d7bb8f5a3a5dec02876782ffd4976a39076a80fecdd7e4bfb5b452cf13c0f",
+     "web": "7df5bbcad04a873ccfdacd0a847cbabe97fde3455108ae935e431aaae8a2c2e7",
+     "at": "2026-12-26T08:48:45Z"
+    }
+   }
+  },
+  "notes": {
+   "repo": "eavekit/eavekit-plugin-notes",
+   "versions": {
+    "0.2.7": {
+     "wheel": "cf16d3eb2df0ba492f0967839e2c82cc8aedf0cecedb7e79e6c7ea39f1f0fc70",
+     "web": "3b0d15df39cd00513a1549075fe3c3909240bf9fa2274059e79e582b95e3294b",
+     "at": "2026-12-26T08:12:06Z"
+    }
+   }
+  },
+  "transfer": {
+   "repo": "eavekit/eavekit-plugin-transfer",
+   "versions": {
+    "0.2.1": {
+     "wheel": "e8a76022388ac02b49ab21054109c57ebc1b3068f6af9090b42ad2a9dd550d5f",
+     "web": "05c339ba16d73196272860eae7d3f5c1d08a2aa8647b33d3676aa404cb7c4b04",
+     "at": "2026-12-26T09:05:25Z"
+    }
+   }
+  }
+ }
+}

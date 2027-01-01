@@ -1,0 +1,658 @@
+{
+ "format": 1,
+ "serial": 1,
+ "until": 1806578249,
+ "plugins": [
+  {
+   "about": "监测站点异常并发送告警，未恢复时每日提醒，恢复后通知",
+   "depends": [],
+   "essential": false,
+   "name": "alerts",
+   "needs": [
+    "people"
+   ],
+   "notes": "后台的按钮、提示、报错和设置名换成软件里通行的说法，例如“一天内别提醒”改成“暂停提醒 1 天”。设置的键、存着的值和接口都没有变，不用重新填。没改过通知标题的，标题从“有问题要看”变成“有新告警”。\n\n最低要求没有变，没有升级步骤，能直接退回 0.2.6。",
+   "project": "eavekit/eavekit-plugin-alerts",
+   "protocol": "0.1",
+   "provides": [],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.23"
+   ],
+   "suggests": [],
+   "title": "告警",
+   "uses": [],
+   "version": "0.2.7",
+   "tags": [
+    "通知",
+    "后台"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M3 17h18M6 17v-7a6 6 0 0 1 12 0v7M12 4V1.500\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M9 19h6a3 3 0 0 1-6 0Z\"></path></svg>",
+   "shots": [
+    "99d066f7614abb6ec78b36cfdbe92fdb62930fedac4d5e5ff387ecfd78b31387.webp",
+    "078ea7a5da714fd6b0f871a37dd48b3321e0e16ecf5e5c53de1f353bd40260a6.webp"
+   ],
+   "file": "alerts-0.2.7.eave",
+   "sha256": "5848db100f9e9f787fdd0074dcde1f8292eb4fdc529305560530ff20b6f29c33"
+  },
+  {
+   "about": "每日加密备份，定期恢复演练，支持异地备份",
+   "depends": [],
+   "essential": false,
+   "name": "backup",
+   "needs": [
+    "storage"
+   ],
+   "notes": "更新内容\n\n- 备份 MySQL、MariaDB 时，先检查备份账号有没有整个库的 `TRIGGER` 权限，没有就报错并停止。以前会照常完成，但备份里缺少触发器，也没有提示。\n- 许可证改为 Apache-2.0，安装包里带许可证全文。\n- 提示、报错和命令说明改为统一写法，报错同时写明处理方法。\n- 页面改用各插件统一的外框：加载时显示“正在加载”，折叠栏样式一致。\n- 首页小块的标题改小，进入整页的按钮统一为“查看全部”。\n- 文件大小按 1024 换算，与系统显示的大小一致。\n- 设置、命令和备份的格式不变，以前的备份仍可使用。PostgreSQL 不受影响。\n\n升级\n\n- 使用 MySQL 或 MariaDB 的，升级前确认备份账号有 `TRIGGER` 权限，没有则执行 ``GRANT TRIGGER ON `库名`.* TO 备份账号``，否则升级后备份会报错。\n- 以前缺少该权限的，以前的备份里可能没有触发器，补上权限后立即备份一次。\n\n回退\n\n- 可直接换回 0.2.10。",
+   "project": "eavekit/eavekit-plugin-backup",
+   "protocol": "0.1",
+   "provides": [],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.25",
+    "sunlatch<2,>=1.0",
+    "psycopg[binary]>=3.2"
+   ],
+   "suggests": [],
+   "title": "备份",
+   "uses": [],
+   "version": "0.2.11",
+   "tags": [
+    "数据",
+    "安全"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M4 4v5h5M4.300 9A8.500 8.500 0 1 1 3.500 13\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M10 10h5v5h-5Z\"></path></svg>",
+   "shots": [
+    "258a036cadc408aa109631371863d783aeba905730a3470b9c79fda1104428de.webp",
+    "d53bbf965dc8a833de2daf25e1733eff49db5eddece0bad3693b88d57ebf165e.webp"
+   ],
+   "file": "backup-0.2.11.eave",
+   "sha256": "7c9ea3e682520804a558a6906fe7572b4f306803da8ce850607554c9d86dee7c"
+  },
+  {
+   "about": "网站评论，支持审核、回复、封禁和访客登录",
+   "depends": [
+    "eavekit/eavekit-plugin-safety >=0.1,<0.2"
+   ],
+   "essential": false,
+   "name": "comments",
+   "needs": [
+    "vault",
+    "safety",
+    "people"
+   ],
+   "notes": "后台的按钮、提示、报错和设置名换成软件里通行的说法，例如“更早的”改成“加载更多”，“以后免审”改成“设为免审核”。设置的键、存着的值和接口都没有变，不用重新填。\n\n最低要求没有变，没有升级步骤，能直接退回 0.3.5。",
+   "project": "eavekit/eavekit-plugin-comments",
+   "protocol": "0.1",
+   "provides": [],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.25"
+   ],
+   "suggests": [
+    "eavekit/eavekit-plugin-mail >=0.2,<0.3",
+    "eavekit/eavekit-plugin-visitor >=0.1.1,<0.2"
+   ],
+   "title": "评论",
+   "uses": [
+    "mail",
+    "visitor"
+   ],
+   "version": "0.3.6",
+   "tags": [
+    "网站",
+    "访客"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M9 16H7l-4 4V3h18v6\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M11 11h11v11l-3-3h-8Z\"></path></svg>",
+   "shots": [
+    "de174d475f53d69d50dd38138bb91b7439dfb783a1077a983de4f240c5da61eb.webp",
+    "4300bf466b4549e2b2603580fa9fb5d3d3459d2cb3112a38a55a5e62328a910a.webp"
+   ],
+   "file": "comments-0.3.6.eave",
+   "sha256": "5e28ed4864da2e6d6b85b0bac791a71eb45266e3d09e2f9dd42a79a76436366e"
+  },
+  {
+   "about": "查看数据库容量、各插件占用和连接数",
+   "depends": [],
+   "essential": false,
+   "name": "database",
+   "needs": [],
+   "notes": "后台的按钮、提示、报错和设置名换成软件里通行的说法，例如“看表”改成“查看表”。设置的键、存着的值和接口都没有变，不用重新填。\n\n最低要求没有变，没有升级步骤，能直接退回 0.1.0。",
+   "project": "eavekit/eavekit-plugin-database",
+   "protocol": "0.1",
+   "provides": [],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.25"
+   ],
+   "suggests": [],
+   "title": "数据库",
+   "uses": [
+    "cache"
+   ],
+   "version": "0.1.1",
+   "tags": [
+    "数据",
+    "后台"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M4 6v12c0 1.700 3.600 3 8 3s8-1.300 8-3V6M12 9C7.600 9 4 7.700 4 6s3.600-3 8-3 8 1.300 8 3-3.600 3-8 3Z\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M8 12h8v5H8Z\"></path></svg>",
+   "shots": [
+    "38da7781af3b46d375b9b9aba38abd319bb3acbab4185282c25a44a151575bb7.webp",
+    "739b6971a3d750d0a3d18037bb945df5c6cf9423aafacc648d2a02df4e29d806.webp"
+   ],
+   "file": "database-0.1.1.eave",
+   "sha256": "d7b95991bdfc995087217c5500a72a9bda4257a085b3d8d884f785b6cc4e7571"
+  },
+  {
+   "about": "在后台发布网站新版本，支持回退",
+   "depends": [],
+   "essential": false,
+   "name": "deploy",
+   "needs": [
+    "step_up"
+   ],
+   "notes": "后台的按钮、提示、报错和设置名换成软件里通行的说法，例如“退回”改成“回退”。设置的键、存着的值和接口都没有变，不用重新填。\n\n最低要求没有变，没有升级步骤，能直接退回 0.1.6。",
+   "project": "eavekit/eavekit-plugin-deploy",
+   "protocol": "0.1",
+   "provides": [],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.23"
+   ],
+   "suggests": [
+    "eavekit/eavekit-plugin-publish >=0.2,<0.3"
+   ],
+   "title": "网站上线",
+   "uses": [
+    "github"
+   ],
+   "version": "0.1.7",
+   "tags": [
+    "网站"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M3 14v6h18v-6\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M12 3l6 7h-4v6h-4v-6H6Z\"></path></svg>",
+   "shots": [
+    "125bbde5fac1e3cee9ec9ba1377604e087afd86586a21d0796c7c50f0b5df4d6.webp",
+    "c57c3030556ea7f45705420ae23cd08bc6919566e312eeb6cdf550d3f9ae4545.webp"
+   ],
+   "file": "deploy-0.1.7.eave",
+   "sha256": "e32c3c01070351072191caf8b3f8b8487a02344959928e8584f97b68b93847a3"
+  },
+  {
+   "about": "在自己的网站上分发软件安装包，支持自动获取新版本、手动上传和回退",
+   "depends": [],
+   "essential": false,
+   "name": "downloads",
+   "needs": [
+    "storage",
+    "step_up"
+   ],
+   "notes": "页面、设置和报错的文字统一成常用说法，例如“看有没有新版”改成“检查更新”，“手动换”改成“手动上传”，“作废”改成“吊销”。\n\n接口和表都没变，没有升级步骤，能直接退回 0.4.0。",
+   "project": "eavekit/eavekit-plugin-downloads",
+   "protocol": "0.1",
+   "provides": [
+    "downloads.publish"
+   ],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.25",
+    "cryptography>=42"
+   ],
+   "suggests": [],
+   "title": "软件下载",
+   "uses": [
+    "vault"
+   ],
+   "version": "0.4.1",
+   "tags": [
+    "网站",
+    "文件"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M3 13v7h18v-7M12 3v5\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M7 8h10l-5 7Z\"></path></svg>",
+   "shots": [
+    "00dba17d370988dda0464d2dd81103b669d0953bb7134e872b97aa0658599c24.webp",
+    "2e98d07046f67a0b40a833e6f5c032c57455e9f694700d80e9865ec7cb551ba5.webp"
+   ],
+   "file": "downloads-0.4.1.eave",
+   "sha256": "49f79050aafa8e1e863f2792c43f02382f2d7c44a6ac18a6e25c2c34bd5303c3"
+  },
+  {
+   "about": "屋檐：让不同的网站后台共用同一批功能插件的薄框架",
+   "depends": [],
+   "essential": true,
+   "name": "eavekit",
+   "needs": [],
+   "notes": "更新内容\n\n- 官方名单中的网盘更新为 0.2.2，照片识别更新为 0.3.2，两个版本都修复了安全问题。启用了其中任一插件的站点，建议升级。\n- 官方名单中的其他更新：安全防护 0.1.9、插件管理 0.9.1、访问统计 0.1.12、赞助名单 0.3.0。其余插件的版本不变。\n- 框架代码不变。\n\n升级\n\n- 没有写 `official = true` 的站点不受影响，需自行更新插件。\n- 写了 `official = true` 的站点，升级框架时一并安装名单中的新版本，按平时的方式升级数据库后启动。自行写明 `version` 和 `sha256` 的插件不变。\n- 启用了网盘的站点和反向代理，仍应将上传接口的请求体限制为 `max_upload_mb` 再加 2 MB，默认 202 MB。\n- 启用了赞助名单的站点，升级前先查看其 [0.3.0 的升级说明](https://github.com/eavekit/eavekit-plugin-sponsor/blob/main/CHANGELOG.md)，网站、网关和“谢礼档位”可能需要更改。暂不升级时，为它写明 0.2.4 的 `version` 和 `sha256`。\n\n回退\n\n- 可换回 0.1.29，同时换回原名单中的插件版本。网盘和照片识别应保留新版本，换回旧版后安全问题会再次出现：为它们写明新版本的 `version` 和 `sha256`。\n- 赞助名单换回 0.2.4 前，先按其更新日志中的回退说明处理。",
+   "project": "eavekit/eavekit",
+   "protocol": "0.1",
+   "provides": [],
+   "python": ">=3.12",
+   "requires": [
+    "fastapi!=0.137.0,!=0.137.1,>=0.115",
+    "sqlalchemy>=2.0"
+   ],
+   "suggests": [],
+   "title": "屋檐框架",
+   "uses": [],
+   "version": "0.1.30",
+   "tags": [],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><g transform=\"scale(.375)\"><path fill=\"currentColor\" d=\"M32 8C36 20 47 27 62 23C58 32 51 36 42 36H22C13 36 6 32 2 23C17 27 28 20 32 8Z\"></path><path fill=\"currentColor\" d=\"M14 41h9v15h-9ZM41 41h9v15h-9Z\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M27.500 41h9v15h-9Z\"></path></g></svg>",
+   "shots": [],
+   "file": "eavekit-0.1.30.eave",
+   "sha256": "8e39684d6bd6fe1c2b2edfba84a037109887ce958d4528626174b08fd901e3a6"
+  },
+  {
+   "about": "无密码登录后台，支持通行密钥、动态验证码和多个用户",
+   "depends": [
+    "eavekit/eavekit-plugin-safety >=0.1,<0.2"
+   ],
+   "essential": true,
+   "name": "login",
+   "needs": [
+    "vault",
+    "safety"
+   ],
+   "notes": "更新内容\n\n- 支持多个用户。管理员添加用户后发送邀请链接，对方接受邀请时登记自己的通行密钥，不开放注册。\n- 邀请和重新登记的链接在使用时核对发送者，发送者已停用、登录方式被重设或没有相应权限时链接失效。用户加入后同时通知站长。\n- 接受邀请时，浏览器不支持通行密钥或正在微信中打开的，提示换用手机自带的浏览器，并可复制链接。\n- 每个人有自己的通行密钥、动态验证码和已登录设备，只能查看和更改自己的。\n- “登录与设备”新增“用户”标签：重命名、停用、启用、删除，让其退出全部设备，重设登录方式。站长的登录方式只能在服务器上重设。\n- 新增权限 `login:read`、`login:manage`、`login:reset`。安装权限插件后由它判断权限，未安装时成员没有任何权限。\n- 新增服务器命令 `login link`、`login reset`、`login owner`、`login users`、`login restored`、`login check-rollback`。\n- 新增事件 `login.entered`、`login.joined`、`login.reset`、`login.purged`，原有事件不变。\n- 新增示例站点 `examples/many.py`。\n- 设置名称和提示改为统一写法，“登录有效期”和“闲置退出时间”显示单位。设置的键和已保存的值不变。\n- “退出所有其他设备”点击后先确认。\n- 页面改用各插件统一的外框：加载时显示“正在加载”，折叠栏样式一致。\n- 补充 Apache-2.0 许可证，安装包中附带。\n\n升级\n\n- 升级时自动新增六张表，原有账号成为编号 1 的站长，已登录的设备和已登记的通行密钥不受影响。\n- 只有一个用户的站点无需更改，页面和原来相同。\n- 需要多个用户时，按 README“接入多个用户”更改站点，并检查站点中只要求登录的接口。\n- 最低要求不变。使用单点登录的，先升级到单点登录 0.2.8。\n\n回退\n\n- 可直接换回 0.2.7。回退前运行 `login check-rollback`，查看谁可以登录。\n- 回退后只有编号 1 可以登录，其他用户的数据保留，再次升级后恢复。\n- 编号 1 已被停用、删除或不再是站长的，回退后需要在服务器上重新生成登录链接，获得链接的人即为站长。",
+   "project": "eavekit/eavekit-plugin-login",
+   "protocol": "0.1",
+   "provides": [
+    "login"
+   ],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.25",
+    "sunlatch<2,>=1.1",
+    "cryptography>=43",
+    "segno>=1.6",
+    "webauthn<4,>=3.1"
+   ],
+   "suggests": [],
+   "title": "登录",
+   "uses": [
+    "access"
+   ],
+   "version": "0.3.0",
+   "tags": [
+    "登录",
+    "安全"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M5 21V3h14v18M2 21h20\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M12 8a2.5 2.5 0 0 1 1.300 4.640L14.200 17H9.800l.9-4.360A2.500 2.500 0 0 1 12 8Z\"></path></svg>",
+   "shots": [
+    "284e1e6fb4a33e6d2cbbc89333e7d808d3df7ad13377af9b96b485026f13cc40.webp",
+    "4ec78c85e47c1dcd1bf2977d3c12c4b784084ec1117e98a39f54c9490a8224fd.webp"
+   ],
+   "file": "login-0.3.0.eave",
+   "sha256": "24d228b56007afc2e9249d75400b6959521352a6dd7c14c69bff40557dc88c22"
+  },
+  {
+   "about": "为其他插件提供邮件发送，失败时自动重试",
+   "depends": [
+    "eavekit/eavekit-plugin-safety >=0.1,<0.2"
+   ],
+   "essential": false,
+   "name": "mail",
+   "needs": [
+    "vault"
+   ],
+   "notes": "后台的按钮、提示、报错和设置名换成软件里通行的说法，例如“试一封”改成“测试邮件”。设置的键、存着的值和接口都没有变，不用重新填。\n\n最低要求没有变，没有升级步骤，能直接退回 0.2.7。",
+   "project": "eavekit/eavekit-plugin-mail",
+   "protocol": "0.1",
+   "provides": [
+    "mail"
+   ],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.25"
+   ],
+   "suggests": [],
+   "title": "邮件",
+   "uses": [],
+   "version": "0.2.8",
+   "tags": [
+    "通知"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M3 5h18v14H3Z\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M6 7h12l-6 6Z\"></path></svg>",
+   "shots": [
+    "b4df0741d6f07a364fca8594859c43e6ea97bd9fee557653d8130b754b290bcc.webp",
+    "cf6e40c2dca846f9cb8b6ec5ffb2c61f13964d38629ea333c9afc19428a336de.webp"
+   ],
+   "file": "mail-0.2.8.eave",
+   "sha256": "118b1ac8606dc1070bbd5819b829d4c24b3d97e28235aa4a7433299f7e52b121"
+  },
+  {
+   "about": "安装、更新、停用和卸载插件，失败时自动回退",
+   "depends": [],
+   "essential": true,
+   "name": "manager",
+   "needs": [
+    "step_up"
+   ],
+   "notes": "更新内容\n\n- 页面改用各插件统一的外框：加标题“插件”，加载时显示“正在加载”，加载失败时可以重试，没有插件时显示“暂无插件”。\n- 手机上插件的按钮放不下时换行，页面不再左右滑动。每页统一显示 10 个。\n- 移除受信任的作者改为“取消信任”，“发布者公钥”改为“作者公钥”，安装时“隐藏”改为“关闭（在后台继续）”。\n- 报错、日志和命令行说明改为统一写法。\n- 页面自动加载自己的样式。安装和卸载的步骤、接口和已保存的内容不变。\n- 被其他插件依赖的插件可以停用。停用前列出依赖它的全部插件，包括间接依赖的，确认后一起停用，数据保留；重新启用时逐个启用。后台必需的插件所依赖的，仍不能停用。\n- 停用由后台核对：没有确认，或确认后依赖情况有变化时不执行，需要重新确认。操作日志为每个被停用的插件各记一条。\n- `POST /manager/{name}/off` 可以提交 `also`，即确认一起停用的插件；`GET /manager` 中每个插件增加 `along`（会一起停用的插件）和 `keeps`（其中后台必需的插件）。自行编写页面的站点不更改时，行为与以前相同：有插件依赖时返回 409。\n- 安装插件时自动启用已停用的依赖插件，按依赖顺序启用，不再因顺序不对而失败。\n\n升级\n\n- 升级后需要重新构建站点的前端，才能看到新页面和停用前的确认弹窗。无其他升级步骤。\n- 最低要求不变。\n\n回退\n\n- 可直接换回 0.9.1。",
+   "project": "eavekit/eavekit-plugin-manager",
+   "protocol": "0.1",
+   "provides": [],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.23",
+    "cryptography>=42",
+    "packaging>=24",
+    "uvicorn>=0.30"
+   ],
+   "suggests": [],
+   "title": "插件管理",
+   "uses": [],
+   "version": "0.9.2",
+   "tags": [
+    "后台"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M3 3h7v7H3ZM3 14h7v7H3ZM14 14h7v7h-7Z\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M16 2h3v3h3v3h-3v3h-3V8h-3V5h3Z\"></path></svg>",
+   "shots": [],
+   "file": "manager-0.9.2.eave",
+   "sha256": "6ed9ae8652f294c56b4f1967f7a5a0e9317e4a1c34a1da3f94aed49e31bac448"
+  },
+  {
+   "about": "记录简短便签",
+   "depends": [],
+   "essential": false,
+   "name": "notes",
+   "needs": [],
+   "notes": "后台的按钮、提示、报错和设置名换成软件里通行的说法，例如“记下”改成“添加”。设置的键、存着的值和接口都没有变，不用重新填。\n\n最低要求没有变，没有升级步骤，能直接退回 0.2.6。",
+   "project": "eavekit/eavekit-plugin-notes",
+   "protocol": "0.1",
+   "provides": [],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.13"
+   ],
+   "suggests": [],
+   "title": "便签",
+   "uses": [],
+   "version": "0.2.7",
+   "tags": [
+    "内容",
+    "工具"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M13 21H3V3h18v10M7 8h10M7 12h6\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M15 15h7l-7 7Z\"></path></svg>",
+   "shots": [
+    "158bef85b8ab71215efdba6895077dbb56a7a4164d2844fad7c540e0c13403d7.webp",
+    "d5fb2f7a84ea40140e784bc3c7f856765b163f5ed65879f104fa9f7c5d8e31c6.webp"
+   ],
+   "file": "notes-0.2.7.eave",
+   "sha256": "e857cd20ce29cd34612d9b24de4220d20e044541d64ddda30e52da0bac853500"
+  },
+  {
+   "about": "照片识别：认出文字、人脸和场景，按人、事件和地点归类",
+   "depends": [
+    "eavekit/eavekit-plugin-drive >=0.1.2"
+   ],
+   "essential": false,
+   "name": "photos",
+   "needs": [],
+   "notes": "更新内容\n\n- 修复权限问题：部分照片设置了查看权限时，无权查看的用户可能从事件中得知相关的地点名称和时间先后。建议所有设置了受限文件夹或自行限制照片可见范围的站点升级。\n- 手动给事件指定的地点，只对可以打开该地点的用户显示。对其他用户，按其可以查看的照片显示地点。\n- 事件列表、地点详情和人物详情中的事件，按可以查看的照片的拍摄时间排序。\n- 提供给站点 `event_more` 的事件是一份副本，时间、地点、标题、封面和数量只按该用户可以查看的照片计算，修改后不会保存。\n- 重命名人物或给人脸填写姓名时，同名人物只出现在无权查看的照片中的，视为不存在，会产生同名的人物，可以由有权查看的用户合并。\n- 修复删除人物、选择不参与人脸识别后，照片的人脸数 `face_count` 没有减少的问题。\n\n升级\n\n- 启动时或在命令行升级时自动运行一个升级步骤，按现有的人脸重新统计照片的人脸数，无需手动处理。\n- 框架和网盘的最低版本不变，框架仍为 0.1.25。\n- 接口的地址和返回格式不变。自行编写了 `event_more` 并在其中修改事件的站点，需要按编号重新读取后再修改。\n\n回退\n\n- 可直接换回 0.3.1，无需改动数据库，已更正的人脸数保留。回退后上述权限问题会再次出现，不建议回退。",
+   "project": "eavekit/eavekit-plugin-photos",
+   "protocol": "0.1",
+   "provides": [],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.25"
+   ],
+   "suggests": [],
+   "title": "照片识别",
+   "uses": [
+    "vault",
+    "people",
+    "step_up"
+   ],
+   "version": "0.3.2",
+   "tags": [
+    "文件",
+    "工具"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M6 17l4.500-9 3 5.500 1.500-2.500L18 17Z\"></path></svg>",
+   "shots": [],
+   "file": "photos-0.3.2.eave",
+   "sha256": "816e0a50a8ca79d759b87e7ec703d2825a25f36321ddf7be10c832014c968373"
+  },
+  {
+   "about": "将发布的内容提交到 GitHub，失败时自动重试",
+   "depends": [
+    "eavekit/eavekit-plugin-safety >=0.1,<0.2"
+   ],
+   "essential": false,
+   "name": "publish",
+   "needs": [
+    "vault"
+   ],
+   "notes": "后台的按钮、提示、报错和设置名换成软件里通行的说法，例如“看差别”改成“查看差异”。设置的键、存着的值和接口都没有变，不用重新填。\n\n最低要求没有变，没有升级步骤，能直接退回 0.2.8。",
+   "project": "eavekit/eavekit-plugin-publish",
+   "protocol": "0.1",
+   "provides": [
+    "content",
+    "github"
+   ],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.25",
+    "cryptography>=42"
+   ],
+   "suggests": [],
+   "title": "发布",
+   "uses": [],
+   "version": "0.2.9",
+   "tags": [
+    "内容",
+    "网站"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M8 19H3V4h18v15h-5M3 8h18\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M12 10l5 6h-3.500v6h-3v-6H7Z\"></path></svg>",
+   "shots": [
+    "f092814bbab61df690a3ddb9723d9fc33a370ece8a0db49ac5754b410263b11c.webp",
+    "40e57f67bc2e92b94f51dabd93f6169e58fec570dd91e53e8d18572c89e3b583.webp"
+   ],
+   "file": "publish-0.2.9.eave",
+   "sha256": "d96601790d6bc1cedde08d07d263a55cd60ddef821fe733e42938bfcba7d2481"
+  },
+  {
+   "about": "提供加密、限流、封禁和防篡改的操作日志",
+   "depends": [],
+   "essential": true,
+   "name": "safety",
+   "needs": [],
+   "notes": "更新内容\n\n- `safety` 能力的白名单支持 IP 段，可查询来源由哪几条白名单生效。\n- `safety.ban` 可指定本次执行还是仅记录，不指定时仍按“可疑来源处理方式”。\n- 新增 `safety.past`，返回来源保留的全部封禁。\n- 执行封禁时，以前仅记录的不再计入封禁次数，封禁时长从头累计；同一来源未到期的仅记录不再单独列出。\n- 执行封禁时，其他插件仅记录的封禁不影响可疑行为的累计次数。\n- 移出白名单时，同时解除此来源未到期的封禁。加入白名单与自动封禁同时进行时，结果保持一致。\n\n升级\n\n- 无升级步骤。新增 `safety_trust_range` 表，启动时自动建立。\n- 需要框架 0.1.25。\n\n回退\n\n- 可直接换回 0.1.10。其他插件需要 0.1.11 时，先将其换回旧版本。\n- 回退后白名单中的 IP 段不再生效，其他白名单和封禁不变。新增的表保留，再次升级后，仍在白名单中的 IP 段恢复生效，回退期间移除的不再生效。",
+   "project": "eavekit/eavekit-plugin-safety",
+   "protocol": "0.1",
+   "provides": [
+    "vault",
+    "safety"
+   ],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.25",
+    "sunlatch<2,>=1.0",
+    "cryptography>=42"
+   ],
+   "suggests": [],
+   "title": "安全防护",
+   "uses": [],
+   "version": "0.1.11",
+   "tags": [
+    "安全",
+    "后台"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M12 2.500L20 5v7c0 4.500-3 7.500-8 9.500-5-2-8-5-8-9.500V5Z\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M8 8h8v4c0 2.500-1.500 4-4 5.200-2.500-1.200-4-2.700-4-5.200Z\"></path></svg>",
+   "shots": [
+    "2f5f3975944f8289b1edccd6e61361e1d22637a0437fed9427adf4a5e69e0038.webp",
+    "c9e1809bd8e15580d4a9ac99726044bd5d2a7f0675ef96e0040cab835bbd5d40.webp"
+   ],
+   "file": "safety-0.1.11.eave",
+   "sha256": "c7754ae58102e49ceb8ebe4b116ae74b71b6a573526229b73063bb22fc9629f7"
+  },
+  {
+   "about": "全站搜索，支持关键词、拼音和语义搜索，结果遵循访问权限",
+   "depends": [],
+   "essential": false,
+   "name": "search",
+   "needs": [],
+   "notes": "后台的按钮、提示、报错和设置名换成软件里通行的说法，例如“按意思搜”改成“语义搜索”。设置的键、存着的值和接口都没有变，不用重新填。\n\n最低要求没有变，没有升级步骤，能直接退回 0.3.1。",
+   "project": "eavekit/eavekit-plugin-search",
+   "protocol": "0.1",
+   "provides": [
+    "search",
+    "search.passages"
+   ],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.25"
+   ],
+   "suggests": [],
+   "title": "检索",
+   "uses": [],
+   "version": "0.3.2",
+   "tags": [
+    "内容",
+    "工具"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M10 3a7 7 0 1 0 0 14a7 7 0 1 0 0-14ZM15 15l6 6\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M8 8h4v4H8Z\"></path></svg>",
+   "shots": [],
+   "file": "search-0.3.2.eave",
+   "sha256": "76e0f8f0a3bfac7c24e42ac8982ee9fa6b022551eefecb17993b8351ac9cf66b"
+  },
+  {
+   "about": "同步爱发电赞助，确认后加入网站赞助名单",
+   "depends": [
+    "eavekit/eavekit-plugin-safety >=0.1,<0.2",
+    "eavekit/eavekit-plugin-publish >=0.2,<0.3"
+   ],
+   "essential": false,
+   "name": "sponsor",
+   "needs": [
+    "vault",
+    "content",
+    "step_up"
+   ],
+   "notes": "新增谢礼页：付款后爱发电当场回一条链接，打开就是这个人自己的页面，有写着名字的感谢卡、手机和电脑壁纸、按档位放的图、你的留言；续费是同一页，满一年有周年卡。自选金额和老赞助者用订单号打开。默认不开，怎么开见“谢礼页怎么开”。\n\n链接快用完时能自动补充，默认关着。往你的爱发电方案里只追加，不覆盖。\n\n新设置“谢礼页方案”“谢礼档位”“自动补充谢礼页链接”“谢礼页留言”。填了“谢礼页方案”就不再发私信，还排着没发的改成“需要手动发送”。没填的，照旧按“感谢卡起始日期”发私信。\n\n**“感谢卡最低金额”没有了**，改由“谢礼档位”决定，两边共用。以前填的金额不再读，默认从每月 5 元起送。用私信送卡、想保持原来 66 元的，升级后把“谢礼档位”里的 `5 感谢卡` 改成 `66 感谢卡`。以前没够数、现在够了的，只列出来等你确认，不会自己发。\n\n用专属域名的，要按新的几行改网关，不然谢礼页打不开；以前发出去的卡不受影响。站点要给能力 `step_up`。名单文件里会多出 `lantern: true`，网站先认得它再升级。多了两张表和几列，升级时自动加。能退回 0.2.4，退回后谢礼页打不开，先到爱发电删掉随机回复里的链接。",
+   "project": "eavekit/eavekit-plugin-sponsor",
+   "protocol": "0.1",
+   "provides": [],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.13",
+    "pyyaml>=6"
+   ],
+   "suggests": [],
+   "title": "赞助名单",
+   "uses": [],
+   "version": "0.3.0",
+   "tags": [
+    "网站",
+    "内容",
+    "通知"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M3 12v9h18v-9M7 12H1M23 12h-6\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M12 2a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z\"></path></svg>",
+   "shots": [
+    "46e8ba517054fe21e56fbe21a226e79836ca2664690c69643806d66ba635432d.webp",
+    "cea3c8556ad495bebd741f6b59285c5e6a6a24e405bcca93ed6df0d9bfeb0b55.webp"
+   ],
+   "file": "sponsor-0.3.0.eave",
+   "sha256": "9761cd137ff37b44bd8dc8c33249b6edbd249e934466bbebffd2f9e7603a6d16"
+  },
+  {
+   "about": "在设备之间传输文件和文字，只需浏览器",
+   "depends": [],
+   "essential": false,
+   "name": "transfer",
+   "needs": [],
+   "notes": "后台的按钮、提示、报错和设置名换成软件里通行的说法，例如“接着传”改成“继续传输”。设置的键、存着的值和接口都没有变，不用重新填。\n\n最低要求没有变，没有升级步骤，能直接退回 0.2.0。",
+   "project": "eavekit/eavekit-plugin-transfer",
+   "protocol": "0.1",
+   "provides": [],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.23"
+   ],
+   "suggests": [],
+   "title": "快传",
+   "uses": [],
+   "version": "0.2.1",
+   "tags": [
+    "文件",
+    "工具"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M7 4H3v16h4M17 4h4v16h-4\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M6 11h6V7l6 5-6 5v-4H6Z\"></path></svg>",
+   "shots": [
+    "b1cc14c2af27386b8d35cea3ea2f98397d9866d7b6258df321fd010c507dd448.webp",
+    "de841746c678384d994662a3184640e64c6eac3a6a7f41447ce124dc8844d8e7.webp"
+   ],
+   "file": "transfer-0.2.1.eave",
+   "sha256": "7b306ed1c4b8af68e5e4e5f1bb121c5201e2096b6832ce957fa9356fd95c557a"
+  },
+  {
+   "about": "统计访客数、页面浏览量和访问来源，无需在网页中加入脚本",
+   "depends": [],
+   "essential": false,
+   "name": "visits",
+   "needs": [],
+   "notes": "- 热门页面支持查看每日浏览量和访客数，可加载更多，不再限于 30 个。\n- 支持查看近 1 年数据，并与上一时段对比。\n- 新增设备类型、浏览器、操作系统和时段分布。\n- 新增 404 地址统计，区分本站、外站和来源不明。\n- 新增设置“自定义统计地址”，按次数单独列出，不计入浏览量。\n- 新增设置“站长标记”，日志每行最后一栏等于此值时不计入统计。\n\n最低要求没有变，没有升级步骤，不加表也不加列。以前的数不动，新的几项从升级那天开始，升级当天只有升级以后的。以前的日子里，点开页面看到的访客数是“未统计”。两个新设置默认是空的，不填就和以前一样数。\n\n能直接退回 0.1.11：它不认识新的几项，照旧显示和累加原来的，到期一样会清掉。退回以后，填过的“站长标记”不再起作用，自己的访问又会算进去；“自定义统计地址”里以 `/` 或 `.html` 结尾的也会算回浏览量。再升上来，以前记的新几项还在，中间那几天是空的。",
+   "project": "eavekit/eavekit-plugin-visits",
+   "protocol": "0.1",
+   "provides": [],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.25"
+   ],
+   "suggests": [],
+   "title": "访问统计",
+   "uses": [],
+   "version": "0.1.12",
+   "tags": [
+    "网站",
+    "统计"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M3 20h18M6 20v-6M18 20V9\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M10.500 4h3v16h-3Z\"></path></svg>",
+   "shots": [
+    "4aec2547940d8b3da0ae4c309e4be0cab1c40d9afaed7f8f6313b171fb8b7312.webp",
+    "32cc96cc0963d4c616ba38869944b762563a8ea5ddb36907e0e7b6d4831e82a2.webp"
+   ],
+   "file": "visits-0.1.12.eave",
+   "sha256": "9905c8c511faa2d8b51da7968f3e6abca7cb378a88f1e7294d6085693d94723a"
+  },
+  {
+   "about": "编辑文章和网站资料，自动保存草稿，确认后发布",
+   "depends": [
+    "eavekit/eavekit-plugin-safety >=0.1,<0.2"
+   ],
+   "essential": false,
+   "name": "writing",
+   "needs": [
+    "vault"
+   ],
+   "notes": "后台的按钮、提示、报错和设置名换成软件里通行的说法，例如“换回这份”改成“恢复此版本”，“再改改”改成“继续编辑”。设置的键、存着的值和接口都没有变，不用重新填。\n\n最低要求没有变，没有升级步骤，能直接退回 0.2.18。",
+   "project": "eavekit/eavekit-plugin-writing",
+   "protocol": "0.1",
+   "provides": [],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.25",
+    "pyyaml>=6"
+   ],
+   "suggests": [
+    "eavekit/eavekit-plugin-publish >=0.2,<0.3"
+   ],
+   "title": "写作",
+   "uses": [
+    "content"
+   ],
+   "version": "0.2.19",
+   "tags": [
+    "内容",
+    "网站"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M3 21h18M8 17l-3.500.5L5 14 16 3l3 3Z\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M13 6l3-3 3 3-3 3Z\"></path></svg>",
+   "shots": [
+    "2d48c79fc1f7b6240dc02e8dd27300f92abe584e6c8b5f47492055fa49c932cc.webp",
+    "172de546cbfaa4b6bbf4712222514f603225f25c3160eebb7844374aa8946205.webp"
+   ],
+   "file": "writing-0.2.19.eave",
+   "sha256": "19c5c1b41eebcec4d4499b64e5d575de06e300f089c77674a85fca51b8822217"
+  }
+ ]
+}
