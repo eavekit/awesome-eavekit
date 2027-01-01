@@ -1,0 +1,7 @@
+# 插件用到、但不在公开软件源上的共用包。安装命令里会带上它的地址，不然 pip 会去找同名的包。
+# id 是 GitHub 给仓库的编号，对不上就停下。file 是安装包的文件名，{version} 换成版本号。
+
+[sunlatch]  # 窗闩
+repo = "eavekit/sunlatch"
+id = 1520309356
+file = "sunlatch-{version}+muyang-py3-none-any.whl"

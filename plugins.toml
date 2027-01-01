@@ -123,3 +123,33 @@ repo = "eavekit/eavekit-plugin-transfer"
 id = 1512232078
 authors = ["muyangplus"]
 tags = ["文件", "工具"]
+
+[access]  # 权限
+repo = "eavekit/eavekit-plugin-access"
+id = 1520611926
+authors = ["muyangplus"]
+tags = ["安全", "运维"]
+
+[sso]  # 单点登录
+repo = "eavekit/eavekit-plugin-sso"
+id = 1520602156
+authors = ["muyangplus"]
+tags = ["安全"]
+
+[visitor]  # 访客登录
+repo = "eavekit/eavekit-plugin-visitor"
+id = 1520597399
+authors = ["muyangplus"]
+tags = ["网站"]
+
+[security]  # 安全中心
+repo = "eavekit/eavekit-plugin-security"
+id = 1520607560
+authors = ["muyangplus"]
+tags = ["安全", "运维"]
+
+[collect]  # 收集
+repo = "eavekit/eavekit-plugin-collect"
+id = 1520582327
+authors = ["muyangplus"]
+tags = ["网站", "工具"]
