@@ -21,7 +21,7 @@
 | <img src="https://raw.githubusercontent.com/eavekit/eavekit/main/docs/icons/safety-tile.svg" width="32" alt=""> | [安全防护](https://github.com/eavekit/eavekit-plugin-safety) | 提供加密、限流、封禁和防篡改的操作日志 | [0.1.11](https://github.com/eavekit/eavekit-plugin-safety/releases/tag/v0.1.11) | `>=0.1.25 <0.2` |
 | <img src="https://raw.githubusercontent.com/eavekit/eavekit/main/docs/icons/login-tile.svg" width="32" alt=""> | [登录](https://github.com/eavekit/eavekit-plugin-login) | 无密码登录后台，支持通行密钥、动态验证码和多个用户 | [0.3.0](https://github.com/eavekit/eavekit-plugin-login/releases/tag/v0.3.0) | `>=0.1.25 <0.2` |
 | <img src="https://raw.githubusercontent.com/eavekit/eavekit/main/docs/icons/backup-tile.svg" width="32" alt=""> | [备份](https://github.com/eavekit/eavekit-plugin-backup) | 每日加密备份，定期恢复演练，支持异地备份 | [0.2.11](https://github.com/eavekit/eavekit-plugin-backup/releases/tag/v0.2.11) | `>=0.1.25 <0.2` |
-| <img src="https://raw.githubusercontent.com/eavekit/eavekit/main/docs/icons/manager-tile.svg" width="32" alt=""> | [插件管理](https://github.com/eavekit/eavekit-plugin-manager) | 安装、更新、停用和卸载插件，失败时自动回退 | [0.9.2](https://github.com/eavekit/eavekit-plugin-manager/releases/tag/v0.9.2) | `>=0.1.23 <0.2` |
+| <img src="https://raw.githubusercontent.com/eavekit/eavekit/main/docs/icons/manager-tile.svg" width="32" alt=""> | [插件管理](https://github.com/eavekit/eavekit-plugin-manager) | 安装、更新、停用和卸载插件，失败时自动回退 | [0.9.3](https://github.com/eavekit/eavekit-plugin-manager/releases/tag/v0.9.3) | `>=0.1.23 <0.2` |
 | <img src="https://raw.githubusercontent.com/eavekit/eavekit/main/docs/icons/mail-tile.svg" width="32" alt=""> | [邮件](https://github.com/eavekit/eavekit-plugin-mail) | 为其他插件提供邮件发送，失败时自动重试 | [0.2.8](https://github.com/eavekit/eavekit-plugin-mail/releases/tag/v0.2.8) | `>=0.1.25 <0.2` |
 | <img src="https://raw.githubusercontent.com/eavekit/eavekit/main/docs/icons/alerts-tile.svg" width="32" alt=""> | [告警](https://github.com/eavekit/eavekit-plugin-alerts) | 监测站点异常并发送告警，未恢复时每日提醒，恢复后通知 | [0.2.7](https://github.com/eavekit/eavekit-plugin-alerts/releases/tag/v0.2.7) | `>=0.1.23 <0.2` |
 | <img src="https://raw.githubusercontent.com/eavekit/eavekit/main/docs/icons/comments-tile.svg" width="32" alt=""> | [评论](https://github.com/eavekit/eavekit-plugin-comments) | 网站评论，支持审核、回复、封禁和访客登录 | [0.3.6](https://github.com/eavekit/eavekit-plugin-comments/releases/tag/v0.3.6) | `>=0.1.25 <0.2` |
@@ -52,7 +52,7 @@
 
 - 地址：`https://eavekit.github.io/awesome-eavekit`
 - 备用地址：本仓库的 `site` 分支，内容相同
-- 当前清单：第 2 份，有效期至 2027-04-01，到期前自动重新签名
+- 当前清单：第 3 份，有效期至 2027-04-01，到期前自动重新签名
 - 停用或更换为自己的来源，见[插件管理的说明](https://github.com/eavekit/eavekit-plugin-manager#来源和链接)
 
 收录规则、签名方式，以及密钥泄露时的处理，见[签名和安全](docs/signing.md)。
