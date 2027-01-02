@@ -28,6 +28,15 @@
       "zh-CN",
       "en"
      ]
+    },
+    "0.1.33": {
+     "wheel": "3ebb20e99a8a038b4bb778b626a15a7387f5a2c68bafecf8fe79ceddeb3e77b0",
+     "web": "09aa0f93bdc6346cced42e06ac34132aa9fd2221c9b72412640fc851c4c5d22e",
+     "at": "2027-01-02T07:38:10Z",
+     "languages": [
+      "zh-CN",
+      "en"
+     ]
     }
    }
   },
