@@ -52,7 +52,7 @@ jobs:
         run: |
           python tools/build.py old out $AGAIN
           [ ! -d out/site ] || echo "site=yes" >> "$GITHUB_OUTPUT"
-          cmp -s out/README.md README.md || echo "readme=yes" >> "$GITHUB_OUTPUT"
+          cmp -s out/README.md README.md && cmp -s out/README.en.md README.en.md || echo "readme=yes" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: built, path: 'out/', include-hidden-files: true, retention-days: 7 }
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -131,8 +131,8 @@ jobs:
           git -C live push -q origin HEAD:refs/heads/site
       - name: 更新插件目录
         run: |
-          cp got/built/README.md README.md
-          git add README.md
+          cp got/built/README.md got/built/README.en.md .
+          git add README.md README.en.md
           git diff --cached --quiet || { git commit -q -m "docs: 更新插件目录"; git push -q origin HEAD:main; }
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: env.SITE == 'yes'

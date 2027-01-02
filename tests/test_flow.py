@@ -277,6 +277,8 @@ def test_waiting_ones_are_only_in_the_directory(it):
     assert it.rows() == ["eavekit 0.1.0", "mail 0.1.0"]
     text = (it.out / "README.md").read_text("utf-8")
     assert "[便签 \\*](" in text and "还不能打包" in text
+    text = (it.out / "README.en.md").read_text("utf-8")
+    assert "[Notes \\*](" in text and "\\* Notes isn't in the official source yet." in text and "还不能打包" not in text
     assert it.build() == [] and not (it.out / "site").exists()
     it.listed["notes"] = {k: v for k, v in it.listed["notes"].items() if k not in ("waiting", "title")}
     assert it.go() == ["notes 0.1.0"] and "notes 0.1.0" in it.rows()
@@ -550,6 +552,30 @@ def test_the_file_authors_put_in_their_repository():
                 {"name": "a b"})), {"i18n": {}}, {"i18n": {"EN": {"title": "x"}}}, {"i18n": {"en": {}}}, {"i18n": {"en": {"odd": "x"}}}, {"i18n": {"en": {"keywords": "x"}}},
                 {"tags": "文件"}, {"tags": ["文件", "文件"]}, {"tags": [""]}):
         assert not look.is_valid(good | bad), bad
+
+
+def test_the_directory_in_english(it):
+    """两份目录列的一样，英文那份的名称、说明和标签都是英文，互相有链接。"""
+    it.hub.add("notes", "0.2.0", back={"zh-CN": HAN, "en": LATIN}, front={"zh-CN": HAN, "en": LATIN})
+    it.go()
+    zh, en = ((it.out / f).read_text("utf-8") for f in ("README.md", "README.en.md"))
+    assert re.findall(r"/releases/tag/v[\d.]+", zh) == re.findall(r"/releases/tag/v[\d.]+", en) and "(README.en.md)" in zh and "(README.md)" in en
+    row = next(x for x in en.splitlines() if "[Notes](" in x)
+    assert "| About<br><sub>Tools</sub> |" in row and "| Simplified Chinese, English |" in row and "[Backend](" in row and not re.search("[一-鿿]", row)
+    assert "a\\|b \\<i\\><br><sub>工具</sub>" in zh and "{{" not in zh + en
+
+
+def test_english_pages_say_the_same():
+    """英文页的例子、字段、标签和中文页一样，链接的文件都在。"""
+    docs = common.ROOT / "docs"
+    for name in ("install.md", "submit.md"):
+        zh, en = ((docs / x / name).read_text("utf-8") for x in ("", "en"))
+        assert re.findall("^#+", zh, re.M) == re.findall("^#+", en, re.M) and re.findall(r"```json.*?```", zh, re.S) == re.findall(r"```json.*?```", en, re.S)
+        fields = [[re.findall(r"`([^`]+)`", x.split("|")[1]) for x in text.splitlines() if x.startswith("| `")] for text in (zh, en)]
+        assert fields[0] == fields[1]
+        for where, text in ((docs, zh), (docs / "en", en)):
+            assert all((where / x).exists() for x in re.findall(r"\]\(((?!https?:|#)[^)#]+)", text))
+    assert all(f"`{k}` ({x['en']})" in en for k, x in common.tags().items())
 
 
 def test_our_own_files_are_well_written():

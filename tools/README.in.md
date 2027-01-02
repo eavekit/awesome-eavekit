@@ -1,5 +1,7 @@
 # 屋檐插件目录
 
+简体中文 | [English](README.en.md)
+
 [屋檐 EaveKit](https://github.com/eavekit/eavekit) 的公开插件，以及后台“插件管理”默认使用的官方更新源。
 
 也可以在[官网插件页](https://www.muyangplus.top/projects/eavekit/plugins/)搜索、按标签筛选和查看截图。
