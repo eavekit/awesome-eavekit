@@ -59,6 +59,15 @@
       "zh-CN",
       "en"
      ]
+    },
+    "0.1.13": {
+     "wheel": "79d962f7cb23c2e556d7b81151a0762a88568e33cfef2f0f7196ad6862e74769",
+     "web": "fe9db2be6321a5f1c83f68e4275b6b620f915dc50f6dc1779a7dcd686e7bfbb7",
+     "at": "2027-01-02T08:48:01Z",
+     "languages": [
+      "zh-CN",
+      "en"
+     ]
     }
    }
   },
@@ -184,6 +193,15 @@
      "wheel": "50ae210c1588ad54bda4c6fb57987406019d20fc253dde4cdbab4f26760043a7",
      "web": "75a95c7895f8f37b2b43e444f2d82fa2194669319fd1ea654c878209c97ae9b5",
      "at": "2027-01-02T05:59:18Z",
+     "languages": [
+      "zh-CN",
+      "en"
+     ]
+    },
+    "0.2.10": {
+     "wheel": "3f8d89e631d311ca688844d7e5e2107bc25382c20da0fae02193aa5a406f203f",
+     "web": "7803af5e1c3c5261a7a85831c3e6f0c749e7e924fc9a2fde1d583c0f18539917",
+     "at": "2027-01-02T08:47:50Z",
      "languages": [
       "zh-CN",
       "en"
@@ -434,6 +452,15 @@
       "zh-CN",
       "en"
      ]
+    },
+    "0.3.3": {
+     "wheel": "22397bcea7c36ff44bf93690597b1650af3e0dca64f451ccb748962a6ef3fa6f",
+     "web": "ddb8da4b82c47f8b2400884efac9125b48026c7b9b0d62f743c8b69eaf338e12",
+     "at": "2027-01-02T08:48:21Z",
+     "languages": [
+      "zh-CN",
+      "en"
+     ]
     }
    }
   },
@@ -544,6 +571,15 @@
       "zh-CN",
       "en"
      ]
+    },
+    "0.1.2": {
+     "wheel": "35f54196173fd77857fb234538364607de1fb1799f14fa4a8152e64abff441f2",
+     "web": "920e8f038536d2c052b689c75be00221c76e725528b7a2c2499242c36493a216",
+     "at": "2027-01-02T08:50:03Z",
+     "languages": [
+      "zh-CN",
+      "en"
+     ]
     }
    }
   },
@@ -604,6 +640,15 @@
       "zh-CN",
       "en"
      ]
+    },
+    "0.1.7": {
+     "wheel": "3051fc21b055d3f4fea10de5ba0c581a5e4fd1dbc5123dd61bad2f4edeb6ab97",
+     "web": "ccbfdde85a10b3f0431f045966c5c24fd4571583953fa869cba23992645ee9a6",
+     "at": "2027-01-02T08:49:11Z",
+     "languages": [
+      "zh-CN",
+      "en"
+     ]
     }
    }
   },
@@ -622,6 +667,15 @@
      "wheel": "dcb7ced9c9b699ebbee1e677dfd1f0b3fc47d766a972301715663ebec1cc927d",
      "web": "c988ab5006284c1d79d153fa181e056834800546bd3735603477c3e7a17e9c43",
      "at": "2027-01-02T06:26:54Z",
+     "languages": [
+      "zh-CN",
+      "en"
+     ]
+    },
+    "0.2.2": {
+     "wheel": "907e187bc5399b0d551b93d14ac2ce700132daedefe360531a845aba8412b6fc",
+     "web": "fe77c7908b760b36b4f8ee7ec80e5e2bbdb904a22ef1fc01b4ecce433d286136",
+     "at": "2027-01-02T08:52:39Z",
      "languages": [
       "zh-CN",
       "en"
