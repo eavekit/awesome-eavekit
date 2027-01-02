@@ -3,7 +3,7 @@
 python tools/build.py 现在网上的那份 out/            有变化或快到期才写新的清单
 python tools/build.py 现在网上的那份 out/ --again    没有变化也写一份，换密钥时用
 
-out/site 是新的来源，没有变化就没有这个文件夹；out/README.md 是插件目录。有一处不对就全部停下。
+out/site 是新的来源，没有变化就没有这个文件夹；out/README.md 和 README.en.md 是插件目录。有一处不对就全部停下。
 """
 
 import hashlib
@@ -28,7 +28,13 @@ from eavekit_manager.bundle import Refused, framework_want, pack, publish
 
 AGAIN = 60 * DAY  # 有效期不到这么久就重签，正好一个月一次
 MOST = 50 * 1024 * 1024
-TONGUES = {"zh-CN": "简体中文", "en": "English"}  # 目录里怎么写
+# 两份插件目录各自的说法。waiting 的原因只有中文，英文那份不写原因
+WORDS: dict[str, dict[str, Any]] = {
+    "zh-CN": {"file": "README.in.md", "and": "、", "back": "后端", "front": "前端", "any": "不限", "wait": "{title}暂未加入官方更新源：{why}。",
+              "tongues": {"zh-CN": "简体中文", "en": "English"}},
+    "en": {"file": "README.en.in.md", "and": ", ", "back": "Backend", "front": "Frontend", "any": "any", "wait": "{title} isn't in the official source yet.",
+           "tongues": {"zh-CN": "Simplified Chinese", "en": "English"}},
+}
 VERSION = re.compile(r"v(\d{1,6}\.\d{1,6}\.\d{1,6})")
 
 
@@ -190,36 +196,45 @@ def build(old: Path, out: Path, listed: Mapping[str, Mapping[str, Any]], ask: Ca
         (site / ".nojekyll").touch()
         (site / "index.html").write_text((ROOT / "tools/index.html").read_text("utf-8"), "utf-8", newline="\n")
     shutil.rmtree(work)
-    (out / "README.md").write_text(readme(common.index(site if site.is_dir() else old), listed, known), "utf-8", newline="\n")
+    now = common.index(site if site.is_dir() else old)
+    for lang, file in (("zh-CN", "README.md"), ("en", "README.en.md")):
+        (out / file).write_text(readme(now, listed, known, lang), "utf-8", newline="\n")
     return [f"{n} {v}" for n, new in fresh.items() for v in new]
 
 
-def readme(got: Mapping[str, Any], listed: Mapping[str, Mapping[str, Any]], known: Mapping[str, Mapping[str, Any]]) -> str:
-    """插件目录，说明文字在 tools/README.in.md。"""
+def readme(got: Mapping[str, Any], listed: Mapping[str, Mapping[str, Any]], known: Mapping[str, Mapping[str, Any]], lang: str = common.SOURCE) -> str:
+    """插件目录，说明文字在 tools/README.in.md 和 README.en.in.md。英文的名称、说明取自 words.toml，标签取自 tags.toml。"""
+    say, marks = WORDS[lang], common.tags()
+
     def row(name: str) -> str:
-        if "waiting" in (x := listed[name]):
+        x = listed[name]
+        mine = x["i18n"].get(lang, {})
+        if "waiting" in x:
             version = max(known[name]["versions"], key=order)
-            r = {**known[name]["versions"][version], "title": f"{x['title']} \\*", "version": version}
+            r = {**known[name]["versions"][version], "title": x["title"], "version": version}
         else:
             r = max((r for r in got["plugins"] if r["name"] == name), key=lambda r: order(r["version"]))
         repo = x["repo"]
-        need = framework_want(r).partition(" ")[2].replace(",", " ") or "不限"
-        text = re.sub(r"([|\\`*_<>\[\]])", r"\\\1", " ".join(r["about"].split()))
+        title = mine.get("title", r["title"]) + (" \\*" if "waiting" in x else "")
+        need = framework_want(r).partition(" ")[2].replace(",", " ") or say["any"]
+        text = re.sub(r"([|\\`*_<>\[\]])", r"\\\1", " ".join(mine.get("about", r["about"]).split()))
+        if x["tags"]:
+            text += f"<br><sub>{' · '.join(marks[k].get(lang, k) for k in x['tags'])}</sub>"
         pic = "manager" if name == "eavekit" else name
         image = f'<img src="https://raw.githubusercontent.com/eavekit/eavekit/main/docs/icons/{pic}-tile.svg" width="32" alt="">' if name != "eavekit" else ""
         need = "" if name == "eavekit" else f" `{need}` |"
-        who = "、".join(f"[{a}](https://github.com/{a})" for a in x["authors"])
+        who = say["and"].join(f"[{a}](https://github.com/{a})" for a in x["authors"])
         home = f"{who} · [{repo}](https://github.com/{repo})"
         files = r.get("packages") or common.packages(repo, r["version"], names(name, r["version"]), known[name]["versions"][r["version"]])
-        home += f" | {'、'.join(TONGUES.get(k, k) for k in r['languages'])}" if "languages" in r else " | "
-        home += f" | [后端]({files['wheel']['url']}) · [前端]({files['web']['url']})"
-        return f"| {image} | [{r['title']}](https://github.com/{repo}) | {text} | {home} | [{r['version']}](https://github.com/{repo}/releases/tag/v{r['version']}) |{need}"
+        home += f" | {say['and'].join(say['tongues'].get(k, k) for k in r.get('languages', ()))}"
+        home += f" | [{say['back']}]({files['wheel']['url']}) · [{say['front']}]({files['web']['url']})"
+        return f"| {image} | [{title}](https://github.com/{repo}) | {text} | {home} | [{r['version']}](https://github.com/{repo}/releases/tag/v{r['version']}) |{need}"
 
     day = time.strftime("%Y-%m-%d", time.gmtime(got["until"] + 8 * 3600))
-    wait = "".join(f"\n\\* {x['title']}暂未加入官方更新源：{x['waiting']}。\n" for x in listed.values() if "waiting" in x)
+    wait = "".join(f"\n\\* {say['wait'].format(title=x['i18n'].get(lang, {}).get('title', x['title']), why=x['waiting'])}\n" for x in listed.values() if "waiting" in x)
     fill = {"WAITING": wait, "PLUGINS": "\n".join(row(n) for n in listed if n != "eavekit"), "MANY": str(len(listed) - 1),
             "FRAMEWORK": row("eavekit").removeprefix("|  "), "SERIAL": str(got["serial"]), "UNTIL": day}
-    return re.sub(r"\{\{([A-Z]+)\}\}", lambda m: fill[m[1]], (ROOT / "tools/README.in.md").read_text("utf-8"))
+    return re.sub(r"\{\{([A-Z]+)\}\}", lambda m: fill[m[1]], (ROOT / "tools" / say["file"]).read_text("utf-8"))
 
 
 def main() -> None:

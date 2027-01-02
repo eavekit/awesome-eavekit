@@ -1,5 +1,7 @@
 # 安装插件
 
+简体中文 | [English](en/install.md)
+
 有两种方式。安装了“插件管理”的站点，直接在后台安装，不需要命令行。没有安装的，用下面的命令装进站点，再写进配置。
 
 ## 在后台安装
@@ -51,6 +53,8 @@ npm 无法在命令中核对校验码，所以先下载并核对，再安装。�
 | `plugins[].file`、`plugins[].sha256` | 后台使用的插件包 `.eave` 和它的 SHA-256，地址为清单所在的目录加文件名 |
 | `plugins[].packages.wheel`、`.web` | 后端包和前端包的文件名 `file`、下载地址 `url` 和 `sha256` |
 | `plugins[].install.pip`、`.npm` | 安装最新版的完整命令。依赖的插件没有收录时没有这一项 |
+| `plugins[].i18n` | 其他语言的名称、说明和搜索关键词，例如 `i18n.en.title` |
+| `plugins[].tags`、`tag_names` | 插件的功能标签，写中文；`tag_names` 是标签在其他语言里的名称 |
 | `plugins[].languages` | 这个版本的界面支持的语言，例如 `["zh-CN", "en"]`，第一项总是 `zh-CN`。可用于按语言筛选，以最新版的为准 |
 | `libraries` | 插件使用的共用包，不需要单独安装 |
 
