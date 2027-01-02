@@ -16,7 +16,7 @@ You can also search, filter by tag and see screenshots on the [plugin page of th
 
 | | Name | What it does | Author and code | Languages | Download | Latest version |
 |---|---|---|---|---|---|---|
-| | [EaveKit](https://github.com/eavekit/eavekit) | A thin framework that lets different site admin panels share the same plugins | [muyangplus](https://github.com/muyangplus) · [eavekit/eavekit](https://github.com/eavekit/eavekit) | Simplified Chinese, English | [Backend](https://github.com/eavekit/eavekit/releases/download/v0.1.32/eavekit-0.1.32%2Beave-py3-none-any.whl) · [Frontend](https://github.com/eavekit/eavekit/releases/download/v0.1.32/eavekit-web-0.1.32.tgz) | [0.1.32](https://github.com/eavekit/eavekit/releases/tag/v0.1.32) |
+| | [EaveKit](https://github.com/eavekit/eavekit) | A thin framework that lets different site admin panels share the same plugins | [muyangplus](https://github.com/muyangplus) · [eavekit/eavekit](https://github.com/eavekit/eavekit) | Simplified Chinese, English | [Backend](https://github.com/eavekit/eavekit/releases/download/v0.1.33/eavekit-0.1.33%2Beave-py3-none-any.whl) · [Frontend](https://github.com/eavekit/eavekit/releases/download/v0.1.33/eavekit-web-0.1.33.tgz) | [0.1.33](https://github.com/eavekit/eavekit/releases/tag/v0.1.33) |
 
 ## Plugins
 
@@ -69,7 +69,7 @@ Plugin Manager 0.9.3 and later come with this source, so there's no address or p
 
 - Address: `https://eavekit.github.io/awesome-eavekit`
 - Backup address: the `site` branch of this repository, with the same content
-- Current list: no. 16, valid until 2027-04-02 and signed again before it expires
+- Current list: no. 17, valid until 2027-04-02 and signed again before it expires
 - To turn it off or use your own source, see the [Plugin Manager README](https://github.com/eavekit/eavekit-plugin-manager/blob/main/README.en.md#sources-and-links)
 
 For what gets listed, how the list is signed and what happens if a key leaks, see [Signing and security](docs/signing.md) (Chinese). To run your own mirror, see [Mirrors](docs/mirror.md) (Chinese).
