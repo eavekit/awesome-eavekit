@@ -174,6 +174,7 @@ def build(old: Path, out: Path, listed: Mapping[str, Mapping[str, Any]], ask: Ca
     gone = {f"{n}-{v}.eave" for n, x in listed.items() for v in x.get("withdrawn", ())}
     stale = [r["file"] for r in was["plugins"] if r["file"] in gone or r["name"] not in listed]
     told = told or any({k: r.get(k) for k in common.credit(x)} != common.credit(x) for r in was["plugins"] if (x := listed.get(r["name"])))  # 作者、其他语言或标签改过
+    told = told or any((swap := list(common.pictures(r["name"], r["version"]))) and r["shots"] != swap for r in was["plugins"])  # 换了截图
     told = told or bool(was["serial"]) and was.get("tag_names") != common.tags()
     if again or any(fresh.values()) or stale or told or was["until"] < time.time() + AGAIN:
         site.mkdir()
@@ -188,6 +189,15 @@ def build(old: Path, out: Path, listed: Mapping[str, Mapping[str, Any]], ask: Ca
         publish(site, Ed25519PrivateKey.generate(), DAYS)  # 只借它列清单，签名扔掉，真的在 sign.py 里签
         (site / "index.sig").unlink()
         got = common.index(site)
+        for r in got["plugins"]:
+            for shot, data in (swap := common.pictures(r["name"], r["version"])).items():
+                (site / "shots").mkdir(exist_ok=True)
+                (site / "shots" / shot).write_bytes(data)
+            r["shots"] = list(swap) or r["shots"]
+        used = {x for r in got["plugins"] for x in r["shots"]}
+        for file in (site / "shots").glob("*"):
+            if file.name not in used:
+                file.unlink()
         known = {n: {"repo": x["repo"], "versions": {**known.get(n, {}).get("versions", {}), **fresh[n]}} for n, x in listed.items()}
         rows, libs = common.downloads([r | common.credit(listed[r["name"]]) for r in got["plugins"]], book := {"format": 1, "plugins": known, "libraries": shared}, listed)
         (site / "index.json").write_bytes(json.dumps({**got, "tag_names": common.tags(), "libraries": libs, "plugins": rows}, ensure_ascii=False, indent=1).encode())

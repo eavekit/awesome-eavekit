@@ -47,7 +47,7 @@ class Hub:
         files = [self.asset(SHARED["file"].format(version=version), data)]
         self.releases.setdefault(SHARED["repo"], []).insert(0, {"tag_name": f"v{version}", "draft": False, "prerelease": False, "published_at": "2027", "assets": files})
 
-    def add(self, name, version, project="", called="", back=None, front=None, **more):
+    def add(self, name, version, project="", called="", back=None, front=None, shots=(), **more):
         """back 和 front 是两个安装包里的语言文件，{语言: {键: 文字}}。"""
         repo = f"eavekit/eavekit-plugin-{name}"
         self.home.setdefault(repo, {"id": len(name), "full_name": repo, "private": False})
@@ -56,6 +56,8 @@ class Hub:
             info = f"eavekit_{name}-{version}+eave.dist-info"
             z.writestr(f"eavekit_{name}/__init__.py", CODE.format(name=called or name, version=version, project=project or repo))
             z.writestr(f"{info}/entry_points.txt", f"[eavekit.plugins]\n{called or name} = eavekit_{name}:One\n")
+            for i, data in enumerate(shots, 1):
+                z.writestr(f"eavekit_{name}/shots/{i}.webp", data)
             for lang, words in (back or {}).items():
                 z.writestr(f"eavekit_{name}/locales/{lang}.json", json.dumps(words))
             z.writestr(f"{info}/METADATA", f"Metadata-Version: 2.1\nName: x\nVersion: {version}+eave\nSummary: a|b <i>\nRequires-Dist: eavekit>=0.1.9,<0.2\n\n说明\n")
@@ -578,11 +580,56 @@ def test_english_pages_say_the_same():
     assert all(f"`{k}` ({x['en']})" in en for k, x in common.tags().items())
 
 
+def test_pictures_can_be_changed_without_a_release(it, tmp_path, monkeypatch):
+    """换的只是清单里那一版的截图，插件包和别的版本不变。签名前认得出不是我们换的。"""
+    def called(data):
+        return f"{hashlib.sha256(data).hexdigest()}.webp"
+
+    def shown():
+        return {r["version"]: r["shots"] for r in common.index(it.live)["plugins"] if r["name"] == "notes"}
+
+    monkeypatch.setattr(common, "ROOT", root := tmp_path / "root")
+    one, two, new = (b"RIFF0000WEBP" + x for x in (b"1", b"2", b"new"))
+    it.hub.add("notes", "0.2.0", shots=[one, two])
+    it.go()
+    it.hub.add("notes", "0.3.0", shots=[one, two])
+    it.go()
+    packs = {f.name: f.read_bytes() for f in it.live.glob("*.eave")}
+    (at := root / "shots/notes-0.3.0").mkdir(parents=True)
+    (at / "1.webp").write_bytes(new)
+    assert it.go() == [] and shown() == {"0.2.0": [called(one), called(two)], "0.3.0": [called(new)]}
+    assert {f.name for f in (it.live / "shots").iterdir()} == {called(x) for x in (one, two, new)} and packs == {f.name: f.read_bytes() for f in it.live.glob("*.eave")}
+    assert it.build() == [] and not (it.out / "site").exists()  # 换好了就不再动
+    it.hub.add("notes", "0.4.0", shots=[one])
+    it.build()
+    file, pic = it.out / "site/index.json", it.out / "site/shots" / called(new)
+    pic.write_bytes(one)
+    with pytest.raises(Stop, match="截图文件和清单里的哈希不一致"):
+        it.sign()
+    pic.write_bytes(new)
+    good = file.read_text("utf-8")
+    for a, b in ((new, two), (one, new)):  # 换了的写回原来的，没换的写成别的
+        got = json.loads(good)
+        for r in got["plugins"]:
+            r["shots"] = [called(b) if x == called(a) else x for x in r["shots"]]
+        file.write_text(json.dumps(got), "utf-8")
+        with pytest.raises(Stop, match="的截图和插件包"):
+            it.sign()
+    file.write_text(good, "utf-8")
+    it.sign()
+    (at / "2.webp").write_bytes(b"<svg>")
+    with pytest.raises(Stop, match="不能用"):
+        it.build()
+
+
 def test_our_own_files_are_well_written():
     got = common.plugins()
     common.submitted(got)
     assert list(got)[0] == "eavekit" and len({x["id"] for x in got.values()}) == len(got)
     assert len(set(common.keys())) == len(common.keys())
+    for home in (common.ROOT / "shots").iterdir():
+        name, _, version = home.name.rpartition("-")
+        assert name in got and common.pictures(name, version), home.name
 
 
 def test_actions_are_pinned():

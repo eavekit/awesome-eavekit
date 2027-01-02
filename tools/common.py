@@ -139,6 +139,23 @@ def spoken_in(pack: Path) -> list[str]:
         return spoken(back, *([{n: z.read(n) for n in mine if n.startswith("web/")}] if any(n.startswith("web/") for n in z.namelist()) else []))
 
 
+def pictures(name: str, version: str) -> dict[str, bytes]:
+    """shots/名字-版本/ 里换上的截图，{清单里的名字: 内容}，按文件名排。没有换的是空的。"""
+    out = {}
+    for file in sorted((ROOT / "shots" / f"{name}-{version}").glob("*")):
+        data = file.read_bytes()
+        if not re.fullmatch(r"[1-4]\.webp", file.name) or len(data) > 400_000 or not re.match(rb"RIFF....WEBP", data, re.S):
+            raise Stop(f"shots/{name}-{version}/{file.name} 不能用：只收 1.webp 到 4.webp，每张不超过 400 KB")
+        out[f"{hashlib.sha256(data).hexdigest()}.webp"] = data
+    return out
+
+
+def pictures_in(pack: Path) -> set[str]:
+    """插件包自带的截图，写成清单里的名字。"""
+    with zipfile.ZipFile(pack) as z:
+        return {f"{hashlib.sha256(z.read(n)).hexdigest()}.{n.rpartition('.')[2]}" for n in z.namelist() if re.fullmatch(r"py/[^/]+/shots/[^/]+", n)}
+
+
 def order(version: str) -> tuple[int, ...]:
     return tuple(map(int, version.split(".")))
 
@@ -261,6 +278,10 @@ def check(new: Path, old: Path, listed: Mapping[str, Mapping[str, Any]], now: fl
         mine, most = r.get("languages"), spoken_in(new / r["file"])
         if not isinstance(mine, list) or SOURCE not in mine or mine != [x for x in most if x in mine]:
             raise Stop(f"{r['name']} {r['version']} 写的语言和插件包里的不一样")
+        if (swap := list(pictures(r["name"], r["version"]))) and r["shots"] != swap or not swap and not set(r["shots"]) <= pictures_in(new / r["file"]):
+            raise Stop(f"{r['name']} {r['version']} 的截图和插件包、shots 里的都不一样")
+        if any(hashlib.sha256((new / "shots" / x).read_bytes()).hexdigest() != x[:64] for x in r["shots"]):
+            raise Stop(f"{r['name']} {r['version']} 的截图文件和清单里的哈希不一致")
         fine |= {r["file"], *(f"shots/{x}" for x in r["shots"])}
     had, known = ledger(old), ledger(new)
     for part in ("plugins", "libraries"):
