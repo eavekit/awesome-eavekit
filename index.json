@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 18,
- "until": 1806652788,
+ "serial": 19,
+ "until": 1806654386,
  "plugins": [
   {
    "about": "按角色管理用户权限，支持分级授权和操作日志，适合多人使用的后台",
@@ -2488,8 +2488,8 @@
    ],
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M3 3h7v7H3ZM3 14h7v7H3ZM14 14h7v7h-7Z\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M16 2h3v3h3v3h-3v3h-3V8h-3V5h3Z\"></path></svg>",
    "shots": [
-    "2db5913531c23e4c55ab61936c93b6de37310925bfec4a13d176b765b7c345d3.webp",
-    "c5641c118a9efc24854fe53a54897c0a25a4a2a78046feb6b696a3c9e21ac32f.webp"
+    "a1240ab7b9725eafc17e01db312117658d859d808d054090cf2ff0727e7a570d.webp",
+    "20cbb2d1aa737ee4434e15a7d8e9596f50b080ab22b663e158d153abe4e9eb2e.webp"
    ],
    "file": "manager-0.9.7.eave",
    "sha256": "8a1349b4c3023f2361e78fe955ea6b07967d2eebe1ce621119dc2188d89a2c53",
