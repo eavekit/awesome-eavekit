@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 22,
- "until": 1806660051,
+ "serial": 23,
+ "until": 1806662152,
  "plugins": [
   {
    "about": "按角色管理用户权限，支持分级授权和操作日志，适合多人使用的后台",
@@ -1021,10 +1021,92 @@
      "url": "https://github.com/eavekit/eavekit-plugin-comments/releases/download/v0.3.7/eavekit-comments-web-0.3.7.tgz",
      "sha256": "09707ec42bc89d2da23c8f54056dc809f7eec30130521690ace29b40199f659a"
     }
+   }
+  },
+  {
+   "about": "网站评论，支持审核、回复、封禁和访客登录",
+   "depends": [
+    "eavekit/eavekit-plugin-safety >=0.1,<0.2"
+   ],
+   "essential": false,
+   "name": "comments",
+   "needs": [
+    "vault",
+    "safety",
+    "people"
+   ],
+   "notes": "更新内容\n\n- 新增关键词审阅：在后台维护关键词，命中后转人工审核或标为垃圾评论。\n- 新增 AI 审阅：支持 OpenAI 兼容和 Anthropic 两种接口，填写服务地址、模型和密钥即可使用。\n- 新增外部服务审阅：将评论正文发送到自己的审阅接口，请求带签名。\n- 三种方式默认关闭，可单独启用。人工审核始终保留，审核页显示审阅方式、结论和理由，人工可以更改。\n- 新增设置“审阅通过后直接公开”，默认关闭，审阅通过的评论仍需人工审核。\n- 审阅在评论提交后进行，不影响提交速度。超时、出错或无法判断时转人工审核，不自动删除评论。\n- AI 和外部服务只接收评论正文，不接收昵称、邮箱、网址和 IP。\n- AI 审阅按两种接口的公开文档编写，尚未连接真实的 AI 服务测试。启用后请先用测试评论确认结论。\n- 访客仍只看到“待审核”。访客编辑评论后重新审阅。\n\n升级\n\n- 需要框架 0.1.33，先更新框架。\n- 升级后需要重新构建站点的前端。\n- 启动时自动新增 `comments_reviews` 表，原有的评论表不变，无需手动操作。\n- 设置无需重新填写。不启用审阅时，评论的处理方式和以前相同。\n- 启用 AI 或外部服务审阅前，请先更新网站的隐私政策。发送的内容见说明的“启用审阅”。\n- 操作日志新增动作 `comment.review`。\n\n回退\n\n- 可直接换回 0.3.7，评论和审核状态不受影响。\n- 换回后不再显示审阅结论，正在审阅的评论留在待审核中。`comments_reviews` 表保留，再次升级后继续使用。\n- 启用过“审阅通过后直接公开”，并且评论开关为 `trust` 时，换回后自动公开的评论也算通过审核，其作者之后的评论会直接公开。需要避免时，先将评论开关改为 `review`。",
+   "project": "eavekit/eavekit-plugin-comments",
+   "protocol": "0.1",
+   "provides": [],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.33"
+   ],
+   "suggests": [
+    "eavekit/eavekit-plugin-mail >=0.2,<0.3",
+    "eavekit/eavekit-plugin-visitor >=0.1.1,<0.2"
+   ],
+   "title": "评论",
+   "uses": [
+    "mail",
+    "visitor"
+   ],
+   "version": "0.4.0",
+   "tags": [
+    "网站",
+    "内容"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M9 16H7l-4 4V3h18v6\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M11 11h11v11l-3-3h-8Z\"></path></svg>",
+   "shots": [
+    "06ae5d933b290039477642af06bc147865a861a46e62bfd55bb959f9d6a9d3ba.webp",
+    "831e0f8a3392b2a53670dca09243a1e8f8caad9cf5d9ffdf44e1bab568976ae8.webp"
+   ],
+   "file": "comments-0.4.0.eave",
+   "sha256": "b642117a846cebd89c5ce4ce983fc9264b6ede1548ef21afa7213d2e9cd7cf62",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-comments",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "留言",
+      "回复",
+      "审核",
+      "讨论"
+     ]
+    },
+    "en": {
+     "title": "Comments",
+     "about": "Site comments with moderation, replies, blocking, and visitor login",
+     "keywords": [
+      "discussion",
+      "feedback",
+      "guestbook",
+      "website"
+     ]
+    }
+   },
+   "languages": [
+    "zh-CN",
+    "en"
+   ],
+   "packages": {
+    "wheel": {
+     "file": "eavekit_comments-0.4.0+eave-py3-none-any.whl",
+     "url": "https://github.com/eavekit/eavekit-plugin-comments/releases/download/v0.4.0/eavekit_comments-0.4.0%2Beave-py3-none-any.whl",
+     "sha256": "fdcb972c7377891f86b959087c56eee51cb85ab1ff11edfe875dd2628bb0fb34"
+    },
+    "web": {
+     "file": "eavekit-comments-web-0.4.0.tgz",
+     "url": "https://github.com/eavekit/eavekit-plugin-comments/releases/download/v0.4.0/eavekit-comments-web-0.4.0.tgz",
+     "sha256": "a6afd75a27697ef2f31899a504fa51d8d835cda14fe4e6e27495e03cc5c212f5"
+    }
    },
    "install": {
-    "pip": "pip install \"eavekit @ https://github.com/eavekit/eavekit/releases/download/v0.1.33/eavekit-0.1.33%2Beave-py3-none-any.whl#sha256=3ebb20e99a8a038b4bb778b626a15a7387f5a2c68bafecf8fe79ceddeb3e77b0\" \"sunlatch @ https://github.com/eavekit/sunlatch/releases/download/v1.2.2/sunlatch-1.2.2%2Bmuyang-py3-none-any.whl#sha256=a608553d60795b1356789d0d9f4083d4368e6c3bb2305d65fa4b579d345bc30a\" \"eavekit-safety @ https://github.com/eavekit/eavekit-plugin-safety/releases/download/v0.1.13/eavekit_safety-0.1.13%2Beave-py3-none-any.whl#sha256=79d962f7cb23c2e556d7b81151a0762a88568e33cfef2f0f7196ad6862e74769\" \"eavekit-comments @ https://github.com/eavekit/eavekit-plugin-comments/releases/download/v0.3.7/eavekit_comments-0.3.7%2Beave-py3-none-any.whl#sha256=64b055ea708e0dc8bb808155e84949946f270fcdc3bfc51873ab8800e9762a5e\"",
-    "npm": "curl -fL --remote-name-all https://github.com/eavekit/eavekit/releases/download/v0.1.33/eavekit-web-0.1.33.tgz https://github.com/eavekit/eavekit-plugin-comments/releases/download/v0.3.7/eavekit-comments-web-0.3.7.tgz && printf '%s\\n' '09aa0f93bdc6346cced42e06ac34132aa9fd2221c9b72412640fc851c4c5d22e  eavekit-web-0.1.33.tgz' '09707ec42bc89d2da23c8f54056dc809f7eec30130521690ace29b40199f659a  eavekit-comments-web-0.3.7.tgz' | sha256sum -c && npm install ./eavekit-web-0.1.33.tgz ./eavekit-comments-web-0.3.7.tgz"
+    "pip": "pip install \"eavekit @ https://github.com/eavekit/eavekit/releases/download/v0.1.33/eavekit-0.1.33%2Beave-py3-none-any.whl#sha256=3ebb20e99a8a038b4bb778b626a15a7387f5a2c68bafecf8fe79ceddeb3e77b0\" \"sunlatch @ https://github.com/eavekit/sunlatch/releases/download/v1.2.2/sunlatch-1.2.2%2Bmuyang-py3-none-any.whl#sha256=a608553d60795b1356789d0d9f4083d4368e6c3bb2305d65fa4b579d345bc30a\" \"eavekit-safety @ https://github.com/eavekit/eavekit-plugin-safety/releases/download/v0.1.13/eavekit_safety-0.1.13%2Beave-py3-none-any.whl#sha256=79d962f7cb23c2e556d7b81151a0762a88568e33cfef2f0f7196ad6862e74769\" \"eavekit-comments @ https://github.com/eavekit/eavekit-plugin-comments/releases/download/v0.4.0/eavekit_comments-0.4.0%2Beave-py3-none-any.whl#sha256=fdcb972c7377891f86b959087c56eee51cb85ab1ff11edfe875dd2628bb0fb34\"",
+    "npm": "curl -fL --remote-name-all https://github.com/eavekit/eavekit/releases/download/v0.1.33/eavekit-web-0.1.33.tgz https://github.com/eavekit/eavekit-plugin-comments/releases/download/v0.4.0/eavekit-comments-web-0.4.0.tgz && printf '%s\\n' '09aa0f93bdc6346cced42e06ac34132aa9fd2221c9b72412640fc851c4c5d22e  eavekit-web-0.1.33.tgz' 'a6afd75a27697ef2f31899a504fa51d8d835cda14fe4e6e27495e03cc5c212f5  eavekit-comments-web-0.4.0.tgz' | sha256sum -c && npm install ./eavekit-web-0.1.33.tgz ./eavekit-comments-web-0.4.0.tgz"
    }
   },
   {
@@ -1732,10 +1814,88 @@
      "url": "https://github.com/eavekit/eavekit-plugin-drive/releases/download/v0.2.4/eavekit-drive-web-0.2.4.tgz",
      "sha256": "273dba500dcb46418d7bf46bc8e5112b889d7b274544988a66c205545acdbce7"
     }
+   }
+  },
+  {
+   "about": "网盘：文件夹、上传秒传、历史版本、回收站、预览和检索",
+   "depends": [],
+   "essential": false,
+   "name": "drive",
+   "needs": [
+    "storage",
+    "step_up"
+   ],
+   "notes": "更新内容\n\n- `pymupdf` 限制在 2.0 以下。2.0 以上没有 Alpine（musl）的安装包，并且会多安装 `onnxruntime` 等约 200 MB 的依赖。\n- 没有其他改动。\n\n升级\n\n- 无升级步骤，不改动数据。\n- 环境中已经安装 `pymupdf` 2.0 以上的，更新时会换成 1.28。多出的 `onnxruntime`、`pymupdf4llm` 等包不会自动卸载，没有其他程序使用时可以手动卸载。\n\n回退\n\n- 可直接换回 0.2.4，无需改动数据库。",
+   "project": "eavekit/eavekit-plugin-drive",
+   "protocol": "0.1",
+   "provides": [
+    "files.photos"
+   ],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.32",
+    "python-multipart>=0.0.9",
+    "pymupdf<2,>=1.24",
+    "pillow>=10"
+   ],
+   "suggests": [],
+   "title": "网盘",
+   "uses": [
+    "vault",
+    "search"
+   ],
+   "version": "0.2.5",
+   "tags": [
+    "文件"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M7 14a4 4 0 0 1-.6-7.95A6 6 0 0 1 17.8 7.1A3.5 3.5 0 0 1 17.5 14Z\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M3 17h18v4H3Z\"></path></svg>",
+   "shots": [],
+   "file": "drive-0.2.5.eave",
+   "sha256": "b06a107f576fbe5d8d3c19f5fc9eba960e690bc49c423b43b1b581e74de6f3f5",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-drive",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "云盘",
+      "文件",
+      "存储",
+      "上传",
+      "共享"
+     ]
+    },
+    "en": {
+     "title": "Drive",
+     "about": "File storage with folders, instant uploads, version history, trash, previews, and search",
+     "keywords": [
+      "files",
+      "cloud",
+      "documents",
+      "nas"
+     ]
+    }
+   },
+   "languages": [
+    "zh-CN",
+    "en"
+   ],
+   "packages": {
+    "wheel": {
+     "file": "eavekit_drive-0.2.5+eave-py3-none-any.whl",
+     "url": "https://github.com/eavekit/eavekit-plugin-drive/releases/download/v0.2.5/eavekit_drive-0.2.5%2Beave-py3-none-any.whl",
+     "sha256": "cc46a84698c8c910469bdb3f04198f937fd3333b3d6286f1e9cf86257d63f71d"
+    },
+    "web": {
+     "file": "eavekit-drive-web-0.2.5.tgz",
+     "url": "https://github.com/eavekit/eavekit-plugin-drive/releases/download/v0.2.5/eavekit-drive-web-0.2.5.tgz",
+     "sha256": "49466c868fe1352bc893d9fb922b0874d291e571be101fc4f31e4e98c2445e5b"
+    }
    },
    "install": {
-    "pip": "pip install \"eavekit @ https://github.com/eavekit/eavekit/releases/download/v0.1.33/eavekit-0.1.33%2Beave-py3-none-any.whl#sha256=3ebb20e99a8a038b4bb778b626a15a7387f5a2c68bafecf8fe79ceddeb3e77b0\" \"eavekit-drive @ https://github.com/eavekit/eavekit-plugin-drive/releases/download/v0.2.4/eavekit_drive-0.2.4%2Beave-py3-none-any.whl#sha256=7fa59891a26cd9f98c6236467ac92f84517a0042a50669986483e01979e14cf9\"",
-    "npm": "curl -fL --remote-name-all https://github.com/eavekit/eavekit/releases/download/v0.1.33/eavekit-web-0.1.33.tgz https://github.com/eavekit/eavekit-plugin-drive/releases/download/v0.2.4/eavekit-drive-web-0.2.4.tgz && printf '%s\\n' '09aa0f93bdc6346cced42e06ac34132aa9fd2221c9b72412640fc851c4c5d22e  eavekit-web-0.1.33.tgz' '273dba500dcb46418d7bf46bc8e5112b889d7b274544988a66c205545acdbce7  eavekit-drive-web-0.2.4.tgz' | sha256sum -c && npm install ./eavekit-web-0.1.33.tgz ./eavekit-drive-web-0.2.4.tgz"
+    "pip": "pip install \"eavekit @ https://github.com/eavekit/eavekit/releases/download/v0.1.33/eavekit-0.1.33%2Beave-py3-none-any.whl#sha256=3ebb20e99a8a038b4bb778b626a15a7387f5a2c68bafecf8fe79ceddeb3e77b0\" \"eavekit-drive @ https://github.com/eavekit/eavekit-plugin-drive/releases/download/v0.2.5/eavekit_drive-0.2.5%2Beave-py3-none-any.whl#sha256=cc46a84698c8c910469bdb3f04198f937fd3333b3d6286f1e9cf86257d63f71d\"",
+    "npm": "curl -fL --remote-name-all https://github.com/eavekit/eavekit/releases/download/v0.1.33/eavekit-web-0.1.33.tgz https://github.com/eavekit/eavekit-plugin-drive/releases/download/v0.2.5/eavekit-drive-web-0.2.5.tgz && printf '%s\\n' '09aa0f93bdc6346cced42e06ac34132aa9fd2221c9b72412640fc851c4c5d22e  eavekit-web-0.1.33.tgz' '49466c868fe1352bc893d9fb922b0874d291e571be101fc4f31e4e98c2445e5b  eavekit-drive-web-0.2.5.tgz' | sha256sum -c && npm install ./eavekit-web-0.1.33.tgz ./eavekit-drive-web-0.2.5.tgz"
    }
   },
   {
@@ -3389,7 +3549,7 @@
     }
    },
    "install": {
-    "pip": "pip install \"eavekit @ https://github.com/eavekit/eavekit/releases/download/v0.1.33/eavekit-0.1.33%2Beave-py3-none-any.whl#sha256=3ebb20e99a8a038b4bb778b626a15a7387f5a2c68bafecf8fe79ceddeb3e77b0\" \"eavekit-drive @ https://github.com/eavekit/eavekit-plugin-drive/releases/download/v0.2.4/eavekit_drive-0.2.4%2Beave-py3-none-any.whl#sha256=7fa59891a26cd9f98c6236467ac92f84517a0042a50669986483e01979e14cf9\" \"eavekit-photos @ https://github.com/eavekit/eavekit-plugin-photos/releases/download/v0.3.3/eavekit_photos-0.3.3%2Beave-py3-none-any.whl#sha256=0901bbcefc03288c054c55b9394dcf3dc52f4f2023dacbc4e9e7b43d5e2c8ad9\"",
+    "pip": "pip install \"eavekit @ https://github.com/eavekit/eavekit/releases/download/v0.1.33/eavekit-0.1.33%2Beave-py3-none-any.whl#sha256=3ebb20e99a8a038b4bb778b626a15a7387f5a2c68bafecf8fe79ceddeb3e77b0\" \"eavekit-drive @ https://github.com/eavekit/eavekit-plugin-drive/releases/download/v0.2.5/eavekit_drive-0.2.5%2Beave-py3-none-any.whl#sha256=cc46a84698c8c910469bdb3f04198f937fd3333b3d6286f1e9cf86257d63f71d\" \"eavekit-photos @ https://github.com/eavekit/eavekit-plugin-photos/releases/download/v0.3.3/eavekit_photos-0.3.3%2Beave-py3-none-any.whl#sha256=0901bbcefc03288c054c55b9394dcf3dc52f4f2023dacbc4e9e7b43d5e2c8ad9\"",
     "npm": "curl -fL --remote-name-all https://github.com/eavekit/eavekit/releases/download/v0.1.33/eavekit-web-0.1.33.tgz https://github.com/eavekit/eavekit-plugin-photos/releases/download/v0.3.3/eavekit-photos-web-0.3.3.tgz && printf '%s\\n' '09aa0f93bdc6346cced42e06ac34132aa9fd2221c9b72412640fc851c4c5d22e  eavekit-web-0.1.33.tgz' 'a0ddff1207266a73dfacc68b8161832c54d9891e10a828b329e219c437f3f6b1  eavekit-photos-web-0.3.3.tgz' | sha256sum -c && npm install ./eavekit-web-0.1.33.tgz ./eavekit-photos-web-0.3.3.tgz"
    }
   },

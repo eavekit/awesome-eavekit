@@ -286,6 +286,15 @@
       "zh-CN",
       "en"
      ]
+    },
+    "0.4.0": {
+     "wheel": "fdcb972c7377891f86b959087c56eee51cb85ab1ff11edfe875dd2628bb0fb34",
+     "web": "a6afd75a27697ef2f31899a504fa51d8d835cda14fe4e6e27495e03cc5c212f5",
+     "at": "2027-01-02T10:34:46Z",
+     "languages": [
+      "zh-CN",
+      "en"
+     ]
     }
    }
   },
@@ -432,6 +441,15 @@
      "wheel": "7fa59891a26cd9f98c6236467ac92f84517a0042a50669986483e01979e14cf9",
      "web": "273dba500dcb46418d7bf46bc8e5112b889d7b274544988a66c205545acdbce7",
      "at": "2027-01-02T06:00:02Z",
+     "languages": [
+      "zh-CN",
+      "en"
+     ]
+    },
+    "0.2.5": {
+     "wheel": "cc46a84698c8c910469bdb3f04198f937fd3333b3d6286f1e9cf86257d63f71d",
+     "web": "49466c868fe1352bc893d9fb922b0874d291e571be101fc4f31e4e98c2445e5b",
+     "at": "2027-01-02T10:28:07Z",
      "languages": [
       "zh-CN",
       "en"
