@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 import tomllib
+import zipfile
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
@@ -17,6 +18,8 @@ ROOT = Path(__file__).parent.parent
 DAY, DAYS = 86400, 90
 USER = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}")  # GitHub 用户名
 TONGUE = re.compile(r"[a-z]{2,3}(-[A-Z][a-z]{3})?(-[A-Z]{2})?")  # 语言代码，例如 zh-CN、en
+LOCALE = re.compile(r"[^/]+/locales/([^/]+)\.json")
+SOURCE = "zh-CN"  # 插件都有中文，别的语言看安装包里的文字
 PLAIN = {"index.json", "index.sig", "releases.json", "index.html", ".nojekyll"}
 
 
@@ -109,6 +112,33 @@ def libraries(file: Path = ROOT / "libraries.toml") -> dict[str, dict[str, Any]]
     return got
 
 
+def spoken(*halves: Mapping[str, bytes]) -> list[str]:
+    """界面支持哪些语言，中文在最前。halves 是后端和前端各自的 {路径: 内容}，路径写成 包名/locales/en.json。
+
+    两边都有这种语言，而且中文有的每一条它都有，才算支持。没有语言文件的只有中文。"""
+    both = []
+    for files in halves:
+        keys = {}
+        for path, data in files.items():
+            if got := LOCALE.fullmatch(path):
+                try:
+                    told = json.loads(data)
+                except (ValueError, RecursionError):
+                    continue
+                if TONGUE.fullmatch(got[1]) and isinstance(told, dict):
+                    keys[got[1]] = {k for k, v in told.items() if isinstance(v, str) and v.strip()}
+        both.append({t for t, have in keys.items() if keys.get(SOURCE) and keys[SOURCE] <= have})
+    return [SOURCE, *sorted(set.intersection(*both) - {SOURCE})]
+
+
+def spoken_in(pack: Path) -> list[str]:
+    """插件包里能看到的语言。有的插件包里没有前端，所以登记的可以比这个少，不能多。"""
+    with zipfile.ZipFile(pack) as z:
+        mine = [n for n in z.namelist() if "/locales/" in n]
+        back = {n.removeprefix("py/"): z.read(n) for n in mine if n.startswith("py/")}
+        return spoken(back, *([{n: z.read(n) for n in mine if n.startswith("web/")}] if any(n.startswith("web/") for n in z.namelist()) else []))
+
+
 def order(version: str) -> tuple[int, ...]:
     return tuple(map(int, version.split(".")))
 
@@ -152,7 +182,7 @@ def install(name: str, last: Mapping[str, Mapping[str, Any]], libs: Mapping[str,
 
 
 def downloads(rows: Sequence[dict[str, Any]], known: Mapping[str, Any], listed: Mapping[str, Mapping[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """每一行加上 packages，最新的一行加上 install；还有共用包那一段。known 是 releases.json。"""
+    """每一行加上 packages 和 languages，最新的一行加上 install；还有共用包那一段。known 是 releases.json。"""
     libs = {}
     for name, x in libraries().items():
         have = known["libraries"][name]["versions"]
@@ -163,7 +193,9 @@ def downloads(rows: Sequence[dict[str, Any]], known: Mapping[str, Any], listed: 
         sha = known["plugins"][r["name"]]["versions"].get(r["version"])
         if not sha:
             raise Stop(f"{r['name']} {r['version']} 没有记下安装包的哈希")
-        out.append(r | {"packages": packages(listed[r["name"]]["repo"], r["version"], names(r["name"], r["version"]), sha)})
+        if "languages" not in sha:
+            raise Stop(f"{r['name']} {r['version']} 没有记下支持的语言")
+        out.append(r | {"languages": sha["languages"], "packages": packages(listed[r["name"]]["repo"], r["version"], names(r["name"], r["version"]), sha)})
     last: dict[str, dict[str, Any]] = {}
     for r in sorted(out, key=lambda r: order(r["version"])):
         last[r["name"]] = r
@@ -226,6 +258,9 @@ def check(new: Path, old: Path, listed: Mapping[str, Mapping[str, Any]], now: fl
             raise Stop(f"{r['name']} {r['version']} 的作者、源码地址、其他语言或标签和 plugins.toml、words.toml 不一样")
         if r["file"] != f"{r['name']}-{r['version']}.eave" or hashlib.sha256((new / r["file"]).read_bytes()).hexdigest() != r["sha256"]:
             raise Stop(f"{r['file']} 和清单里的哈希不一致")
+        mine, most = r.get("languages"), spoken_in(new / r["file"])
+        if not isinstance(mine, list) or SOURCE not in mine or mine != [x for x in most if x in mine]:
+            raise Stop(f"{r['name']} {r['version']} 写的语言和插件包里的不一样")
         fine |= {r["file"], *(f"shots/{x}" for x in r["shots"])}
     had, known = ledger(old), ledger(new)
     for part in ("plugins", "libraries"):
@@ -233,8 +268,10 @@ def check(new: Path, old: Path, listed: Mapping[str, Mapping[str, Any]], now: fl
         for name, x in had.get(part, {}).items():
             if name in now and any(now[name]["versions"].get(v, {}).get(k) != sha.get(k) for v, sha in x["versions"].items() for k in ("wheel", "web")):
                 raise Stop(f"{name} 以前记下的安装包哈希变了")
-    bare = [{k: v for k, v in r.items() if k not in ("packages", "install")} for r in got["plugins"]]
+            if name in now and any("languages" in sha and now[name]["versions"][v].get("languages") != sha["languages"] for v, sha in x["versions"].items()):
+                raise Stop(f"{name} 以前记下的语言变了")
+    bare = [{k: v for k, v in r.items() if k not in ("languages", "packages", "install")} for r in got["plugins"]]
     if (got["plugins"], got.get("libraries")) != downloads(bare, known, listed):
-        raise Stop("下载地址或安装命令和记下的安装包对不上")
+        raise Stop("下载地址、安装命令或语言和记下的对不上")
     if odd := sorted({f.relative_to(new).as_posix() for f in new.rglob("*") if f.is_file()} - fine):
         raise Stop(f"多出了文件：{'、'.join(odd)}")
