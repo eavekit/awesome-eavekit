@@ -338,6 +338,7 @@ HAN, LATIN = {"a": "甲", "b": "乙"}, {"a": "A", "b": "B"}
     ({"zh-CN": HAN, "en": LATIN}, None, ["zh-CN"]),  # 前端还只有中文
     ({"zh-CN": HAN, "en": LATIN}, {"zh-CN": HAN, "en": {"a": "A"}}, ["zh-CN"]), ({"zh-CN": HAN, "en": LATIN | {"b": " "}}, {"zh-CN": HAN, "en": LATIN}, ["zh-CN"]),
     ({"zh-CN": HAN, "ja": LATIN, "en": LATIN, "x_y": LATIN}, {"zh-CN": HAN, "en": LATIN, "ja": LATIN, "x_y": LATIN}, ["zh-CN", "en", "ja"]),
+    ({"zh-CN": HAN, "en": LATIN}, {"zh-CN": {}, "en": {}}, ["zh-CN", "en"]), ({"zh-CN": HAN, "en": LATIN}, {"zh-CN": {}}, ["zh-CN"]),  # 前端没有文字，例如检索
     ({"en": LATIN}, {"en": LATIN}, ["zh-CN"]), ({"zh-CN": HAN, "en": [1]}, {"zh-CN": HAN, "en": LATIN}, ["zh-CN"])])
 def test_languages_are_read_from_both_packages(it, back, front, want):
     it.go()

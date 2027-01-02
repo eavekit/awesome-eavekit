@@ -115,7 +115,7 @@ def libraries(file: Path = ROOT / "libraries.toml") -> dict[str, dict[str, Any]]
 def spoken(*halves: Mapping[str, bytes]) -> list[str]:
     """界面支持哪些语言，中文在最前。halves 是后端和前端各自的 {路径: 内容}，路径写成 包名/locales/en.json。
 
-    两边都有这种语言，而且中文有的每一条它都有，才算支持。没有语言文件的只有中文。"""
+    两边都有这种语言，而且中文有的每一条它都有，才算支持。文件是空的 {} 表示这一边没有文字。没有语言文件的只有中文。"""
     both = []
     for files in halves:
         keys = {}
@@ -127,7 +127,7 @@ def spoken(*halves: Mapping[str, bytes]) -> list[str]:
                     continue
                 if TONGUE.fullmatch(got[1]) and isinstance(told, dict):
                     keys[got[1]] = {k for k, v in told.items() if isinstance(v, str) and v.strip()}
-        both.append({t for t, have in keys.items() if keys.get(SOURCE) and keys[SOURCE] <= have})
+        both.append({t for t, have in keys.items() if SOURCE in keys and keys[SOURCE] <= have})
     return [SOURCE, *sorted(set.intersection(*both) - {SOURCE})]
 
 
