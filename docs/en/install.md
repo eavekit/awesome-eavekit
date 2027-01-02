@@ -42,8 +42,8 @@ npm can't check a checksum on the command line, so the files are downloaded and 
 
 ### After installing
 
-1. Add the plugin to your site's configuration. See [Connect a site](https://github.com/eavekit/eavekit/blob/main/docs/connect-a-site.md#3-列出插件) (Chinese). The plugin's README lists the parameters and settings it needs.
-2. Back up the database, then run `kit.prepare()` to upgrade it. See [Create the tables](https://github.com/eavekit/eavekit/blob/main/docs/connect-a-site.md#4-建表) (Chinese).
+1. Add the plugin to your site's configuration. See [Connect a site](https://github.com/eavekit/eavekit/blob/main/docs/en/connect-a-site.md#3-list-the-plugins). The plugin's README lists the parameters and settings it needs.
+2. Back up the database, then run `kit.prepare()` to upgrade it. See [Create the tables](https://github.com/eavekit/eavekit/blob/main/docs/en/connect-a-site.md#4-create-the-tables).
 3. Rebuild the site's frontend and restart the service.
 
 ## Fields in the list

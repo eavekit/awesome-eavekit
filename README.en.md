@@ -70,7 +70,7 @@ Plugin Manager 0.9.3 and later come with this source, so there's no address or p
 - Address: `https://eavekit.github.io/awesome-eavekit`
 - Backup address: the `site` branch of this repository, with the same content
 - Current list: no. 16, valid until 2027-04-02 and signed again before it expires
-- To turn it off or use your own source, see the [Plugin Manager README](https://github.com/eavekit/eavekit-plugin-manager#来源和链接) (Chinese)
+- To turn it off or use your own source, see the [Plugin Manager README](https://github.com/eavekit/eavekit-plugin-manager/blob/main/README.en.md#sources-and-links)
 
 For what gets listed, how the list is signed and what happens if a key leaks, see [Signing and security](docs/signing.md) (Chinese). To run your own mirror, see [Mirrors](docs/mirror.md) (Chinese).
 

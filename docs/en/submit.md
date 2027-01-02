@@ -97,7 +97,7 @@ The [plugin page of the website](https://www.muyangplus.top/projects/eavekit/plu
 | `repository` | The address of the source. It must be the repository the file is in |
 | `tags` | Optional. Up to 8 tags, written in Chinese and chosen from this list. Others are ignored: `内容` (Content), `网站` (Website), `文件` (Files), `工具` (Tools), `通知` (Notifications), `安全` (Security), `数据` (Data), `运维` (Operations). [tags.toml](../../tags.toml) has the current list |
 | `i18n` | Optional. The name and description in other languages, and search keywords. Each key is a language code such as `zh-CN` or `en`. `title`, `about` and `keywords` can each be left out, and the outer `title` and `about` are used instead. Keywords are only for search and aren't shown |
-| `source` | Optional. The author's own source: name, address and public key. To set one up, see the [Plugin Manager README](https://github.com/eavekit/eavekit-plugin-manager#来源和链接) (Chinese) |
+| `source` | Optional. The author's own source: name, address and public key. To set one up, see the [Plugin Manager README](https://github.com/eavekit/eavekit-plugin-manager/blob/main/README.en.md#sources-and-links) |
 
 You can check the file against [eavekit-plugin.schema.json](../eavekit-plugin.schema.json). Other fields aren't allowed.
 
