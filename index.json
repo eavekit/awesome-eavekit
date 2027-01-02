@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 21,
- "until": 1806659148,
+ "serial": 22,
+ "until": 1806660051,
  "plugins": [
   {
    "about": "按角色管理用户权限，支持分级授权和操作日志，适合多人使用的后台",
@@ -3010,10 +3010,87 @@
      "url": "https://github.com/eavekit/eavekit-plugin-manager/releases/download/v0.9.7/eavekit-manager-web-0.9.7.tgz",
      "sha256": "e3a998b763e561b4e5e884922cf866612036046e0454ace52af91426fad34925"
     }
+   }
+  },
+  {
+   "about": "安装、更新、停用和卸载插件，失败时自动回退",
+   "depends": [],
+   "essential": true,
+   "name": "manager",
+   "needs": [
+    "step_up"
+   ],
+   "notes": "更新内容\n\n- 没有连接官方来源时，官方插件的说明和标签也显示英文。连接后仍以官方来源为准，插件自己写了英文的优先。\n- 操作日志的说明支持英文，包括安装、卸载、停用、添加来源和信任作者。需要安全防护 0.1.12，以前的记录不变。\n\n升级\n\n- 需要框架 0.1.32，先更新框架。\n- 页面代码没有改动。\n\n回退\n\n- 可以直接换回 0.9.7，数据不受影响。",
+   "project": "eavekit/eavekit-plugin-manager",
+   "protocol": "0.1",
+   "provides": [],
+   "python": ">=3.12",
+   "requires": [
+    "eavekit<0.2,>=0.1.32",
+    "cryptography>=42",
+    "packaging>=24",
+    "uvicorn>=0.30"
+   ],
+   "suggests": [],
+   "title": "插件管理",
+   "uses": [],
+   "version": "0.9.8",
+   "tags": [
+    "运维"
+   ],
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M3 3h7v7H3ZM3 14h7v7H3ZM14 14h7v7h-7Z\"></path><path fill=\"var(--eave-accent, currentColor)\" d=\"M16 2h3v3h3v3h-3v3h-3V8h-3V5h3Z\"></path></svg>",
+   "shots": [
+    "a1240ab7b9725eafc17e01db312117658d859d808d054090cf2ff0727e7a570d.webp",
+    "20cbb2d1aa737ee4434e15a7d8e9596f50b080ab22b663e158d153abe4e9eb2e.webp"
+   ],
+   "file": "manager-0.9.8.eave",
+   "sha256": "21d4808ac582688d5119ebeb1e499ee414ae02e9520066d445e5f5fcdb7be217",
+   "authors": [
+    "muyangplus"
+   ],
+   "repository": "https://github.com/eavekit/eavekit-plugin-manager",
+   "i18n": {
+    "zh-CN": {
+     "keywords": [
+      "插件市场",
+      "应用商店",
+      "扩展",
+      "升级",
+      "来源"
+     ]
+    },
+    "en": {
+     "title": "Plugin Manager",
+     "about": "Install, update, disable, and uninstall plugins, with automatic rollback if something fails",
+     "keywords": [
+      "marketplace",
+      "store",
+      "extensions",
+      "add-ons",
+      "upgrade",
+      "admin"
+     ]
+    }
+   },
+   "languages": [
+    "zh-CN",
+    "en"
+   ],
+   "packages": {
+    "wheel": {
+     "file": "eavekit_manager-0.9.8+eave-py3-none-any.whl",
+     "url": "https://github.com/eavekit/eavekit-plugin-manager/releases/download/v0.9.8/eavekit_manager-0.9.8%2Beave-py3-none-any.whl",
+     "sha256": "3106b230e704255594e2750ea8f3359b3b579cb08e8d8fa03111e165c3393934"
+    },
+    "web": {
+     "file": "eavekit-manager-web-0.9.8.tgz",
+     "url": "https://github.com/eavekit/eavekit-plugin-manager/releases/download/v0.9.8/eavekit-manager-web-0.9.8.tgz",
+     "sha256": "657f0e00786c90faa3aa52bbebb3cfb4a5901173e2d929c076588244eb6b96a4"
+    }
    },
    "install": {
-    "pip": "pip install \"eavekit @ https://github.com/eavekit/eavekit/releases/download/v0.1.33/eavekit-0.1.33%2Beave-py3-none-any.whl#sha256=3ebb20e99a8a038b4bb778b626a15a7387f5a2c68bafecf8fe79ceddeb3e77b0\" \"eavekit-manager @ https://github.com/eavekit/eavekit-plugin-manager/releases/download/v0.9.7/eavekit_manager-0.9.7%2Beave-py3-none-any.whl#sha256=d624478e881f4d06f37c42b47f402ffbee73adeed511d251ef4a59476b99b0ed\"",
-    "npm": "curl -fL --remote-name-all https://github.com/eavekit/eavekit/releases/download/v0.1.33/eavekit-web-0.1.33.tgz https://github.com/eavekit/eavekit-plugin-manager/releases/download/v0.9.7/eavekit-manager-web-0.9.7.tgz && printf '%s\\n' '09aa0f93bdc6346cced42e06ac34132aa9fd2221c9b72412640fc851c4c5d22e  eavekit-web-0.1.33.tgz' 'e3a998b763e561b4e5e884922cf866612036046e0454ace52af91426fad34925  eavekit-manager-web-0.9.7.tgz' | sha256sum -c && npm install ./eavekit-web-0.1.33.tgz ./eavekit-manager-web-0.9.7.tgz"
+    "pip": "pip install \"eavekit @ https://github.com/eavekit/eavekit/releases/download/v0.1.33/eavekit-0.1.33%2Beave-py3-none-any.whl#sha256=3ebb20e99a8a038b4bb778b626a15a7387f5a2c68bafecf8fe79ceddeb3e77b0\" \"eavekit-manager @ https://github.com/eavekit/eavekit-plugin-manager/releases/download/v0.9.8/eavekit_manager-0.9.8%2Beave-py3-none-any.whl#sha256=3106b230e704255594e2750ea8f3359b3b579cb08e8d8fa03111e165c3393934\"",
+    "npm": "curl -fL --remote-name-all https://github.com/eavekit/eavekit/releases/download/v0.1.33/eavekit-web-0.1.33.tgz https://github.com/eavekit/eavekit-plugin-manager/releases/download/v0.9.8/eavekit-manager-web-0.9.8.tgz && printf '%s\\n' '09aa0f93bdc6346cced42e06ac34132aa9fd2221c9b72412640fc851c4c5d22e  eavekit-web-0.1.33.tgz' '657f0e00786c90faa3aa52bbebb3cfb4a5901173e2d929c076588244eb6b96a4  eavekit-manager-web-0.9.8.tgz' | sha256sum -c && npm install ./eavekit-web-0.1.33.tgz ./eavekit-manager-web-0.9.8.tgz"
    }
   },
   {
