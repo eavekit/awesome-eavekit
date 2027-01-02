@@ -13,6 +13,11 @@
      "wheel": "736d23284a2ca2010ed5817f9853e279d0aad5df0bde3f985aa33f39df47cdc2",
      "web": "13aba9db20518b26eeab57d87b173c816002d3695b39ee089c905ee15bb191bc",
      "at": "2027-01-01T12:43:54Z"
+    },
+    "0.1.32": {
+     "wheel": "32642b0a9c86499ff0b829c65048a85ba11776acb0d381815302a72d87f77485",
+     "web": "c2b0b17f2fe5c210a11a3d26f315ca72f22c6a1940c37e2cdd5d7df6df1b7dcd",
+     "at": "2027-01-02T03:55:01Z"
     }
    }
   },
