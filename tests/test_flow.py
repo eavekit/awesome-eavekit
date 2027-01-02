@@ -47,7 +47,8 @@ class Hub:
         files = [self.asset(SHARED["file"].format(version=version), data)]
         self.releases.setdefault(SHARED["repo"], []).insert(0, {"tag_name": f"v{version}", "draft": False, "prerelease": False, "published_at": "2027", "assets": files})
 
-    def add(self, name, version, project="", called="", **more):
+    def add(self, name, version, project="", called="", back=None, front=None, **more):
+        """back 和 front 是两个安装包里的语言文件，{语言: {键: 文字}}。"""
         repo = f"eavekit/eavekit-plugin-{name}"
         self.home.setdefault(repo, {"id": len(name), "full_name": repo, "private": False})
         put, web = io.BytesIO(), io.BytesIO()
@@ -55,9 +56,14 @@ class Hub:
             info = f"eavekit_{name}-{version}+eave.dist-info"
             z.writestr(f"eavekit_{name}/__init__.py", CODE.format(name=called or name, version=version, project=project or repo))
             z.writestr(f"{info}/entry_points.txt", f"[eavekit.plugins]\n{called or name} = eavekit_{name}:One\n")
+            for lang, words in (back or {}).items():
+                z.writestr(f"eavekit_{name}/locales/{lang}.json", json.dumps(words))
             z.writestr(f"{info}/METADATA", f"Metadata-Version: 2.1\nName: x\nVersion: {version}+eave\nSummary: a|b <i>\nRequires-Dist: eavekit>=0.1.9,<0.2\n\n说明\n")
         with tarfile.open(fileobj=web, mode="w:gz") as t:
             t.addfile(tarfile.TarInfo("package/package.json"))
+            for lang, words in (front or {}).items():
+                (at := tarfile.TarInfo(f"package/locales/{lang}.json")).size = len(data := json.dumps(words).encode())
+                t.addfile(at, io.BytesIO(data))
         names = build.names(name, version)
         two = {names["wheel"]: put.getvalue(), names["web"]: web.getvalue()}
         two["SHA256SUMS"] = "".join(f"{hashlib.sha256(d).hexdigest()} *{n}\n" for n, d in two.items()).encode()
@@ -322,6 +328,61 @@ def test_where_to_download_and_how_to_install(it):
     it.hub.add("notes", "0.2.0")
     it.go()
     assert {r["version"]: "install" in r for r in common.index(it.live)["plugins"] if r["name"] == "notes"} == {"0.1.0": False, "0.2.0": True}
+
+
+HAN, LATIN = {"a": "甲", "b": "乙"}, {"a": "A", "b": "B"}
+
+
+@pytest.mark.parametrize("back, front, want", [
+    (None, None, ["zh-CN"]), ({"zh-CN": HAN, "en": LATIN}, {"zh-CN": HAN, "en": LATIN}, ["zh-CN", "en"]),
+    ({"zh-CN": HAN, "en": LATIN}, None, ["zh-CN"]),  # 前端还只有中文
+    ({"zh-CN": HAN, "en": LATIN}, {"zh-CN": HAN, "en": {"a": "A"}}, ["zh-CN"]), ({"zh-CN": HAN, "en": LATIN | {"b": " "}}, {"zh-CN": HAN, "en": LATIN}, ["zh-CN"]),
+    ({"zh-CN": HAN, "ja": LATIN, "en": LATIN, "x_y": LATIN}, {"zh-CN": HAN, "en": LATIN, "ja": LATIN, "x_y": LATIN}, ["zh-CN", "en", "ja"]),
+    ({"en": LATIN}, {"en": LATIN}, ["zh-CN"]), ({"zh-CN": HAN, "en": [1]}, {"zh-CN": HAN, "en": LATIN}, ["zh-CN"])])
+def test_languages_are_read_from_both_packages(it, back, front, want):
+    it.go()
+    it.hub.add("notes", "0.2.0", back=back, front=front)
+    it.go()
+    got = {r["version"]: r["languages"] for r in common.index(it.live)["plugins"] if r["name"] == "notes"}
+    assert got == {"0.1.0": ["zh-CN"], "0.2.0": want} and common.ledger(it.live)["plugins"]["notes"]["versions"]["0.2.0"]["languages"] == want
+    assert ("| 简体中文、English |" in (it.out / "README.md").read_text("utf-8")) is (want == ["zh-CN", "en"])
+    assert it.build() == [] and not (it.out / "site").exists()
+
+
+def test_languages_are_added_to_an_old_list(it):
+    """早先的清单没有语言，从已经收下的插件包里补上，补过就不再动。"""
+    it.go()
+    got, book = common.index(it.live), common.ledger(it.live)
+    for r in got["plugins"]:
+        del r["languages"], book["plugins"][r["name"]]["versions"][r["version"]]["languages"]
+    (it.live / "index.json").write_bytes(body := json.dumps(got).encode())
+    (it.live / "index.sig").write_bytes(base64.b64encode(Ed25519PrivateKey.from_private_bytes(base64.b64decode(it.keys[0][0])).sign(body)))
+    (it.live / "releases.json").write_text(json.dumps(book), "utf-8")
+    assert it.go() == [] and common.index(it.live)["serial"] == 2
+    assert all(r["languages"] == ["zh-CN"] for r in common.index(it.live)["plugins"])
+    assert it.build() == [] and not (it.out / "site").exists()
+
+
+def test_languages_are_checked_before_signing(it):
+    it.go()
+    it.hub.add("notes", "0.2.0", back={"zh-CN": HAN, "en": LATIN})
+    it.build()
+    site = it.out / "site"
+    good, book = (site / "index.json").read_text("utf-8"), (site / "releases.json").read_text("utf-8")
+
+    def bad(why, version, told):
+        got, kept = json.loads(good), json.loads(book)
+        next(r for r in got["plugins"] if (r["name"], r["version"]) == ("notes", version))["languages"] = told
+        if why != "对不上":
+            kept["plugins"]["notes"]["versions"][version]["languages"] = told
+        (site / "index.json").write_text(json.dumps(got), "utf-8")
+        (site / "releases.json").write_text(json.dumps(kept), "utf-8")
+        with pytest.raises(Stop, match=why):
+            it.sign()
+
+    for told in (["zh-CN", "ja"], ["en"], ["en", "zh-CN"], ["zh-CN", "zh-CN"], [], "zh-CN", None):
+        bad("插件包里的不一样", "0.2.0", told)
+    bad("对不上", "0.2.0", ["zh-CN", "en"])  # 插件包里有，登记的没有
 
 
 def test_everything_needed_is_in_one_command():

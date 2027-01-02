@@ -12,6 +12,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import time
 import zipfile
 from collections.abc import Callable, Collection, Mapping
@@ -27,6 +28,7 @@ from eavekit_manager.bundle import Refused, framework_want, pack, publish
 
 AGAIN = 60 * DAY  # 有效期不到这么久就重签，正好一个月一次
 MOST = 50 * 1024 * 1024
+TONGUES = {"zh-CN": "简体中文", "en": "English"}  # 目录里怎么写
 VERSION = re.compile(r"v(\d{1,6}\.\d{1,6}\.\d{1,6})")
 
 
@@ -62,7 +64,7 @@ def prints(name: str, release: Mapping[str, Any]) -> tuple[str, dict[str, str], 
 
 
 def look(name: str, x: Mapping[str, Any], known: Mapping[str, Mapping[str, str]], packed: Collection[str], folder: Path, ask: Callable[..., bytes] = gh) -> dict[str, Any]:
-    """一个仓库：发过的版本有没有被换掉，有没有新的。有就取下来打成插件包放进 folder。返回要新记下的 {版本: 哈希}。
+    """一个仓库：发过的版本有没有被换掉，有没有新的。有就取下来打成插件包放进 folder。返回要新记下的 {版本: 哈希和语言}。
 
     known 是记过哈希的，packed 是已经在清单里的。写了 waiting 的只进目录，不打包。"""
     repo = x["repo"]
@@ -89,7 +91,7 @@ def look(name: str, x: Mapping[str, Any], known: Mapping[str, Mapping[str, str]]
         got[kind].write_bytes(data := _take(repo, files[file], ask))
         if not hashlib.sha256(data).hexdigest() == sha[kind] == told.get(file):
             raise Stop(f"{name} {version} 的 {file} 和 SHA256SUMS 不一致")
-    mine = {**sha, "at": last["published_at"]}
+    mine = {**sha, "at": last["published_at"], "languages": languages(name, got)}
     if "waiting" in x:
         with zipfile.ZipFile(got["wheel"]) as z:
             told = Parser().parsestr(z.read(next(n for n in z.namelist() if n.endswith(".dist-info/METADATA"))).decode("utf-8"))
@@ -104,6 +106,16 @@ def look(name: str, x: Mapping[str, Any], known: Mapping[str, Mapping[str, str]]
         raise Stop(f"{repo} 发的其实是 {file}")
     (folder / file).write_bytes(data)
     return {version: mine}
+
+
+def languages(name: str, got: Mapping[str, Path]) -> list[str]:
+    """两个安装包都支持的语言。框架的文字都在后端。"""
+    with zipfile.ZipFile(got["wheel"]) as z:
+        back = {n: z.read(n) for n in z.namelist() if "/locales/" in n}
+    if name == "eavekit":
+        return common.spoken(back)
+    with tarfile.open(got["web"]) as t:
+        return common.spoken(back, {m.name: t.extractfile(m).read() for m in t.getmembers() if m.isfile() and "/locales/" in m.name})  # type: ignore[union-attr]
 
 
 def library(name: str, x: Mapping[str, Any], known: Mapping[str, Mapping[str, str]], ask: Callable[..., bytes] = gh) -> dict[str, Any]:
@@ -136,6 +148,9 @@ def build(old: Path, out: Path, listed: Mapping[str, Mapping[str, Any]], ask: Ca
     packed: dict[str, set[str]] = {}
     for r in was["plugins"]:
         packed.setdefault(r["name"], set()).add(r["version"])
+    for r in was["plugins"]:  # 早先收的没有记语言，从插件包里补
+        if "languages" not in (had := known.get(r["name"], {}).get("versions", {}).get(r["version"], {"languages": []})):
+            had["languages"] = common.spoken_in(old / r["file"])
     shutil.rmtree(out, ignore_errors=True)
     (work := out / "work").mkdir(parents=True)
 
@@ -149,7 +164,7 @@ def build(old: Path, out: Path, listed: Mapping[str, Mapping[str, Any]], ask: Ca
     with ThreadPoolExecutor(6) as pool:
         fresh = dict(zip(listed, pool.map(one, listed), strict=True))
     shared = {n: {"repo": x["repo"], "versions": {**(had := kept.get(n, {}).get("versions", {})), **library(n, x, had, ask)}} for n, x in common.libraries().items()}
-    told = shared != kept or any("packages" not in r for r in was["plugins"])  # 共用包有新的，或者以前的清单还没有下载地址
+    told = shared != kept or any(not {"packages", "languages"} <= set(r) for r in was["plugins"])  # 共用包有新的，或者以前的清单还没有下载地址、语言
     gone = {f"{n}-{v}.eave" for n, x in listed.items() for v in x.get("withdrawn", ())}
     stale = [r["file"] for r in was["plugins"] if r["file"] in gone or r["name"] not in listed]
     told = told or any({k: r.get(k) for k in common.credit(x)} != common.credit(x) for r in was["plugins"] if (x := listed.get(r["name"])))  # 作者、其他语言或标签改过
@@ -196,6 +211,7 @@ def readme(got: Mapping[str, Any], listed: Mapping[str, Mapping[str, Any]], know
         who = "、".join(f"[{a}](https://github.com/{a})" for a in x["authors"])
         home = f"{who} · [{repo}](https://github.com/{repo})"
         files = r.get("packages") or common.packages(repo, r["version"], names(name, r["version"]), known[name]["versions"][r["version"]])
+        home += f" | {'、'.join(TONGUES.get(k, k) for k in r['languages'])}" if "languages" in r else " | "
         home += f" | [后端]({files['wheel']['url']}) · [前端]({files['web']['url']})"
         return f"| {image} | [{r['title']}](https://github.com/{repo}) | {text} | {home} | [{r['version']}](https://github.com/{repo}/releases/tag/v{r['version']}) |{need}"
 

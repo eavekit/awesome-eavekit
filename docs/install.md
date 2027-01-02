@@ -51,6 +51,7 @@ npm 无法在命令中核对校验码，所以先下载并核对，再安装。�
 | `plugins[].file`、`plugins[].sha256` | 后台使用的插件包 `.eave` 和它的 SHA-256，地址为清单所在的目录加文件名 |
 | `plugins[].packages.wheel`、`.web` | 后端包和前端包的文件名 `file`、下载地址 `url` 和 `sha256` |
 | `plugins[].install.pip`、`.npm` | 安装最新版的完整命令。依赖的插件没有收录时没有这一项 |
+| `plugins[].languages` | 这个版本的界面支持的语言，例如 `["zh-CN", "en"]`，第一项总是 `zh-CN`。可用于按语言筛选，以最新版的为准 |
 | `libraries` | 插件使用的共用包，不需要单独安装 |
 
 每条命令都由[自动检查](../.github/workflows/install.yml)在全新的环境中实际安装一遍，提交改动时和每天各一次。
