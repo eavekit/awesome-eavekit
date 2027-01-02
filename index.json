@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 14,
- "until": 1806638129,
+ "serial": 15,
+ "until": 1806644287,
  "plugins": [
   {
    "about": "按角色管理用户权限，支持分级授权和操作日志，适合多人使用的后台",
@@ -64,6 +64,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_access-0.1.0+eave-py3-none-any.whl",
@@ -139,6 +142,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_alerts-0.2.7+eave-py3-none-any.whl",
@@ -215,6 +221,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_backup-0.2.11+eave-py3-none-any.whl",
@@ -287,6 +296,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_backup-0.2.12+eave-py3-none-any.whl",
@@ -362,6 +374,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_collect-0.1.2+eave-py3-none-any.whl",
@@ -444,6 +459,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_comments-0.3.6+eave-py3-none-any.whl",
@@ -518,6 +536,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_database-0.1.1+eave-py3-none-any.whl",
@@ -594,6 +615,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_deploy-0.1.7+eave-py3-none-any.whl",
@@ -675,6 +699,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_downloads-0.4.1+eave-py3-none-any.whl",
@@ -753,6 +780,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_drive-0.2.3+eave-py3-none-any.whl",
@@ -815,6 +845,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit-0.1.30+eave-py3-none-any.whl",
@@ -873,6 +906,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit-0.1.31+eave-py3-none-any.whl",
@@ -931,6 +967,10 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN",
+    "en"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit-0.1.32+eave-py3-none-any.whl",
@@ -1021,6 +1061,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_login-0.3.0+eave-py3-none-any.whl",
@@ -1095,6 +1138,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_mail-0.2.8+eave-py3-none-any.whl",
@@ -1169,6 +1215,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_manager-0.9.2+eave-py3-none-any.whl",
@@ -1239,6 +1288,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_manager-0.9.3+eave-py3-none-any.whl",
@@ -1312,6 +1364,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_manager-0.9.4+eave-py3-none-any.whl",
@@ -1385,6 +1440,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_manager-0.9.5+eave-py3-none-any.whl",
@@ -1454,6 +1512,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_notes-0.2.7+eave-py3-none-any.whl",
@@ -1532,6 +1593,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_photos-0.3.2+eave-py3-none-any.whl",
@@ -1610,6 +1674,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_publish-0.2.9+eave-py3-none-any.whl",
@@ -1692,6 +1759,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_safety-0.1.11+eave-py3-none-any.whl",
@@ -1765,6 +1835,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_search-0.3.2+eave-py3-none-any.whl",
@@ -1843,6 +1916,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_security-0.2.0+eave-py3-none-any.whl",
@@ -1923,6 +1999,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_sponsor-0.3.0+eave-py3-none-any.whl",
@@ -1999,6 +2078,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_sponsor-0.3.1+eave-py3-none-any.whl",
@@ -2082,6 +2164,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_sso-0.2.8+eave-py3-none-any.whl",
@@ -2161,6 +2246,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_sso-0.2.9+eave-py3-none-any.whl",
@@ -2232,6 +2320,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_transfer-0.2.1+eave-py3-none-any.whl",
@@ -2316,6 +2407,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_visitor-0.1.4+eave-py3-none-any.whl",
@@ -2396,6 +2490,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_visitor-0.1.5+eave-py3-none-any.whl",
@@ -2471,6 +2568,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_visits-0.1.12+eave-py3-none-any.whl",
@@ -2554,6 +2654,9 @@
      ]
     }
    },
+   "languages": [
+    "zh-CN"
+   ],
    "packages": {
     "wheel": {
      "file": "eavekit_writing-0.2.19+eave-py3-none-any.whl",
