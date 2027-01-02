@@ -90,6 +90,15 @@
       "zh-CN",
       "en"
      ]
+    },
+    "0.3.2": {
+     "wheel": "615898b2f6ec2362274a3b1423c0cd8575c39309e9fd44dbaa7dc3b2c69926d9",
+     "web": "4900cd430c71180fde2a04287243795d6a9e3629c3e56741fe4b7e7de5638f2d",
+     "at": "2027-01-02T09:42:29Z",
+     "languages": [
+      "zh-CN",
+      "en"
+     ]
     }
    }
   },
@@ -206,6 +215,15 @@
       "zh-CN",
       "en"
      ]
+    },
+    "0.2.11": {
+     "wheel": "6256c393470bac820f7357f5fe0cea44a275052b0871eed132d24dbee200c34c",
+     "web": "2597c372d4d34839980614d14c1c1b15f96d7c8e0f8717fd3f1da4c273e4547f",
+     "at": "2027-01-02T09:40:36Z",
+     "languages": [
+      "zh-CN",
+      "en"
+     ]
     }
    }
   },
@@ -224,6 +242,15 @@
      "wheel": "f6ad80e7d26a497fe38e0c4a1e3c816d9686f26e720c2cc4ac35e580a4fc2407",
      "web": "75982c85b4d0b5d3781d55afbb5bb29f00238c62b669b20654f5cd506a5b42c0",
      "at": "2027-01-02T05:58:24Z",
+     "languages": [
+      "zh-CN",
+      "en"
+     ]
+    },
+    "0.2.9": {
+     "wheel": "2a71da76291d0be349f8ee4285e1c16de4de9e9cb3a0c099acab7555da9bc88c",
+     "web": "e3ae6f6d893fa4a134acc6b2e0e82fe802f6acee9865280afda5ff3ea1e2bfdd",
+     "at": "2027-01-02T09:38:12Z",
      "languages": [
       "zh-CN",
       "en"
@@ -479,6 +506,15 @@
      "wheel": "98dfe94845b1d3af11478729544ddf34621ad1f9e2e7d50de582b0c8a0f0e822",
      "web": "27260a07c1b427a3202eab462a652c884066f4a0c031e1c194da6319cd979e06",
      "at": "2027-01-02T06:03:10Z",
+     "languages": [
+      "zh-CN",
+      "en"
+     ]
+    },
+    "0.4.3": {
+     "wheel": "4a926f188671bbb4d2747b980255eca59a01f950177b4c49d3e4d57aa47151c0",
+     "web": "4bdf132ab26da238801159dd7277edc60b85f2c6d8a7e2cc26aaf0342760e460",
+     "at": "2027-01-02T09:43:49Z",
      "languages": [
       "zh-CN",
       "en"
